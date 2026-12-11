@@ -1,0 +1,51 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Agente atendimento · Event-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `event_driven` · serviço `agente-atendimento`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8113) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/conversas/perguntas": {
+      "post": {
+        "summary": "a pergunta chega por uma chamada, aceita na hora",
+        "description": "Código: `event_driven/agente_atendimento/agente.py`, linha 45 (`perguntar`).",
+        "operationId": "perguntar",
+        "tags": [
+          "agente_atendimento/agente.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversaId": {},
+                  "texto": {}
+                },
+                "required": [
+                  "conversaId",
+                  "texto"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8113",
+      "description": "contêiner agente-atendimento (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

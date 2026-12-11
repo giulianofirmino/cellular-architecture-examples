@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Generative cell · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `generative-cell`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8109) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/atendimento": {
+      "post": {
+        "summary": "Atendimento",
+        "description": "Código: `cellular/generative_cell/adaptadores/estilos.py`, linha 14 (`atendimento`).",
+        "operationId": "atendimento",
+        "tags": [
+          "generative_cell/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "resposta": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "clienteId": {},
+                  "mensagem": {}
+                },
+                "required": [
+                  "clienteId",
+                  "mensagem"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/atendimento/pedidos": {
+      "post": {
+        "summary": "Atendimento assincrono",
+        "description": "Código: `cellular/generative_cell/adaptadores/estilos.py`, linha 21 (`atendimento_assincrono`).",
+        "operationId": "atendimento_assincrono",
+        "tags": [
+          "generative_cell/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "clienteId": {},
+                  "mensagem": {},
+                  "callbackUrl": {},
+                  "conversaId": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "clienteId",
+                  "conversaId",
+                  "mensagem"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8109",
+      "description": "contêiner generative-cell (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

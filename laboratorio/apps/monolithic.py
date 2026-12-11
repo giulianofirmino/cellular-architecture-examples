@@ -4,11 +4,11 @@ O `principal.py` do livro cria os repositórios em memória dentro de `montar()`
 mesma, mas os repositórios ficam acessíveis, para cadastrar um filme e uma sessão ao subir e
 mostrar os IDs em GET /_dados. Assim dá para testar o fluxo da compra logo de cara:
 
-    curl localhost:8000/_dados
-    curl -X POST localhost:8000/compras -H 'Content-Type: application/json' \
+    curl localhost:8101/_dados
+    curl -X POST localhost:8101/compras -H 'Content-Type: application/json' \
          -d '{"clienteId": "cliente-1", "sessaoId": "<id da sessão>"}'
-    curl -X POST localhost:8000/compras/<id da compra>/assentos -d '{"assentos": ["F7", "F8"]}'
-    curl localhost:8000/compras/<id da compra>
+    curl -X POST localhost:8101/compras/<id da compra>/assentos -d '{"assentos": ["F7", "F8"]}'
+    curl localhost:8101/compras/<id da compra>
 """
 from __future__ import annotations
 

@@ -1,0 +1,216 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bilheteria · Legacy Modernization",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `legacy_modernization` · serviço `bilheteria`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8101) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/v1/sessoes/{id}/assentos": {
+      "get": {
+        "summary": "Rota da tela que vira o sinal command `ConsultarAssentosLivres`.",
+        "description": "Rota da tela que vira o sinal command `ConsultarAssentosLivres`.\n\nCódigo: `legacy_modernization/bilheteria/bfmf_rotas.py`, linha 4 (`get_v1_sessoes_id_assentos`).",
+        "operationId": "get_v1_sessoes_id_assentos",
+        "tags": [
+          "bilheteria/bfmf_rotas.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/sessoes/{id}/reservas": {
+      "post": {
+        "summary": "Rota da tela que vira o sinal command `ReservarAssentos`.",
+        "description": "Rota da tela que vira o sinal command `ReservarAssentos`.\n\nCódigo: `legacy_modernization/bilheteria/bfmf_rotas.py`, linha 5 (`post_v1_sessoes_id_reservas`).",
+        "operationId": "post_v1_sessoes_id_reservas",
+        "tags": [
+          "bilheteria/bfmf_rotas.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vendas": {
+      "post": {
+        "summary": "Rota da tela que vira o sinal command `CriarCompra`.",
+        "description": "Rota da tela que vira o sinal command `CriarCompra`.\n\nCódigo: `legacy_modernization/bilheteria/bfmf_rotas.py`, linha 6 (`post_v1_vendas`).",
+        "operationId": "post_v1_vendas",
+        "tags": [
+          "bilheteria/bfmf_rotas.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vendas/{id}": {
+      "get": {
+        "summary": "Rota da tela que vira o sinal command `ConsultarSituacaoCompra`.",
+        "description": "Rota da tela que vira o sinal command `ConsultarSituacaoCompra`.\n\nCódigo: `legacy_modernization/bilheteria/bfmf_rotas.py`, linha 7 (`get_v1_vendas_id`).",
+        "operationId": "get_v1_vendas_id",
+        "tags": [
+          "bilheteria/bfmf_rotas.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/vendas/{id}/cancelamento": {
+      "post": {
+        "summary": "Rota da tela que vira o sinal command `CancelarCompra`.",
+        "description": "Rota da tela que vira o sinal command `CancelarCompra`.\n\nCódigo: `legacy_modernization/bilheteria/bfmf_rotas.py`, linha 10 (`post_v1_vendas_id_cancelamento`).",
+        "operationId": "post_v1_vendas_id_cancelamento",
+        "tags": [
+          "bilheteria/bfmf_rotas.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vendas/{id}/ingressos": {
+      "get": {
+        "summary": "Rota da tela que vira o sinal command `ConsultarIngressos`.",
+        "description": "Rota da tela que vira o sinal command `ConsultarIngressos`.\n\nCódigo: `legacy_modernization/bilheteria/bfmf_rotas.py`, linha 9 (`get_v1_vendas_id_ingressos`).",
+        "operationId": "get_v1_vendas_id_ingressos",
+        "tags": [
+          "bilheteria/bfmf_rotas.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/vendas/{id}/pagamento": {
+      "get": {
+        "summary": "Rota da tela que vira o sinal command `ConsultarSituacaoPagamento`.",
+        "description": "Rota da tela que vira o sinal command `ConsultarSituacaoPagamento`.\n\nCódigo: `legacy_modernization/bilheteria/bfmf_rotas.py`, linha 8 (`get_v1_vendas_id_pagamento`).",
+        "operationId": "get_v1_vendas_id_pagamento",
+        "tags": [
+          "bilheteria/bfmf_rotas.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "contêiner bilheteria (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

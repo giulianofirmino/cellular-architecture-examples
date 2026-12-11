@@ -1,0 +1,229 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Monólito · Monolithic",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `monolithic` · serviço `monolito`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço roda no laboratório: suba com `python cinema.py subir monolithic` e use o **Try it out** (http://localhost:8101)."
+  },
+  "paths": {
+    "/_dados": {
+      "get": {
+        "summary": "Só no laboratório: os IDs criados ao subir, para usar nos testes.",
+        "description": "Só no laboratório: os IDs criados ao subir, para usar nos testes.\n\nCódigo: `laboratorio/apps/monolithic.py`, linha 44 (`dados`).",
+        "operationId": "dados",
+        "tags": [
+          "laboratorio/apps/monolithic.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "filme": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "titulo": {},
+                        "classificacao": {}
+                      }
+                    },
+                    "sessoes": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "eventosPublicados": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compras": {
+      "post": {
+        "summary": "Criar compra",
+        "description": "Código: `monolithic/compra_ingressos/adaptadores/entrada/http.py`, linha 11 (`criar_compra`).",
+        "operationId": "criar_compra",
+        "tags": [
+          "compra_ingressos/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Recusa de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "clienteId": {},
+                  "sessaoId": {},
+                  "idade": {}
+                },
+                "required": [
+                  "clienteId",
+                  "sessaoId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compras/{id}": {
+      "get": {
+        "summary": "Consultar compra",
+        "description": "Código: `monolithic/compra_ingressos/adaptadores/entrada/http.py`, linha 25 (`consultar_compra`).",
+        "operationId": "consultar_compra",
+        "tags": [
+          "compra_ingressos/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    },
+                    "assentos": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado"
+          }
+        }
+      }
+    },
+    "/compras/{id}/assentos": {
+      "post": {
+        "summary": "Reservar assentos",
+        "description": "Código: `monolithic/compra_ingressos/adaptadores/entrada/http.py`, linha 20 (`reservar_assentos`).",
+        "operationId": "reservar_assentos",
+        "tags": [
+          "compra_ingressos/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    },
+                    "valor": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assentos": {}
+                },
+                "required": [
+                  "assentos"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": true,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "contêiner monolito"
+    }
+  ]
+}

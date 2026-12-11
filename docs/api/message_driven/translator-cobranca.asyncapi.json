@@ -1,0 +1,116 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Translator cobrança · Message-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `message_driven/translator-cobranca`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "compras_aprovadas": {
+      "address": "compras_aprovadas",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    },
+    "compras_para_cobranca": {
+      "address": "compras_para_cobranca",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    }
+  },
+  "operations": {
+    "receive_compras_aprovadas": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/compras_aprovadas"
+      },
+      "summary": "Consome de compras_aprovadas",
+      "description": "Código: `message_driven/translator_cobranca/adaptadores/fluxo.py`, linha 9 (`consumidor`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compras_aprovadas/messages/Envelope"
+        }
+      ]
+    },
+    "send_compras_para_cobranca": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/compras_para_cobranca"
+      },
+      "summary": "Publica em compras_para_cobranca",
+      "description": "Código: `message_driven/translator_cobranca/adaptadores/fluxo.py`, linha 10 (`send_and_wait`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compras_para_cobranca/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

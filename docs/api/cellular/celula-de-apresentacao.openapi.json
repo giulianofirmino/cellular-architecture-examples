@@ -1,0 +1,154 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de apresentação · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-apresentacao`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8101) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/callbacks/respostas": {
+      "post": {
+        "summary": "a Projection tem o webhook: o BFF só tem canal de saída",
+        "description": "Código: `cellular/celula_de_apresentacao/adaptadores/estilos.py`, linha 101 (`ao_responder`).",
+        "operationId": "ao_responder",
+        "tags": [
+          "celula_de_apresentacao/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {},
+                  "type": {},
+                  "correlationid": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/checkout": {
+      "post": {
+        "summary": "Criar compra",
+        "description": "Código: `cellular/celula_de_apresentacao/adaptadores/estilos.py`, linha 21 (`criar_compra`).",
+        "operationId": "criar_compra",
+        "tags": [
+          "celula_de_apresentacao/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `comprar.executar`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/checkout/{id}": {
+      "get": {
+        "summary": "Consultar compra",
+        "description": "Código: `cellular/celula_de_apresentacao/adaptadores/estilos.py`, linha 25 (`consultar_compra`).",
+        "operationId": "consultar_compra",
+        "tags": [
+          "celula_de_apresentacao/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/compras": {
+      "post": {
+        "summary": "Retorno da compra",
+        "description": "Código: `cellular/celula_de_apresentacao/adaptadores/estilos.py`, linha 55 (`retorno_da_compra`).",
+        "operationId": "retorno_da_compra",
+        "tags": [
+          "celula_de_apresentacao/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "compraId": {},
+                  "situacao": {}
+                },
+                "required": [
+                  "compraId",
+                  "situacao"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "contêiner celula-de-apresentacao (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

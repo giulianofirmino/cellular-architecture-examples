@@ -1,0 +1,88 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de fachada · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-fachada`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8102) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/callbacks/respostas": {
+      "post": {
+        "summary": "a Projection: as respostas dos comandos da API",
+        "description": "Código: `cellular/celula_de_fachada/adaptadores/estilos.py`, linha 97 (`ao_responder`).",
+        "operationId": "ao_responder",
+        "tags": [
+          "celula_de_fachada/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {},
+                  "type": {},
+                  "correlationid": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/compras": {
+      "post": {
+        "summary": "o contrato com os parceiros não muda entre os estilos",
+        "description": "Código: `cellular/celula_de_fachada/adaptadores/estilos.py`, linha 24 (`criar_compra`).",
+        "operationId": "criar_compra",
+        "tags": [
+          "celula_de_fachada/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `criar.executar`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8102",
+      "description": "contêiner celula-de-fachada (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

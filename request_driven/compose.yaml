@@ -1,0 +1,83 @@
+# Gerado por laboratorio/gerar_compose.py a partir de laboratorio/arquiteturas.json.
+# Não edite à mão: mude o manifesto (ou os imports) e rode `python cinema.py gerar`.
+
+# Request-Driven: Chamadas síncronas: REST, gRPC, GraphQL, callbacks, API Gateway e BFF.
+# Subir:  python cinema.py subir request_driven        (ou: docker compose -f request_driven/compose.yaml up -d --build)
+# Testar: python cinema.py testar request_driven       (ou: docker compose -f request_driven/compose.yaml run --rm testes)
+name: cinema-request-driven
+
+x-ambiente: &ambiente
+  KAFKA: "kafka:9092"
+  MONGO: "mongodb://mongo:27017"
+  DATABASE_URL_POSTGRES: "postgresql://cinema:cinema@postgres:5432/cinema"
+  ESDB_URI: "esdb://eventstore:2113?tls=false"
+  NATS_URL: "nats://nats:4222"
+  SIGNAL_INBOX: "${SIGNAL_INBOX:-nats}"
+  SIGNAL_REGISTRY: "${SIGNAL_REGISTRY:-http://registry:8000}"
+  ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+  VOYAGE_API_KEY: "${VOYAGE_API_KEY:-}"
+  PORTAL: "http://localhost:8080"
+
+services:
+  # infraestrutura
+  postgres:
+    extends: { file: ../infra/servicos.yaml, service: postgres }
+
+  # um contêiner por serviço, cada um com a sua imagem e a sua porta
+  bff:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: bff }
+    image: nosso-cinema/request-driven-bff
+    environment: *ambiente
+    ports: ["8101:8000"]          # http://localhost:8101/_saude
+  app-bff:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: app-bff }
+    image: nosso-cinema/request-driven-app-bff
+    environment: *ambiente
+    ports: ["8102:8000"]          # http://localhost:8102/_saude
+  orchestration-control:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: orchestration-control }
+    image: nosso-cinema/request-driven-orchestration-control
+    environment: *ambiente
+    ports: ["8103:8000"]          # http://localhost:8103/_saude
+  compra-ingressos:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: compra-ingressos }
+    image: nosso-cinema/request-driven-compra-ingressos
+    environment: *ambiente
+    ports: ["8104:8000"]          # http://localhost:8104/_saude
+  carrinho-compras:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: carrinho-compras }
+    image: nosso-cinema/request-driven-carrinho-compras
+    environment: *ambiente
+    ports: ["8105:8000"]          # http://localhost:8105/_saude
+  emissao-ingressos:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: emissao-ingressos }
+    image: nosso-cinema/request-driven-emissao-ingressos
+    environment: *ambiente
+    ports: ["8106:8000"]          # http://localhost:8106/_saude
+  gestao-filmes:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: gestao-filmes }
+    image: nosso-cinema/request-driven-gestao-filmes
+    environment: *ambiente
+    ports: ["8107:8000"]          # http://localhost:8107/_saude
+  meus-ingressos-vas:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: meus-ingressos-vas }
+    image: nosso-cinema/request-driven-meus-ingressos-vas
+    environment: *ambiente
+    ports: ["8108:8000"]          # http://localhost:8108/_saude
+  sessao-vas:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: sessao-vas }
+    image: nosso-cinema/request-driven-sessao-vas
+    environment: *ambiente
+    ports: ["8109:8000"]          # http://localhost:8109/_saude
+
+  # o portal com a documentação das APIs: http://localhost:8080
+  docs:
+    extends: { file: ../infra/servicos.yaml, service: docs }
+
+  # verificação e testes da arquitetura: python cinema.py testar request_driven
+  testes:
+    build: { context: .., dockerfile: request_driven/Dockerfile, target: testes }
+    image: nosso-cinema/request-driven-testes
+    profiles: [testes]
+    environment: *ambiente
+    depends_on: [postgres]

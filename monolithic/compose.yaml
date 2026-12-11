@@ -1,0 +1,39 @@
+# Gerado por laboratorio/gerar_compose.py a partir de laboratorio/arquiteturas.json.
+# Não edite à mão: mude o manifesto (ou os imports) e rode `python cinema.py gerar`.
+
+# Monolithic: Monólito modular: os módulos do Nosso Cinema num único processo, ligados por ACL.
+# Subir:  python cinema.py subir monolithic        (ou: docker compose -f monolithic/compose.yaml up -d --build)
+# Testar: python cinema.py testar monolithic       (ou: docker compose -f monolithic/compose.yaml run --rm testes)
+name: cinema-monolithic
+
+x-ambiente: &ambiente
+  KAFKA: "kafka:9092"
+  MONGO: "mongodb://mongo:27017"
+  DATABASE_URL_POSTGRES: "postgresql://cinema:cinema@postgres:5432/cinema"
+  ESDB_URI: "esdb://eventstore:2113?tls=false"
+  NATS_URL: "nats://nats:4222"
+  SIGNAL_INBOX: "${SIGNAL_INBOX:-nats}"
+  SIGNAL_REGISTRY: "${SIGNAL_REGISTRY:-http://registry:8000}"
+  ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+  VOYAGE_API_KEY: "${VOYAGE_API_KEY:-}"
+  PORTAL: "http://localhost:8080"
+
+services:
+
+  # um contêiner por serviço, cada um com a sua imagem e a sua porta
+  monolito:
+    build: { context: .., dockerfile: monolithic/Dockerfile, target: monolito }
+    image: nosso-cinema/monolithic-monolito
+    environment: *ambiente
+    ports: ["8101:8000"]          # http://localhost:8101/_saude
+
+  # o portal com a documentação das APIs: http://localhost:8080
+  docs:
+    extends: { file: ../infra/servicos.yaml, service: docs }
+
+  # verificação e testes da arquitetura: python cinema.py testar monolithic
+  testes:
+    build: { context: .., dockerfile: monolithic/Dockerfile, target: testes }
+    image: nosso-cinema/monolithic-testes
+    profiles: [testes]
+    environment: *ambiente

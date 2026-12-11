@@ -1,0 +1,126 @@
+# Gerado por laboratorio/gerar_compose.py a partir de laboratorio/arquiteturas.json.
+# Não edite à mão: mude o manifesto (ou os imports) e rode `python cinema.py gerar`.
+
+# Event-Driven: Eventos no Kafka, Outbox, CDC, Event Sourcing no EventStoreDB e projeções no MongoDB.
+# Subir:  python cinema.py subir event_driven        (ou: docker compose -f event_driven/compose.yaml up -d --build)
+# Testar: python cinema.py testar event_driven       (ou: docker compose -f event_driven/compose.yaml run --rm testes)
+name: cinema-event-driven
+
+x-ambiente: &ambiente
+  KAFKA: "kafka:9092"
+  MONGO: "mongodb://mongo:27017"
+  DATABASE_URL_POSTGRES: "postgresql://cinema:cinema@postgres:5432/cinema"
+  ESDB_URI: "esdb://eventstore:2113?tls=false"
+  NATS_URL: "nats://nats:4222"
+  SIGNAL_INBOX: "${SIGNAL_INBOX:-nats}"
+  SIGNAL_REGISTRY: "${SIGNAL_REGISTRY:-http://registry:8000}"
+  ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+  VOYAGE_API_KEY: "${VOYAGE_API_KEY:-}"
+  PORTAL: "http://localhost:8080"
+
+services:
+  # infraestrutura
+  postgres:
+    extends: { file: ../infra/servicos.yaml, service: postgres }
+  mongo:
+    extends: { file: ../infra/servicos.yaml, service: mongo }
+  kafka:
+    extends: { file: ../infra/servicos.yaml, service: kafka }
+  eventstoredb:
+    extends: { file: ../infra/servicos.yaml, service: eventstoredb }
+  rabbitmq:
+    extends: { file: ../infra/servicos.yaml, service: rabbitmq }
+
+  # um contêiner por serviço, cada um com a sua imagem e a sua porta
+  bff:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: bff }
+    image: nosso-cinema/event-driven-bff
+    environment: *ambiente
+    ports: ["8101:8000"]          # http://localhost:8101/_saude
+  compra-ingressos:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: compra-ingressos }
+    image: nosso-cinema/event-driven-compra-ingressos
+    environment: *ambiente
+    ports: ["8102:8000"]          # http://localhost:8102/_saude
+  emissao-ingressos:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: emissao-ingressos }
+    image: nosso-cinema/event-driven-emissao-ingressos
+    environment: *ambiente
+    ports: ["8103:8000"]          # http://localhost:8103/_saude
+  meus-ingressos-vas:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: meus-ingressos-vas }
+    image: nosso-cinema/event-driven-meus-ingressos-vas
+    environment: *ambiente
+    ports: ["8104:8000"]          # http://localhost:8104/_saude
+  ocupacao-sessoes:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: ocupacao-sessoes }
+    image: nosso-cinema/event-driven-ocupacao-sessoes
+    environment: *ambiente
+    ports: ["8105:8000"]          # http://localhost:8105/_saude
+  compositor-compras:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: compositor-compras }
+    image: nosso-cinema/event-driven-compositor-compras
+    environment: *ambiente
+    ports: ["8106:8000"]          # http://localhost:8106/_saude
+  merge-vitrine:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: merge-vitrine }
+    image: nosso-cinema/event-driven-merge-vitrine
+    environment: *ambiente
+    ports: ["8107:8000"]          # http://localhost:8107/_saude
+  notificacao:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: notificacao }
+    image: nosso-cinema/event-driven-notificacao
+    environment: *ambiente
+    ports: ["8108:8000"]          # http://localhost:8108/_saude
+  analytics:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: analytics }
+    image: nosso-cinema/event-driven-analytics
+    environment: *ambiente
+    ports: ["8109:8000"]          # http://localhost:8109/_saude
+  subscriber-emissao-ingressos:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: subscriber-emissao-ingressos }
+    image: nosso-cinema/event-driven-subscriber-emissao-ingressos
+    environment: *ambiente
+    ports: ["8110:8000"]          # http://localhost:8110/_saude
+  re-executor-emissao:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: re-executor-emissao }
+    image: nosso-cinema/event-driven-re-executor-emissao
+    environment: *ambiente
+    ports: ["8111:8000"]          # http://localhost:8111/_saude
+  sink-de-ingressos:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: sink-de-ingressos }
+    image: nosso-cinema/event-driven-sink-de-ingressos
+    environment: *ambiente
+    ports: ["8112:8000"]          # http://localhost:8112/_saude
+  agente-atendimento:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: agente-atendimento }
+    image: nosso-cinema/event-driven-agente-atendimento
+    environment: *ambiente
+    ports: ["8113:8000"]          # http://localhost:8113/_saude
+  agente-trocas:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: agente-trocas }
+    image: nosso-cinema/event-driven-agente-trocas
+    environment: *ambiente
+    ports: ["8114:8000"]          # http://localhost:8114/_saude
+  servidor-a2a:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: servidor-a2a }
+    image: nosso-cinema/event-driven-servidor-a2a
+    environment: *ambiente
+    ports: ["8115:8000"]          # http://localhost:8115/_saude
+  servidor-mcp:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: servidor-mcp }
+    image: nosso-cinema/event-driven-servidor-mcp
+    environment: *ambiente
+    ports: ["8116:8000"]          # http://localhost:8116/_saude
+
+  # o portal com a documentação das APIs: http://localhost:8080
+  docs:
+    extends: { file: ../infra/servicos.yaml, service: docs }
+
+  # verificação e testes da arquitetura: python cinema.py testar event_driven
+  testes:
+    build: { context: .., dockerfile: event_driven/Dockerfile, target: testes }
+    image: nosso-cinema/event-driven-testes
+    profiles: [testes]
+    environment: *ambiente
+    depends_on: [postgres, mongo, kafka, eventstoredb, rabbitmq]

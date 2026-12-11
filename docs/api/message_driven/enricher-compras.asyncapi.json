@@ -1,0 +1,116 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Enricher compras · Message-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `message_driven/enricher-compras`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "compras_enriquecidas": {
+      "address": "compras_enriquecidas",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    },
+    "compras_eventos": {
+      "address": "compras_eventos",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    }
+  },
+  "operations": {
+    "send_compras_enriquecidas": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/compras_enriquecidas"
+      },
+      "summary": "Publica em compras_enriquecidas",
+      "description": "Código: `message_driven/enricher_compras/adaptadores/fluxo.py`, linha 22 (`send_and_wait`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compras_enriquecidas/messages/Envelope"
+        }
+      ]
+    },
+    "receive_compras_eventos": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/compras_eventos"
+      },
+      "summary": "Consome de compras_eventos",
+      "description": "Código: `message_driven/enricher_compras/adaptadores/fluxo.py`, linha 20 (`consumidor`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compras_eventos/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

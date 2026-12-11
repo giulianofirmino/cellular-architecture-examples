@@ -1,0 +1,104 @@
+# Gerado por laboratorio/gerar_compose.py a partir de laboratorio/arquiteturas.json.
+# Não edite à mão: mude o manifesto (ou os imports) e rode `python cinema.py gerar`.
+
+# Signal-Driven: Células que se comunicam por sinais no Signal Stream (Signal Registry, Subscribers e Supervisor).
+# Subir:  python cinema.py subir signal_driven        (ou: docker compose -f signal_driven/compose.yaml up -d --build)
+# Testar: python cinema.py testar signal_driven       (ou: docker compose -f signal_driven/compose.yaml run --rm testes)
+name: cinema-signal-driven
+
+x-ambiente: &ambiente
+  KAFKA: "kafka:9092"
+  MONGO: "mongodb://mongo:27017"
+  DATABASE_URL_POSTGRES: "postgresql://cinema:cinema@postgres:5432/cinema"
+  ESDB_URI: "esdb://eventstore:2113?tls=false"
+  NATS_URL: "nats://nats:4222"
+  SIGNAL_INBOX: "${SIGNAL_INBOX:-nats}"
+  SIGNAL_REGISTRY: "${SIGNAL_REGISTRY:-http://registry:8000}"
+  ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+  VOYAGE_API_KEY: "${VOYAGE_API_KEY:-}"
+  PORTAL: "http://localhost:8080"
+
+services:
+  # infraestrutura
+  nats:
+    extends: { file: ../infra/servicos.yaml, service: nats }
+  kafka:
+    extends: { file: ../infra/servicos.yaml, service: kafka }
+  rabbitmq:
+    extends: { file: ../infra/servicos.yaml, service: rabbitmq }
+  mongo:
+    extends: { file: ../infra/servicos.yaml, service: mongo }
+
+  # um contêiner por serviço, cada um com a sua imagem e a sua porta
+  compra-ingressos:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: compra-ingressos }
+    image: nosso-cinema/signal-driven-compra-ingressos
+    environment: *ambiente
+    ports: ["8101:8000"]          # http://localhost:8101/_saude
+  carrinho-compras:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: carrinho-compras }
+    image: nosso-cinema/signal-driven-carrinho-compras
+    environment: *ambiente
+    ports: ["8102:8000"]          # http://localhost:8102/_saude
+  emissao-ingressos:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: emissao-ingressos }
+    image: nosso-cinema/signal-driven-emissao-ingressos
+    environment: *ambiente
+    ports: ["8103:8000"]          # http://localhost:8103/_saude
+  gestao-filmes:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: gestao-filmes }
+    image: nosso-cinema/signal-driven-gestao-filmes
+    environment: *ambiente
+    ports: ["8104:8000"]          # http://localhost:8104/_saude
+  meus-ingressos-vas:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: meus-ingressos-vas }
+    image: nosso-cinema/signal-driven-meus-ingressos-vas
+    environment: *ambiente
+    ports: ["8105:8000"]          # http://localhost:8105/_saude
+  meus-ingressos-mfe:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: meus-ingressos-mfe }
+    image: nosso-cinema/signal-driven-meus-ingressos-mfe
+    environment: *ambiente
+    ports: ["8106:8000"]          # http://localhost:8106/_saude
+  ocupacao-sessoes-vas:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: ocupacao-sessoes-vas }
+    image: nosso-cinema/signal-driven-ocupacao-sessoes-vas
+    environment: *ambiente
+    ports: ["8107:8000"]          # http://localhost:8107/_saude
+  deteccao-fraudes-inf:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: deteccao-fraudes-inf }
+    image: nosso-cinema/signal-driven-deteccao-fraudes-inf
+    environment: *ambiente
+    ports: ["8108:8000"]          # http://localhost:8108/_saude
+  atendimento-cliente-agt:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: atendimento-cliente-agt }
+    image: nosso-cinema/signal-driven-atendimento-cliente-agt
+    environment: *ambiente
+    ports: ["8109:8000"]          # http://localhost:8109/_saude
+  recomendacao-filmes-agt:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: recomendacao-filmes-agt }
+    image: nosso-cinema/signal-driven-recomendacao-filmes-agt
+    environment: *ambiente
+    ports: ["8110:8000"]          # http://localhost:8110/_saude
+  servidor-a2a:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: servidor-a2a }
+    image: nosso-cinema/signal-driven-servidor-a2a
+    environment: *ambiente
+    ports: ["8111:8000"]          # http://localhost:8111/_saude
+  servidor-mcp:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: servidor-mcp }
+    image: nosso-cinema/signal-driven-servidor-mcp
+    environment: *ambiente
+    ports: ["8112:8000"]          # http://localhost:8112/_saude
+
+  # o portal com a documentação das APIs: http://localhost:8080
+  docs:
+    extends: { file: ../infra/servicos.yaml, service: docs }
+
+  # verificação e testes da arquitetura: python cinema.py testar signal_driven
+  testes:
+    build: { context: .., dockerfile: signal_driven/Dockerfile, target: testes }
+    image: nosso-cinema/signal-driven-testes
+    profiles: [testes]
+    environment: *ambiente
+    depends_on: [nats, kafka, rabbitmq, mongo]

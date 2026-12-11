@@ -1,0 +1,116 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Splitter itens · Message-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `message_driven/splitter-itens`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "compras_eventos": {
+      "address": "compras_eventos",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    },
+    "itens_compra": {
+      "address": "itens_compra",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    }
+  },
+  "operations": {
+    "receive_compras_eventos": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/compras_eventos"
+      },
+      "summary": "Consome de compras_eventos",
+      "description": "Código: `message_driven/splitter_itens/adaptadores/fluxo.py`, linha 9 (`consumidor`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compras_eventos/messages/Envelope"
+        }
+      ]
+    },
+    "send_itens_compra": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/itens_compra"
+      },
+      "summary": "Publica em itens_compra",
+      "description": "Código: `message_driven/splitter_itens/adaptadores/fluxo.py`, linha 11 (`send_and_wait`).",
+      "messages": [
+        {
+          "$ref": "#/channels/itens_compra/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

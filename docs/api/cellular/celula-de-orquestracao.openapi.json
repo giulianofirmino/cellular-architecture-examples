@@ -1,0 +1,64 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de orquestração · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-orquestracao`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8103) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/webhooks/etapas": {
+      "post": {
+        "summary": "Etapa concluida",
+        "description": "Código: `cellular/celula_de_orquestracao/adaptadores/estilos.py`, linha 54 (`etapa_concluida`).",
+        "operationId": "etapa_concluida",
+        "tags": [
+          "celula_de_orquestracao/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {},
+                  "kind": {},
+                  "data": {},
+                  "id": {}
+                },
+                "required": [
+                  "data",
+                  "id",
+                  "kind",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8103",
+      "description": "contêiner celula-de-orquestracao (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

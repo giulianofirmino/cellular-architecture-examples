@@ -1,0 +1,109 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de abstração · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-abstracao`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8105) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/pagamentos": {
+      "post": {
+        "summary": "Pedir pagamento",
+        "description": "Código: `cellular/celula_de_abstracao/adaptadores/estilos.py`, linha 62 (`pedir_pagamento`).",
+        "operationId": "pedir_pagamento",
+        "tags": [
+          "celula_de_abstracao/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "compraId": {},
+                  "valor": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "compraId",
+                  "valor"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/gateway": {
+      "post": {
+        "summary": "Resultado do gateway",
+        "description": "Código: `cellular/celula_de_abstracao/adaptadores/estilos.py`, linha 26 (`resultado_do_gateway`).",
+        "operationId": "resultado_do_gateway",
+        "tags": [
+          "celula_de_abstracao/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pagamentoId": {},
+                  "status": {},
+                  "autorizacao": {}
+                },
+                "required": [
+                  "pagamentoId",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8105",
+      "description": "contêiner celula-de-abstracao (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

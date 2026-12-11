@@ -1,0 +1,128 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Detecção fraudes · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `deteccao-fraudes` do grupo Vendas: os sinais que emite e os que recebe, como declarados em `signal_driven/deteccao_fraudes_inf/adaptadores/sinais.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "sinal_FraudeDetectada": {
+      "address": "sdf.signals.{prioridade}.{kind}.FraudeDetectada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "FraudeDetectada": {
+          "$ref": "#/components/messages/FraudeDetectada"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_FraudeDetectada": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_FraudeDetectada"
+      },
+      "summary": "Emite FraudeDetectada",
+      "description": "Declarado em `signal_driven/deteccao_fraudes_inf/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_FraudeDetectada/messages/FraudeDetectada"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "FraudeDetectada": {
+        "name": "FraudeDetectada",
+        "title": "FraudeDetectada",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "FraudeDetectada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

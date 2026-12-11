@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""cinema: a CLI do laboratório do Nosso Cinema. Monta e sobe cada arquitetura do livro com Docker Compose.
+"""cinema: a CLI do laboratório do Nosso Cinema. Sobe cada arquitetura do livro com o compose.yaml dela.
 
-    python cinema.py                         menu interativo: escolha a arquitetura e o que fazer
-    python cinema.py listar                  as arquiteturas, o que cada uma sobe e as portas
-    python cinema.py subir event_driven      infraestrutura + laboratório + portal de docs
-    python cinema.py status                  o que está no ar
-    python cinema.py logs event_driven       acompanha o laboratório (verificação, testes, aplicação)
-    python cinema.py testar event_driven     roda de novo a verificação e os testes da arquitetura
-    python cinema.py shell event_driven      um terminal dentro do laboratório
-    python cinema.py descer event_driven     para tudo (--limpar apaga também os dados)
-    python cinema.py docs                    regera a documentação das APIs (docs/api)
-    python cinema.py portal                  sobe só o portal de docs em http://localhost:8080
-    python cinema.py doutor                  confere se o Docker e o Compose estão prontos
+Cada arquitetura tem o seu compose.yaml e o seu Dockerfile (event_driven/compose.yaml, ...): um contêiner por
+serviço, cada um com a sua imagem e a sua porta, mais a infraestrutura que a arquitetura usa e o portal de docs.
+
+    python cinema.py                           menu interativo: escolha a arquitetura e o que fazer
+    python cinema.py listar                    as arquiteturas, os serviços de cada uma e as portas
+    python cinema.py subir event_driven        infraestrutura + um contêiner por serviço + portal de docs
+    python cinema.py status                    o que está no ar
+    python cinema.py logs event_driven [svc]   acompanha os logs (de todos, ou de um serviço)
+    python cinema.py testar event_driven       verificação dos exemplos e testes, no contêiner de testes
+    python cinema.py shell event_driven [svc]  um terminal no contêiner de testes (ou num serviço)
+    python cinema.py descer event_driven       para tudo (--limpar apaga também os dados)
+    python cinema.py docs                      regera a documentação das APIs (docs/api)
+    python cinema.py gerar                     regera os compose.yaml e Dockerfile das arquiteturas
+    python cinema.py portal                    sobe só o portal de docs em http://localhost:8080
+    python cinema.py doutor                    confere se o Docker e o Compose estão prontos
 
 Só usa a biblioteca padrão do Python (3.9+). Precisa do Docker com o Compose v2.20 ou mais novo.
 """
@@ -57,21 +61,14 @@ def projeto(arq: str) -> str:
     return f"cinema-{arq.replace('_', '-')}"
 
 
-def compose(arq: str | None, *args: str, broker: str | None = None, checar: bool = True,
-            capturar: bool = False) -> subprocess.CompletedProcess:
+def compose(arq: str, *args: str, broker: str | None = None, checar: bool = True) -> subprocess.CompletedProcess:
+    """docker compose -f <arquitetura>/compose.yaml ..."""
     env = dict(os.environ)
-    comando = compose_base() + ["-f", str(RAIZ / "compose.yaml")]
-    if arq:
-        env["ARQUITETURA"] = arq
-        comando += ["-p", projeto(arq)]
-        perfil = ARQUITETURAS[arq]["perfil"]
-        if perfil:
-            comando += ["--profile", perfil]
     if broker:
         env["SIGNAL_INBOX"] = broker
-    comando += list(args)
+    comando = compose_base() + ["-f", str((RAIZ / arq / "compose.yaml").relative_to(RAIZ)), *args]
     print(cor("$ " + " ".join(comando), "2"))
-    r = subprocess.run(comando, cwd=RAIZ, env=env, capture_output=capturar, text=True)
+    r = subprocess.run(comando, cwd=RAIZ, env=env)
     if checar and r.returncode != 0:
         erro("O comando acima falhou.")
         sys.exit(r.returncode)
@@ -120,11 +117,12 @@ def projetos_no_ar() -> list[str]:
 
 def cmd_listar(_):
     for a, info in ARQUITETURAS.items():
-        print(cor(f"\n{info['nome']}", "1") + cor(f"  ({a})", "2"))
+        print(cor(f"\n{info['nome']}", "1") + cor(f"  ({a}/compose.yaml)", "2"))
         print(f"  {info['descricao']}")
-        print(f"  Infraestrutura: {', '.join(info['infra']) or 'nenhuma (roda em memória)'}")
-        print(f"  Aplicação no laboratório: {'sim, em http://localhost:8000' if info.get('aplicacao') else 'ainda não; a página :8000 diz o que testar'}")
-        print(f"  Testes: {', '.join(info['testes'])}")
+        print(f"  Infraestrutura: {', '.join(info['infra']) or 'nenhuma'}")
+        print(f"  Serviços ({len(info['servicos'])}, um contêiner cada):")
+        for nome, s in info["servicos"].items():
+            print(f"    {nome:<30} :{s['porta']}  {'executando' if s.get('executavel') else 'contrato'}  {cor(s['pasta'], '2')}")
         if info.get("notas"):
             print(f"  Nota: {info['notas']}")
         print(cor(f"  python cinema.py subir {a}", "36"))
@@ -134,27 +132,26 @@ def cmd_subir(a):
     arq = escolher_arquitetura(a.arquitetura)
     info = ARQUITETURAS[arq]
     broker = a.broker or ("nats" if arq in ("signal_driven", "cellular") else None)
-    outros = [p for p in projetos_no_ar() if p != projeto(arq)]
-    for p in outros:
-        aviso(f"Parando {p} para liberar as portas (8000, 8080 e as da infraestrutura).")
-        subprocess.run(compose_base() + ["-p", p, "down"], cwd=RAIZ)
-    servicos = [] if not a.sem_portal else ["laboratorio"] + info["infra"]
+    for p in projetos_no_ar():
+        if p != projeto(arq):
+            aviso(f"Parando {p} para liberar as portas.")
+            subprocess.run(compose_base() + ["-p", p, "down", "--remove-orphans"], cwd=RAIZ)
+    servicos = [] if not a.sem_portal else info["infra"] + list(info["servicos"])
     compose(arq, "up", "-d", *([] if a.sem_build else ["--build"]), "--remove-orphans", *servicos, broker=broker)
     print()
-    ok(f"{info['nome']} no ar (projeto {projeto(arq)}).")
-    if info.get("aplicacao"):
-        print(f"  Aplicação:   http://localhost:8000   (rotas em /_rotas)")
-    else:
-        print(f"  Laboratório: http://localhost:8000   (o que está disponível e como testar)")
+    ok(f"{info['nome']} no ar: {len(info['servicos'])} serviço(s), cada um no seu contêiner (projeto {projeto(arq)}).")
+    for nome, s in info["servicos"].items():
+        situacao = "executando" if s.get("executavel") else "contrato: rotas respondem 501 com o caminho até o código"
+        print(f"  {nome:<30} http://localhost:{s['porta']}/_saude   {cor(situacao, '2')}")
     if not a.sem_portal:
-        print(f"  Docs:        http://localhost:8080/#{arq}")
+        print(f"  {'docs':<30} http://localhost:8080/#{arq}")
     for s in info["infra"]:
-        print(f"  {s:<12} {PORTAS[s]}")
+        print(f"  {s:<30} {PORTAS[s]}")
     if broker and arq in ("signal_driven", "cellular"):
         print(f"  Signal Stream: SIGNAL_INBOX={broker} (troque com --broker {'|'.join(BROKERS)})")
     if info.get("notas"):
         aviso(info["notas"])
-    print(f"\n  O laboratório verifica os exemplos e roda os testes ao subir: python cinema.py logs {arq}")
+    print(f"\n  Testes: python cinema.py testar {arq}    Logs: python cinema.py logs {arq} <serviço>")
 
 
 def cmd_descer(a):
@@ -184,46 +181,42 @@ def cmd_status(_):
 
 def cmd_logs(a):
     arq = escolher_arquitetura(a.arquitetura)
-    compose(arq, "logs", "-f", "--tail", "200", a.servico or "laboratorio", checar=False)
-
-
-def no_ar(arq: str) -> bool:
-    return projeto(arq) in projetos_no_ar()
+    compose(arq, "logs", "-f", "--tail", "200", *([a.servico] if a.servico else []), checar=False)
 
 
 def cmd_testar(a):
     arq = escolher_arquitetura(a.arquitetura)
-    info = ARQUITETURAS[arq]
-    passos = [["python", "verificar.py", arq]] + [["python", t] for t in info["testes"]]
-    falhas = 0
-    for passo in passos:
-        if no_ar(arq):
-            r = compose(arq, "exec", "-T", "laboratorio", *passo, checar=False)
-        else:
-            r = compose(arq, "run", "--rm", "--no-deps", "laboratorio", *passo, checar=False)
-        falhas += r.returncode != 0
-    (ok if not falhas else erro)(f"{len(passos) - falhas} de {len(passos)} passaram.")
-    sys.exit(1 if falhas else 0)
+    r = compose(arq, "--profile", "testes", "run", "--rm", "--build", "testes", checar=False)
+    (ok if r.returncode == 0 else erro)("Verificação e testes " + ("passaram." if r.returncode == 0 else "falharam."))
+    sys.exit(r.returncode)
 
 
 def cmd_shell(a):
     arq = escolher_arquitetura(a.arquitetura)
-    if not no_ar(arq):
-        aviso(f"{arq} não está no ar; subindo o laboratório antes.")
-        compose(arq, "up", "-d", "laboratorio")
-    compose(arq, "exec", "laboratorio", "bash", checar=False)
+    if a.servico:
+        compose(arq, "exec", a.servico, "bash", checar=False)
+    else:
+        compose(arq, "--profile", "testes", "run", "--rm", "--build", "testes", "bash", checar=False)
 
 
 def cmd_docs(a):
     r = subprocess.run([sys.executable, str(RAIZ / "laboratorio" / "gerar_docs.py")], cwd=RAIZ)
     if r.returncode != 0:
         aviso("Não consegui gerar com o Python daqui; gerando dentro do laboratório.")
-        compose("monolithic", "run", "--rm", "--no-deps", "laboratorio", "python", "laboratorio/gerar_docs.py")
-    ok("Documentação regerada em docs/api. Com o portal no ar, é só recarregar http://localhost:8080")
+        compose("monolithic", "--profile", "testes", "run", "--rm", "--build", "-v", f"{RAIZ / 'docs'}:/exemplos/docs",
+                "testes", "python", "laboratorio/gerar_docs.py")
+    subprocess.run([sys.executable, str(RAIZ / "laboratorio" / "gerar_compose.py")], cwd=RAIZ, capture_output=True)
+    ok("Documentação regerada em docs/api (e os Dockerfiles, que copiam as docs de cada serviço). "
+       "Com o portal no ar, é só recarregar http://localhost:8080")
+
+
+def cmd_gerar(_):
+    subprocess.run([sys.executable, str(RAIZ / "laboratorio" / "gerar_compose.py")], cwd=RAIZ, check=True)
+    ok("compose.yaml e Dockerfile regerados em cada pasta de arquitetura.")
 
 
 def cmd_portal(_):
-    subprocess.run(compose_base() + ["-f", str(RAIZ / "compose.yaml"), "-p", "cinema-docs", "up", "-d", "--build", "docs"],
+    subprocess.run(compose_base() + ["-f", "infra/servicos.yaml", "-p", "cinema-docs", "up", "-d", "--build", "docs"],
                    cwd=RAIZ, check=True)
     ok("Portal de docs em http://localhost:8080")
 
@@ -246,13 +239,13 @@ def cmd_doutor(_):
         if partes >= [2, 20]:
             ok(f"Docker Compose {versao}")
         else:
-            erro(f"Docker Compose {versao}: precisa do 2.20 ou mais novo (por causa do include do compose.yaml).")
+            erro(f"Docker Compose {versao}: precisa do 2.20 ou mais novo.")
             tudo = False
     else:
         erro("Docker Compose v2 não encontrado.")
         tudo = False
     ok(f"Python {sys.version.split()[0]}")
-    for porta in (8000, 8080):
+    for porta in (8080, 8101):
         import socket
         with socket.socket() as s:
             if s.connect_ex(("127.0.0.1", porta)) == 0:
@@ -264,8 +257,8 @@ def cmd_doutor(_):
 
 def menu():
     arq = menu_arquitetura()
-    acoes = [("subir", "subir (infraestrutura + laboratório + docs)"), ("logs", "ver os logs do laboratório"),
-             ("testar", "rodar a verificação e os testes"), ("shell", "abrir um terminal no laboratório"),
+    acoes = [("subir", "subir (infraestrutura + um contêiner por serviço + docs)"), ("logs", "ver os logs"),
+             ("testar", "rodar a verificação e os testes"), ("shell", "abrir um terminal no contêiner de testes"),
              ("descer", "parar")]
     print(cor(f"\n{ARQUITETURAS[arq]['nome']}", "1"))
     for i, (_, rotulo) in enumerate(acoes, 1):
@@ -287,10 +280,10 @@ def main():
                                 epilog="Arquiteturas: " + ", ".join(ARQUITETURAS))
     sub = p.add_subparsers(dest="comando")
     sub.add_parser("listar", help="as arquiteturas e o que cada uma sobe").set_defaults(f=cmd_listar)
-    s = sub.add_parser("subir", help="sobe a infraestrutura, o laboratório e o portal de docs")
+    s = sub.add_parser("subir", help="sobe a infraestrutura, um contêiner por serviço e o portal de docs")
     s.add_argument("arquitetura", nargs="?")
     s.add_argument("--broker", choices=BROKERS, help="broker do Signal Stream (signal_driven e cellular); padrão: nats")
-    s.add_argument("--sem-build", action="store_true", help="não reconstrói a imagem do laboratório")
+    s.add_argument("--sem-build", action="store_true", help="não reconstrói as imagens")
     s.add_argument("--sem-portal", action="store_true", help="não sobe o portal de docs")
     s.set_defaults(f=cmd_subir)
     s = sub.add_parser("descer", help="para a arquitetura (ou todas)")
@@ -299,17 +292,19 @@ def main():
     s.add_argument("--limpar", action="store_true", help="apaga também os volumes (dados)")
     s.set_defaults(f=cmd_descer)
     sub.add_parser("status", help="o que está no ar").set_defaults(f=cmd_status)
-    s = sub.add_parser("logs", help="acompanha os logs (do laboratório, ou de um serviço)")
+    s = sub.add_parser("logs", help="acompanha os logs (de todos, ou de um serviço)")
     s.add_argument("arquitetura", nargs="?")
-    s.add_argument("servico", nargs="?", help="ex.: kafka, nats, postgres; padrão: laboratorio")
+    s.add_argument("servico", nargs="?", help="ex.: compra-ingressos, kafka, nats; padrão: todos")
     s.set_defaults(f=cmd_logs)
-    s = sub.add_parser("testar", help="roda a verificação e os testes da arquitetura")
+    s = sub.add_parser("testar", help="verificação dos exemplos e testes, no contêiner de testes")
     s.add_argument("arquitetura", nargs="?")
     s.set_defaults(f=cmd_testar)
-    s = sub.add_parser("shell", help="abre um terminal dentro do laboratório")
+    s = sub.add_parser("shell", help="abre um terminal no contêiner de testes (ou num serviço)")
     s.add_argument("arquitetura", nargs="?")
+    s.add_argument("servico", nargs="?", help="um serviço no ar, ex.: compra-ingressos")
     s.set_defaults(f=cmd_shell)
     sub.add_parser("docs", help="regera a documentação das APIs (docs/api)").set_defaults(f=cmd_docs)
+    sub.add_parser("gerar", help="regera os compose.yaml e Dockerfile das arquiteturas").set_defaults(f=cmd_gerar)
     sub.add_parser("portal", help="sobe só o portal de docs em :8080").set_defaults(f=cmd_portal)
     sub.add_parser("doutor", help="confere se o Docker e o Compose estão prontos").set_defaults(f=cmd_doutor)
     a = p.parse_args()

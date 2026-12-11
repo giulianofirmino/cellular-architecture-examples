@@ -1,0 +1,78 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de notificação parceiros · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-notificacao-parceiros`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8108) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/entregas/repeticoes": {
+      "post": {
+        "summary": "acionado por um Job",
+        "description": "Código: `cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py`, linha 20 (`repetir`).",
+        "operationId": "repetir",
+        "tags": [
+          "celula_de_notificacao_parceiros/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificacoes": {
+      "post": {
+        "summary": "Notificar",
+        "description": "Código: `cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py`, linha 29 (`notificar`).",
+        "operationId": "notificar",
+        "tags": [
+          "celula_de_notificacao_parceiros/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {},
+                  "data": {}
+                },
+                "required": [
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8108",
+      "description": "contêiner celula-de-notificacao-parceiros (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

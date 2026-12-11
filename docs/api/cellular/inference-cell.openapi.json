@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Inference cell · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `inference-cell`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8110) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/risco": {
+      "post": {
+        "summary": "Risco",
+        "description": "Código: `cellular/inference_cell/adaptadores/estilos.py`, linha 25 (`risco`).",
+        "operationId": "risco",
+        "tags": [
+          "inference_cell/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "score": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cpf": {}
+                },
+                "required": [
+                  "cpf"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/risco/avaliacoes": {
+      "post": {
+        "summary": "Avaliacao",
+        "description": "Código: `cellular/inference_cell/adaptadores/estilos.py`, linha 31 (`avaliacao`).",
+        "operationId": "avaliacao",
+        "tags": [
+          "inference_cell/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cpf": {},
+                  "callbackUrl": {},
+                  "compraId": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "compraId",
+                  "cpf"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8110",
+      "description": "contêiner inference-cell (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

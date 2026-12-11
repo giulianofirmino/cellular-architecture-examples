@@ -1,0 +1,160 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Carrinho compras · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven` · serviço `carrinho-compras`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8105) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/pagamentos": {
+      "post": {
+        "summary": "Pagar",
+        "description": "Código: `request_driven/carrinho_compras/adaptadores/entrada/http.py`, linha 14 (`pagar`).",
+        "operationId": "pagar",
+        "tags": [
+          "carrinho_compras/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "compraId": {},
+                  "valor": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "compraId",
+                  "valor"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks": {
+      "post": {
+        "summary": "Registrar webhook",
+        "description": "Código: `request_driven/carrinho_compras/adaptadores/entrada/http.py`, linha 33 (`registrar_webhook`).",
+        "operationId": "registrar_webhook",
+        "tags": [
+          "carrinho_compras/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "evento": {},
+                  "url": {}
+                },
+                "required": [
+                  "evento",
+                  "url"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/gateway": {
+      "post": {
+        "summary": "Resultado do gateway",
+        "description": "Código: `request_driven/carrinho_compras/adaptadores/entrada/http.py`, linha 24 (`resultado_do_gateway`).",
+        "operationId": "resultado_do_gateway",
+        "tags": [
+          "carrinho_compras/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pagamentoId": {},
+                  "status": {},
+                  "autorizacao": {}
+                },
+                "required": [
+                  "pagamentoId",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8105",
+      "description": "contêiner carrinho-compras (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

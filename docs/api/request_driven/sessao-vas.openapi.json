@@ -1,0 +1,55 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sessão VAS · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven` · serviço `sessao-vas`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8109) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/sessoes/{id}": {
+      "get": {
+        "summary": "Sessão",
+        "description": "Código: `request_driven/sessao_vas/adaptadores/entrada/http.py`, linha 12 (`sessao`).",
+        "operationId": "sessao",
+        "tags": [
+          "sessao_vas/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Resposta"
+          },
+          "404": {
+            "description": "Não encontrado"
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8109",
+      "description": "contêiner sessao-vas (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

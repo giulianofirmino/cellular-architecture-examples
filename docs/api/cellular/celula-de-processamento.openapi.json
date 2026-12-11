@@ -1,0 +1,101 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de processamento · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-processamento`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8104) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/compras/{id}/assentos": {
+      "post": {
+        "summary": "Reservar assentos",
+        "description": "Código: `cellular/celula_de_processamento/adaptadores/estilos.py`, linha 49 (`reservar_assentos`).",
+        "operationId": "reservar_assentos_",
+        "tags": [
+          "celula_de_processamento/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assentos": {}
+                },
+                "required": [
+                  "assentos"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compras/{id}/assentos/pedidos": {
+      "post": {
+        "summary": "Pedir reserva",
+        "description": "Código: `cellular/celula_de_processamento/adaptadores/estilos.py`, linha 32 (`pedir_reserva`).",
+        "operationId": "pedir_reserva",
+        "tags": [
+          "celula_de_processamento/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assentos": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "assentos",
+                  "callbackUrl"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8104",
+      "description": "contêiner celula-de-processamento (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

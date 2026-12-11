@@ -13,6 +13,15 @@
     }
   },
   "channels": {
+    "atendimento_aprovacoes": {
+      "address": "atendimento.aprovacoes",
+      "messages": {
+        "PerguntaAprovacaoTroca": {
+          "$ref": "#/components/messages/PerguntaAprovacaoTroca"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    },
     "gestao_filmes_outbound": {
       "address": "gestao-filmes.outbound",
       "messages": {
@@ -36,6 +45,19 @@
     }
   },
   "operations": {
+    "send_atendimento_aprovacoes": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/atendimento_aprovacoes"
+      },
+      "summary": "Publica em atendimento.aprovacoes",
+      "description": "Código: `agentic/single/segundo_plano.py`, linha 21 (`publicar`).",
+      "messages": [
+        {
+          "$ref": "#/channels/atendimento_aprovacoes/messages/PerguntaAprovacaoTroca"
+        }
+      ]
+    },
     "receive_gestao_filmes_outbound": {
       "action": "receive",
       "channel": {
@@ -64,6 +86,54 @@
   },
   "components": {
     "messages": {
+      "PerguntaAprovacaoTroca": {
+        "name": "PerguntaAprovacaoTroca",
+        "title": "PerguntaAprovacaoTroca",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PerguntaAprovacaoTroca"
+            },
+            "kind": {
+              "type": "string",
+              "const": "question"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
       "FilmeCadastrado": {
         "name": "FilmeCadastrado",
         "title": "FilmeCadastrado",

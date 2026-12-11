@@ -6,11 +6,14 @@
       "descricao": "Monólito modular: os módulos do Nosso Cinema num único processo, ligados por ACL.",
       "infra": [],
       "aplicacoes": {
-        "compra_ingressos": {
-          "nome": "Compra ingressos",
-          "openapi": "api/monolithic/compra_ingressos.openapi.json",
-          "rotas": 4,
-          "executavel": true
+        "monolito": {
+          "nome": "Monólito",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "monolithic",
+          "executavel": true,
+          "openapi": "api/monolithic/monolito.openapi.json",
+          "rotas": 4
         }
       }
     },
@@ -24,17 +27,126 @@
         "redis"
       ],
       "aplicacoes": {
-        "gestao_filmes": {
-          "nome": "Gestao filmes",
-          "openapi": "api/microservice/gestao_filmes.openapi.json",
-          "rotas": 2,
-          "executavel": false
+        "compra-ingressos": {
+          "nome": "Compra ingressos",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "microservice/compra_ingressos",
+          "executavel": false,
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_DE_FILMES}/sessoes/{sessao_id}",
+              "codigo": "microservice/compra_ingressos/adaptadores/saida/gestao_filmes.py:29"
+            }
+          ]
+        },
+        "gestao-filmes": {
+          "nome": "Gestão filmes",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "microservice/gestao_filmes",
+          "executavel": false,
+          "openapi": "api/microservice/gestao-filmes.openapi.json",
+          "rotas": 2
         },
         "transacoes": {
-          "nome": "Transacoes",
+          "nome": "Transações",
+          "tipo": "exemplo",
           "openapi": "api/microservice/transacoes.openapi.json",
           "rotas": 10,
-          "executavel": false
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{TM}/transacoes/{gtrid}/confirmar",
+              "codigo": "microservice/transacoes/centralizacional.py:32"
+            },
+            {
+              "metodo": "POST",
+              "url": "{TM}/transacoes/{gtrid}/partes",
+              "codigo": "microservice/transacoes/centralizacional.py:49"
+            },
+            {
+              "metodo": "POST",
+              "url": "{servico}/transacoes/{t['id']}/confirmar",
+              "codigo": "microservice/transacoes/centralizacional.py:81"
+            },
+            {
+              "metodo": "POST",
+              "url": "{servico}/transacoes/{t['id']}/desfazer",
+              "codigo": "microservice/transacoes/centralizacional.py:91"
+            },
+            {
+              "metodo": "POST",
+              "url": "{TM}/transacoes/{gtrid}/desfazer",
+              "codigo": "microservice/transacoes/centralizacional.py:30"
+            },
+            {
+              "metodo": "POST",
+              "url": "{TM}/transacoes",
+              "codigo": "microservice/transacoes/centralizacional.py:24"
+            },
+            {
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras",
+              "codigo": "microservice/transacoes/centralizacional.py:27"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO}/pagamentos",
+              "codigo": "microservice/transacoes/centralizacional.py:28"
+            },
+            {
+              "metodo": "POST",
+              "url": "{TM}/transacoes/{gtrid}/partes",
+              "codigo": "microservice/transacoes/centralizacional_abertas.py:24"
+            },
+            {
+              "metodo": "POST",
+              "url": "{TM}/transacoes/{gtrid}/travas",
+              "codigo": "microservice/transacoes/centralizacional_restauracao.py:19"
+            },
+            {
+              "metodo": "POST",
+              "url": "{TM}/transacoes/{gtrid}/partes",
+              "codigo": "microservice/transacoes/centralizacional_restauracao.py:30"
+            },
+            {
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras",
+              "codigo": "microservice/transacoes/compensacional.py:12"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO}/pagamentos",
+              "codigo": "microservice/transacoes/compensacional.py:15"
+            },
+            {
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras/{compra['id']}/cancelamento",
+              "codigo": "microservice/transacoes/compensacional.py:18"
+            },
+            {
+              "metodo": "POST",
+              "url": "{COMPRAS}/reservas-de-assentos",
+              "codigo": "microservice/transacoes/confirmacional.py:14"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO}/pre-autorizacoes",
+              "codigo": "microservice/transacoes/confirmacional.py:16"
+            },
+            {
+              "metodo": "PUT",
+              "url": "reserva",
+              "codigo": "microservice/transacoes/confirmacional.py:23"
+            },
+            {
+              "metodo": "DELETE",
+              "url": "reserva",
+              "codigo": "microservice/transacoes/confirmacional.py:20"
+            }
+          ]
         }
       }
     },
@@ -46,9 +158,19 @@
       "aplicacoes": {
         "shell": {
           "nome": "Shell",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "micro_frontends/shell",
+          "executavel": false,
           "openapi": "api/micro_frontends/shell.openapi.json",
           "rotas": 1,
-          "executavel": false
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{EQUIPES[equipe]}/fragmentos/{nome}",
+              "codigo": "micro_frontends/shell/adaptadores/saida/fragmentos.py:15"
+            }
+          ]
         }
       }
     },
@@ -60,85 +182,379 @@
         "postgres"
       ],
       "aplicacoes": {
-        "app_bff": {
-          "nome": "App BFF",
-          "openapi": "api/request_driven/app_bff.openapi.json",
-          "rotas": 1,
-          "executavel": false
-        },
         "bff": {
           "nome": "BFF",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "request_driven/bff",
+          "executavel": false,
           "openapi": "api/request_driven/bff.openapi.json",
           "rotas": 8,
-          "executavel": false
+          "grpc": {
+            "oferece": [],
+            "consome": [
+              {
+                "servico": "Compras",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/bff/adaptadores/saida/servicos.py:17"
+              },
+              {
+                "servico": "GestaoFilmes",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/bff/adaptadores/saida/servicos.py:50"
+              }
+            ]
+          },
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{COMPRAS}/compras",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:28"
+            },
+            {
+              "metodo": "GET",
+              "url": "{COMPRAS}/compras",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:31"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO}/pagamentos",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:36"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CARRINHO}/pagamentos",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:40"
+            },
+            {
+              "metodo": "GET",
+              "url": "{EMISSAO}/ingressos",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:45"
+            },
+            {
+              "metodo": "GET",
+              "url": "{FILMES}/filmes",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:63"
+            },
+            {
+              "metodo": "GET",
+              "url": "{FILMES}/sessoes",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:66"
+            },
+            {
+              "metodo": "GET",
+              "url": "{FILMES}/filmes",
+              "codigo": "request_driven/bff/adaptadores/saida/servicos.py:69"
+            },
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_DE_FILMES}/v1/cinemas",
+              "codigo": "request_driven/bff/telas.py:25"
+            },
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_DE_FILMES}/v1/sessoes",
+              "codigo": "request_driven/bff/telas.py:31"
+            },
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_DE_FILMES}/v1/cinemas",
+              "codigo": "request_driven/bff/telas.py:15"
+            },
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_DE_FILMES}/v1/formatos",
+              "codigo": "request_driven/bff/telas.py:16"
+            },
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_DE_FILMES}/v1/sessoes",
+              "codigo": "request_driven/bff/telas.py:17"
+            }
+          ]
         },
-        "carrinho_compras": {
-          "nome": "Carrinho compras",
-          "openapi": "api/request_driven/carrinho_compras.openapi.json",
+        "app-bff": {
+          "nome": "App BFF",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "request_driven/app_bff",
+          "executavel": false,
+          "openapi": "api/request_driven/app-bff.openapi.json",
+          "rotas": 1,
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{EMISSAO}/ingressos",
+              "codigo": "request_driven/app_bff/adaptadores/entrada/http.py:17"
+            }
+          ]
+        },
+        "orchestration-control": {
+          "nome": "Orchestration control",
+          "tipo": "servico",
+          "porta": 8103,
+          "pasta": "request_driven/orchestration_control",
+          "executavel": false,
+          "openapi": "api/request_driven/orchestration-control.openapi.json",
           "rotas": 3,
-          "executavel": false
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "url.format(**fluxo['dados'])",
+              "codigo": "request_driven/orchestration_control/fluxos.py:26"
+            },
+            {
+              "metodo": "POST",
+              "url": "BFF",
+              "codigo": "request_driven/orchestration_control/fluxos.py:52"
+            },
+            {
+              "metodo": "POST",
+              "url": "BFF",
+              "codigo": "request_driven/orchestration_control/fluxos.py:68"
+            }
+          ]
         },
-        "compra_ingressos": {
+        "compra-ingressos": {
           "nome": "Compra ingressos",
-          "openapi": "api/request_driven/compra_ingressos.openapi.json",
+          "tipo": "servico",
+          "porta": 8104,
+          "pasta": "request_driven/compra_ingressos",
+          "executavel": false,
+          "openapi": "api/request_driven/compra-ingressos.openapi.json",
           "rotas": 4,
-          "executavel": false
+          "grpc": {
+            "oferece": [
+              {
+                "servico": "Compras",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/compra_ingressos/adaptadores/entrada/grpc.py:13"
+              }
+            ],
+            "consome": [
+              {
+                "servico": "Carrinho",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py:29"
+              },
+              {
+                "servico": "Emissao",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/compra_ingressos/adaptadores/saida/emissao.py:14"
+              },
+              {
+                "servico": "Sessoes",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/compra_ingressos/adaptadores/saida/gestao_filmes.py:16"
+              }
+            ]
+          },
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{SESSOES}/sessoes/{req.params['id']}",
+              "codigo": "request_driven/compra_ingressos/adaptadores/entrada/http.py:76"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO_DE_COMPRAS}/webhooks",
+              "codigo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py:101"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO_DE_COMPRAS}/pagamentos",
+              "codigo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py:86"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO_DE_COMPRAS}/pagamentos/{dados['compraId']}/estorno",
+              "codigo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py:82"
+            },
+            {
+              "metodo": "POST",
+              "url": "{DETECCAO_FRAUDES}/analises",
+              "codigo": "request_driven/compra_ingressos/adaptadores/saida/deteccao_fraudes.py:25"
+            }
+          ]
+        },
+        "carrinho-compras": {
+          "nome": "Carrinho compras",
+          "tipo": "servico",
+          "porta": 8105,
+          "pasta": "request_driven/carrinho_compras",
+          "executavel": false,
+          "openapi": "api/request_driven/carrinho-compras.openapi.json",
+          "rotas": 3
+        },
+        "emissao-ingressos": {
+          "nome": "Emissão ingressos",
+          "tipo": "servico",
+          "porta": 8106,
+          "pasta": "request_driven/emissao_ingressos",
+          "executavel": false,
+          "grpc": {
+            "oferece": [
+              {
+                "servico": "Emissao",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/emissao_ingressos/adaptadores/entrada/grpc.py:41"
+              }
+            ],
+            "consome": []
+          }
+        },
+        "gestao-filmes": {
+          "nome": "Gestão filmes",
+          "tipo": "servico",
+          "porta": 8107,
+          "pasta": "request_driven/gestao_filmes",
+          "executavel": false,
+          "grpc": {
+            "oferece": [
+              {
+                "servico": "GestaoFilmes",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/gestao_filmes/adaptadores/entrada/grpc.py:8"
+              }
+            ],
+            "consome": []
+          }
+        },
+        "meus-ingressos-vas": {
+          "nome": "Meus ingressos VAS",
+          "tipo": "servico",
+          "porta": 8108,
+          "pasta": "request_driven/meus_ingressos_vas",
+          "executavel": false,
+          "openapi": "api/request_driven/meus-ingressos-vas.openapi.json",
+          "rotas": 1
+        },
+        "sessao-vas": {
+          "nome": "Sessão VAS",
+          "tipo": "servico",
+          "porta": 8109,
+          "pasta": "request_driven/sessao_vas",
+          "executavel": false,
+          "openapi": "api/request_driven/sessao-vas.openapi.json",
+          "rotas": 1,
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{FILMES}/sessoes/{sessao_id}",
+              "codigo": "request_driven/sessao_vas/adaptadores/saida/servicos.py:15"
+            },
+            {
+              "metodo": "GET",
+              "url": "{FILMES}/filmes/{filme_id}",
+              "codigo": "request_driven/sessao_vas/adaptadores/saida/servicos.py:19"
+            },
+            {
+              "metodo": "GET",
+              "url": "{SALAS}/sessoes/{sessao_id}/assentos",
+              "codigo": "request_driven/sessao_vas/adaptadores/saida/servicos.py:22"
+            },
+            {
+              "metodo": "GET",
+              "url": "{PRECOS}/sessoes/{sessao_id}",
+              "codigo": "request_driven/sessao_vas/adaptadores/saida/servicos.py:26"
+            }
+          ]
+        },
+        "antipadroes": {
+          "nome": "Antipadrões",
+          "tipo": "exemplo",
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{CARRINHO_DE_COMPRAS}/pagamentos/{pagamento_id}",
+              "codigo": "request_driven/antipadroes/polling_pagamento.py:13"
+            }
+          ]
         },
         "comunicacao": {
-          "nome": "Comunicacao",
+          "nome": "Comunicação",
+          "tipo": "exemplo",
           "openapi": "api/request_driven/comunicacao.openapi.json",
           "rotas": 5,
-          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Comunicacao",
+              "titulo": "Comunicação",
               "arquivo": "api/request_driven/comunicacao.asyncapi.json",
               "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{CARRINHO}/v1/pagamentos",
+              "codigo": "request_driven/comunicacao/polling.py:38"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CARRINHO}{situacao}",
+              "codigo": "request_driven/comunicacao/polling.py:42"
+            },
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_DE_FILMES}/v1/sessoes/{req.params['id']}",
+              "codigo": "request_driven/comunicacao/resposta.py:12"
             }
           ]
         },
         "consultas": {
           "nome": "Consultas",
+          "tipo": "exemplo",
           "openapi": "api/request_driven/consultas.openapi.json",
-          "rotas": 3,
-          "executavel": false
-        },
-        "meus_ingressos_vas": {
-          "nome": "Meus ingressos VAS",
-          "openapi": "api/request_driven/meus_ingressos_vas.openapi.json",
-          "rotas": 1,
-          "executavel": false
-        },
-        "orchestration_control": {
-          "nome": "Orchestration control",
-          "openapi": "api/request_driven/orchestration_control.openapi.json",
-          "rotas": 3,
-          "executavel": false
+          "rotas": 3
         },
         "preparacao": {
-          "nome": "Preparacao",
+          "nome": "Preparação",
+          "tipo": "exemplo",
           "openapi": "api/request_driven/preparacao.openapi.json",
           "rotas": 1,
-          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Preparacao",
+              "titulo": "Preparação",
               "arquivo": "api/request_driven/preparacao.asyncapi.json",
               "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{EMISSAO}/ingressos",
+              "codigo": "request_driven/preparacao/inbound_outbound.py:45"
             }
           ]
         },
         "rest_grpc": {
           "nome": "Rest gRPC",
+          "tipo": "exemplo",
           "openapi": "api/request_driven/rest_grpc.openapi.json",
           "rotas": 1,
-          "executavel": false
-        },
-        "sessao_vas": {
-          "nome": "Sessao VAS",
-          "openapi": "api/request_driven/sessao_vas.openapi.json",
-          "rotas": 1,
-          "executavel": false
+          "grpc": {
+            "oferece": [
+              {
+                "servico": "GestaoFilmes",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/rest_grpc/via_grpc.py:8"
+              }
+            ],
+            "consome": [
+              {
+                "servico": "GestaoFilmes",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "request_driven/rest_grpc/via_grpc.py:33"
+              }
+            ]
+          },
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{GESTAO_FILMES}/filmes/{filme_id}/sessoes",
+              "codigo": "request_driven/rest_grpc/via_rest.py:27"
+            }
+          ]
         }
       }
     },
@@ -154,31 +570,135 @@
         "rabbitmq"
       ],
       "aplicacoes": {
-        "agente_atendimento": {
-          "nome": "Agente atendimento",
-          "openapi": "api/event_driven/agente_atendimento.openapi.json",
-          "rotas": 1,
+        "bff": {
+          "nome": "BFF",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "event_driven/bff",
+          "executavel": false,
+          "openapi": "api/event_driven/bff.openapi.json",
+          "rotas": 2,
+          "asyncapi": [
+            {
+              "titulo": "BFF",
+              "arquivo": "api/event_driven/bff.asyncapi.json",
+              "canais": 1
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{COMPRA_DE_INGRESSOS}/compras",
+              "codigo": "event_driven/bff/adaptadores/saida/leitura.py:25"
+            }
+          ]
+        },
+        "compra-ingressos": {
+          "nome": "Compra ingressos",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "event_driven/compra_ingressos",
           "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Agente atendimento",
-              "arquivo": "api/event_driven/agente_atendimento.asyncapi.json",
+              "titulo": "Compra ingressos",
+              "arquivo": "api/event_driven/compra-ingressos.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        },
+        "emissao-ingressos": {
+          "nome": "Emissão ingressos",
+          "tipo": "servico",
+          "porta": 8103,
+          "pasta": "event_driven/emissao_ingressos",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Emissão ingressos",
+              "arquivo": "api/event_driven/emissao-ingressos.asyncapi.json",
+              "canais": 8
+            }
+          ]
+        },
+        "meus-ingressos-vas": {
+          "nome": "Meus ingressos VAS",
+          "tipo": "servico",
+          "porta": 8104,
+          "pasta": "event_driven/meus_ingressos_vas",
+          "executavel": false,
+          "openapi": "api/event_driven/meus-ingressos-vas.openapi.json",
+          "rotas": 1,
+          "asyncapi": [
+            {
+              "titulo": "Meus ingressos VAS",
+              "arquivo": "api/event_driven/meus-ingressos-vas.asyncapi.json",
+              "canais": 4
+            }
+          ]
+        },
+        "ocupacao-sessoes": {
+          "nome": "Ocupação sessões",
+          "tipo": "servico",
+          "porta": 8105,
+          "pasta": "event_driven/ocupacao_sessoes",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Ocupação sessões",
+              "arquivo": "api/event_driven/ocupacao-sessoes.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "compositor-compras": {
+          "nome": "Compositor compras",
+          "tipo": "servico",
+          "porta": 8106,
+          "pasta": "event_driven/compositor_compras",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Compositor compras",
+              "arquivo": "api/event_driven/compositor-compras.asyncapi.json",
               "canais": 2
             }
           ]
         },
-        "agente_trocas": {
-          "nome": "Agente trocas",
+        "merge-vitrine": {
+          "nome": "Merge vitrine",
+          "tipo": "servico",
+          "porta": 8107,
+          "pasta": "event_driven/merge_vitrine",
+          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Agente trocas",
-              "arquivo": "api/event_driven/agente_trocas.asyncapi.json",
-              "canais": 2
+              "titulo": "Merge vitrine",
+              "arquivo": "api/event_driven/merge-vitrine.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        },
+        "notificacao": {
+          "nome": "Notificação",
+          "tipo": "servico",
+          "porta": 8108,
+          "pasta": "event_driven/notificacao",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Notificação",
+              "arquivo": "api/event_driven/notificacao.asyncapi.json",
+              "canais": 1
             }
           ]
         },
         "analytics": {
           "nome": "Analytics",
+          "tipo": "servico",
+          "porta": 8109,
+          "pasta": "event_driven/analytics",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Analytics",
@@ -187,141 +707,178 @@
             }
           ]
         },
-        "antipadroes": {
-          "nome": "Antipadroes",
-          "asyncapi": [
-            {
-              "titulo": "Antipadroes",
-              "arquivo": "api/event_driven/antipadroes.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "bff": {
-          "nome": "BFF",
-          "openapi": "api/event_driven/bff.openapi.json",
-          "rotas": 2,
+        "subscriber-emissao-ingressos": {
+          "nome": "Subscriber emissão ingressos",
+          "tipo": "servico",
+          "porta": 8110,
+          "pasta": "event_driven/subscriber_emissao_ingressos",
           "executavel": false,
           "asyncapi": [
             {
-              "titulo": "BFF",
-              "arquivo": "api/event_driven/bff.asyncapi.json",
+              "titulo": "Subscriber emissão ingressos",
+              "arquivo": "api/event_driven/subscriber-emissao-ingressos.asyncapi.json",
               "canais": 1
             }
-          ]
+          ],
+          "grpc": {
+            "oferece": [],
+            "consome": [
+              {
+                "servico": "Emissao",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "event_driven/subscriber_emissao_ingressos/subscriber.py:15"
+              }
+            ]
+          }
         },
-        "compositor_compras": {
-          "nome": "Compositor compras",
-          "asyncapi": [
-            {
-              "titulo": "Compositor compras",
-              "arquivo": "api/event_driven/compositor_compras.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "compra_ingressos": {
-          "nome": "Compra ingressos",
-          "asyncapi": [
-            {
-              "titulo": "Compra ingressos",
-              "arquivo": "api/event_driven/compra_ingressos.asyncapi.json",
-              "canais": 3
-            }
-          ]
-        },
-        "emissao_ingressos": {
-          "nome": "Emissao ingressos",
-          "asyncapi": [
-            {
-              "titulo": "Emissao ingressos",
-              "arquivo": "api/event_driven/emissao_ingressos.asyncapi.json",
-              "canais": 7
-            }
-          ]
-        },
-        "meus_ingressos_vas": {
-          "nome": "Meus ingressos VAS",
-          "openapi": "api/event_driven/meus_ingressos_vas.openapi.json",
-          "rotas": 1,
+        "re-executor-emissao": {
+          "nome": "Re executor emissão",
+          "tipo": "servico",
+          "porta": 8111,
+          "pasta": "event_driven/re_executor_emissao",
           "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Meus ingressos VAS",
-              "arquivo": "api/event_driven/meus_ingressos_vas.asyncapi.json",
-              "canais": 4
-            }
-          ]
-        },
-        "notificacao": {
-          "nome": "Notificacao",
-          "asyncapi": [
-            {
-              "titulo": "Notificacao",
-              "arquivo": "api/event_driven/notificacao.asyncapi.json",
+              "titulo": "Re executor emissão",
+              "arquivo": "api/event_driven/re-executor-emissao.asyncapi.json",
               "canais": 1
             }
-          ]
+          ],
+          "grpc": {
+            "oferece": [],
+            "consome": [
+              {
+                "servico": "Emissao",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "event_driven/re_executor_emissao/re_executor.py:19"
+              }
+            ]
+          }
         },
-        "ocupacao_sessoes": {
-          "nome": "Ocupacao sessoes",
-          "asyncapi": [
-            {
-              "titulo": "Ocupacao sessoes",
-              "arquivo": "api/event_driven/ocupacao_sessoes.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "re_executor_emissao": {
-          "nome": "Re executor emissao",
-          "asyncapi": [
-            {
-              "titulo": "Re executor emissao",
-              "arquivo": "api/event_driven/re_executor_emissao.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "servidor_a2a": {
-          "nome": "Servidor A2A",
-          "asyncapi": [
-            {
-              "titulo": "Servidor A2A",
-              "arquivo": "api/event_driven/servidor_a2a.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "servidor_mcp": {
-          "nome": "Servidor MCP",
-          "openapi": "api/event_driven/servidor_mcp.openapi.json",
-          "rotas": 1,
-          "executavel": false,
-          "asyncapi": [
-            {
-              "titulo": "Servidor MCP",
-              "arquivo": "api/event_driven/servidor_mcp.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "sink_de_ingressos": {
+        "sink-de-ingressos": {
           "nome": "Sink de ingressos",
+          "tipo": "servico",
+          "porta": 8112,
+          "pasta": "event_driven/sink_de_ingressos",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Sink de ingressos",
-              "arquivo": "api/event_driven/sink_de_ingressos.asyncapi.json",
+              "arquivo": "api/event_driven/sink-de-ingressos.asyncapi.json",
               "canais": 2
             }
           ]
         },
-        "subscriber_emissao_ingressos": {
-          "nome": "Subscriber emissao ingressos",
+        "agente-atendimento": {
+          "nome": "Agente atendimento",
+          "tipo": "servico",
+          "porta": 8113,
+          "pasta": "event_driven/agente_atendimento",
+          "executavel": false,
+          "openapi": "api/event_driven/agente-atendimento.openapi.json",
+          "rotas": 1,
           "asyncapi": [
             {
-              "titulo": "Subscriber emissao ingressos",
-              "arquivo": "api/event_driven/subscriber_emissao_ingressos.asyncapi.json",
+              "titulo": "Agente atendimento",
+              "arquivo": "api/event_driven/agente-atendimento.asyncapi.json",
+              "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras/{entrada['compraId']}/troca",
+              "codigo": "event_driven/agente_atendimento/agente.py:32"
+            }
+          ]
+        },
+        "agente-trocas": {
+          "nome": "Agente trocas",
+          "tipo": "servico",
+          "porta": 8114,
+          "pasta": "event_driven/agente_trocas",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Agente trocas",
+              "arquivo": "api/event_driven/agente-trocas.asyncapi.json",
+              "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/filmes/{filme_id}/sessoes",
+              "codigo": "event_driven/agente_trocas/agente.py:26"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/clientes/{cliente_id}/preferencias",
+              "codigo": "event_driven/agente_trocas/agente.py:31"
+            }
+          ]
+        },
+        "servidor-a2a": {
+          "nome": "Servidor A2A",
+          "tipo": "servico",
+          "porta": 8115,
+          "pasta": "event_driven/servidor_a2a",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Servidor A2A",
+              "arquivo": "api/event_driven/servidor-a2a.asyncapi.json",
+              "canais": 1
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{AGENTE}/conversas/perguntas",
+              "codigo": "event_driven/servidor_a2a/servidor.py:16"
+            }
+          ]
+        },
+        "servidor-mcp": {
+          "nome": "Servidor MCP",
+          "tipo": "servico",
+          "porta": 8116,
+          "pasta": "event_driven/servidor_mcp",
+          "executavel": false,
+          "openapi": "api/event_driven/servidor-mcp.openapi.json",
+          "rotas": 1,
+          "asyncapi": [
+            {
+              "titulo": "Servidor MCP",
+              "arquivo": "api/event_driven/servidor-mcp.asyncapi.json",
+              "canais": 1
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras/{args['compraId']}/troca",
+              "codigo": "event_driven/servidor_mcp/servidor.py:54"
+            },
+            {
+              "metodo": "DELETE",
+              "url": "{COMPRAS}/compras/{t['compraId']}/troca",
+              "codigo": "event_driven/servidor_mcp/servidor.py:81"
+            },
+            {
+              "metodo": "GET",
+              "url": "{LEITURA}/compras/{args['compraId']}",
+              "codigo": "event_driven/servidor_mcp/servidor.py:48"
+            }
+          ]
+        },
+        "antipadroes": {
+          "nome": "Antipadrões",
+          "tipo": "exemplo",
+          "asyncapi": [
+            {
+              "titulo": "Antipadrões",
+              "arquivo": "api/event_driven/antipadroes.asyncapi.json",
               "canais": 1
             }
           ]
@@ -338,114 +895,150 @@
         "rabbitmq"
       ],
       "aplicacoes": {
-        "agente_atendimento": {
-          "nome": "Agente atendimento",
-          "asyncapi": [
-            {
-              "titulo": "Agente atendimento",
-              "arquivo": "api/command_driven/agente_atendimento.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "carrinho_compras": {
-          "nome": "Carrinho compras",
-          "asyncapi": [
-            {
-              "titulo": "Carrinho compras",
-              "arquivo": "api/command_driven/carrinho_compras.asyncapi.json",
-              "canais": 2
-            }
-          ]
-        },
-        "checkout_bff": {
+        "checkout-bff": {
           "nome": "Checkout BFF",
-          "openapi": "api/command_driven/checkout_bff.openapi.json",
-          "rotas": 2,
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "command_driven/checkout_bff",
           "executavel": false,
+          "openapi": "api/command_driven/checkout-bff.openapi.json",
+          "rotas": 2,
           "asyncapi": [
             {
               "titulo": "Checkout BFF",
-              "arquivo": "api/command_driven/checkout_bff.asyncapi.json",
+              "arquivo": "api/command_driven/checkout-bff.asyncapi.json",
               "canais": 1
             }
           ]
         },
-        "compra_ingressos": {
+        "compra-ingressos": {
           "nome": "Compra ingressos",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "command_driven/compra_ingressos",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Compra ingressos",
-              "arquivo": "api/command_driven/compra_ingressos.asyncapi.json",
+              "arquivo": "api/command_driven/compra-ingressos.asyncapi.json",
               "canais": 2
             }
           ]
         },
-        "meus_ingressos_vas": {
-          "nome": "Meus ingressos VAS",
-          "openapi": "api/command_driven/meus_ingressos_vas.openapi.json",
-          "rotas": 5,
+        "carrinho-compras": {
+          "nome": "Carrinho compras",
+          "tipo": "servico",
+          "porta": 8103,
+          "pasta": "command_driven/carrinho_compras",
           "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Carrinho compras",
+              "arquivo": "api/command_driven/carrinho-compras.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "meus-ingressos-vas": {
+          "nome": "Meus ingressos VAS",
+          "tipo": "servico",
+          "porta": 8104,
+          "pasta": "command_driven/meus_ingressos_vas",
+          "executavel": false,
+          "openapi": "api/command_driven/meus-ingressos-vas.openapi.json",
+          "rotas": 5,
           "asyncapi": [
             {
               "titulo": "Meus ingressos VAS",
-              "arquivo": "api/command_driven/meus_ingressos_vas.asyncapi.json",
+              "arquivo": "api/command_driven/meus-ingressos-vas.asyncapi.json",
               "canais": 2
             }
           ]
         },
-        "re_executor_pagamentos": {
-          "nome": "Re executor pagamentos",
-          "asyncapi": [
-            {
-              "titulo": "Re executor pagamentos",
-              "arquivo": "api/command_driven/re_executor_pagamentos.asyncapi.json",
-              "canais": 2
-            }
-          ]
-        },
-        "roteador_comandos": {
+        "roteador-comandos": {
           "nome": "Roteador comandos",
+          "tipo": "servico",
+          "porta": 8105,
+          "pasta": "command_driven/roteador_comandos",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Roteador comandos",
-              "arquivo": "api/command_driven/roteador_comandos.asyncapi.json",
+              "arquivo": "api/command_driven/roteador-comandos.asyncapi.json",
               "canais": 2
             }
           ]
         },
-        "servidor_a2a": {
-          "nome": "Servidor A2A",
-          "openapi": "api/command_driven/servidor_a2a.openapi.json",
-          "rotas": 1,
-          "executavel": false,
-          "asyncapi": [
-            {
-              "titulo": "Servidor A2A",
-              "arquivo": "api/command_driven/servidor_a2a.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "servidor_mcp": {
-          "nome": "Servidor MCP",
-          "openapi": "api/command_driven/servidor_mcp.openapi.json",
-          "rotas": 1,
-          "executavel": false,
-          "asyncapi": [
-            {
-              "titulo": "Servidor MCP",
-              "arquivo": "api/command_driven/servidor_mcp.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "subscriber_pagamentos": {
+        "subscriber-pagamentos": {
           "nome": "Subscriber pagamentos",
+          "tipo": "servico",
+          "porta": 8106,
+          "pasta": "command_driven/subscriber_pagamentos",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Subscriber pagamentos",
-              "arquivo": "api/command_driven/subscriber_pagamentos.asyncapi.json",
+              "arquivo": "api/command_driven/subscriber-pagamentos.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "re-executor-pagamentos": {
+          "nome": "Re executor pagamentos",
+          "tipo": "servico",
+          "porta": 8107,
+          "pasta": "command_driven/re_executor_pagamentos",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Re executor pagamentos",
+              "arquivo": "api/command_driven/re-executor-pagamentos.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "agente-atendimento": {
+          "nome": "Agente atendimento",
+          "tipo": "servico",
+          "porta": 8108,
+          "pasta": "command_driven/agente_atendimento",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Agente atendimento",
+              "arquivo": "api/command_driven/agente-atendimento.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "servidor-a2a": {
+          "nome": "Servidor A2A",
+          "tipo": "servico",
+          "porta": 8109,
+          "pasta": "command_driven/servidor_a2a",
+          "executavel": false,
+          "openapi": "api/command_driven/servidor-a2a.openapi.json",
+          "rotas": 1,
+          "asyncapi": [
+            {
+              "titulo": "Servidor A2A",
+              "arquivo": "api/command_driven/servidor-a2a.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "servidor-mcp": {
+          "nome": "Servidor MCP",
+          "tipo": "servico",
+          "porta": 8110,
+          "pasta": "command_driven/servidor_mcp",
+          "executavel": false,
+          "openapi": "api/command_driven/servidor-mcp.openapi.json",
+          "rotas": 1,
+          "asyncapi": [
+            {
+              "titulo": "Servidor MCP",
+              "arquivo": "api/command_driven/servidor-mcp.asyncapi.json",
               "canais": 1
             }
           ]
@@ -463,78 +1056,163 @@
         "schema-registry"
       ],
       "aplicacoes": {
-        "agente_atendimento": {
-          "nome": "Agente atendimento",
-          "asyncapi": [
-            {
-              "titulo": "Agente atendimento",
-              "arquivo": "api/message_driven/agente_atendimento.asyncapi.json",
-              "canais": 2
-            }
-          ]
-        },
-        "compra_ingressos": {
+        "compra-ingressos": {
           "nome": "Compra ingressos",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "message_driven/compra_ingressos",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Compra ingressos",
-              "arquivo": "api/message_driven/compra_ingressos.asyncapi.json",
+              "arquivo": "api/message_driven/compra-ingressos.asyncapi.json",
               "canais": 1
             }
           ]
         },
-        "crew_lancamento": {
-          "nome": "Crew lancamento",
+        "emissao-ingressos": {
+          "nome": "Emissão ingressos",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "message_driven/emissao_ingressos",
+          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Crew lancamento",
-              "arquivo": "api/message_driven/crew_lancamento.asyncapi.json",
+              "titulo": "Emissão ingressos",
+              "arquivo": "api/message_driven/emissao-ingressos.asyncapi.json",
               "canais": 2
             }
           ]
         },
-        "emissao_ingressos": {
-          "nome": "Emissao ingressos",
-          "asyncapi": [
-            {
-              "titulo": "Emissao ingressos",
-              "arquivo": "api/message_driven/emissao_ingressos.asyncapi.json",
-              "canais": 2
-            }
-          ]
-        },
-        "router_compras": {
+        "router-compras": {
           "nome": "Router compras",
+          "tipo": "servico",
+          "porta": 8103,
+          "pasta": "message_driven/router_compras",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Router compras",
-              "arquivo": "api/message_driven/router_compras.asyncapi.json",
+              "arquivo": "api/message_driven/router-compras.asyncapi.json",
               "canais": 3
             }
           ]
         },
-        "servidor_a2a": {
-          "nome": "Servidor A2A",
+        "splitter-itens": {
+          "nome": "Splitter itens",
+          "tipo": "servico",
+          "porta": 8104,
+          "pasta": "message_driven/splitter_itens",
+          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Servidor A2A",
-              "arquivo": "api/message_driven/servidor_a2a.asyncapi.json",
+              "titulo": "Splitter itens",
+              "arquivo": "api/message_driven/splitter-itens.asyncapi.json",
               "canais": 2
             }
           ]
         },
-        "servidor_mcp": {
+        "enricher-compras": {
+          "nome": "Enricher compras",
+          "tipo": "servico",
+          "porta": 8105,
+          "pasta": "message_driven/enricher_compras",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Enricher compras",
+              "arquivo": "api/message_driven/enricher-compras.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "filter-compras-aprovadas": {
+          "nome": "Filter compras aprovadas",
+          "tipo": "servico",
+          "porta": 8106,
+          "pasta": "message_driven/filter_compras_aprovadas",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Filter compras aprovadas",
+              "arquivo": "api/message_driven/filter-compras-aprovadas.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "translator-cobranca": {
+          "nome": "Translator cobrança",
+          "tipo": "servico",
+          "porta": 8107,
+          "pasta": "message_driven/translator_cobranca",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Translator cobrança",
+              "arquivo": "api/message_driven/translator-cobranca.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "crew-lancamento": {
+          "nome": "Crew lançamento",
+          "tipo": "servico",
+          "porta": 8108,
+          "pasta": "message_driven/crew_lancamento",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Crew lançamento",
+              "arquivo": "api/message_driven/crew-lancamento.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "agente-atendimento": {
+          "nome": "Agente atendimento",
+          "tipo": "servico",
+          "porta": 8109,
+          "pasta": "message_driven/agente_atendimento",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Agente atendimento",
+              "arquivo": "api/message_driven/agente-atendimento.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "servidor-a2a": {
+          "nome": "Servidor A2A",
+          "tipo": "servico",
+          "porta": 8110,
+          "pasta": "message_driven/servidor_a2a",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Servidor A2A",
+              "arquivo": "api/message_driven/servidor-a2a.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "servidor-mcp": {
           "nome": "Servidor MCP",
+          "tipo": "servico",
+          "porta": 8111,
+          "pasta": "message_driven/servidor_mcp",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Servidor MCP",
-              "arquivo": "api/message_driven/servidor_mcp.asyncapi.json",
+              "arquivo": "api/message_driven/servidor-mcp.asyncapi.json",
               "canais": 2
             }
           ]
         },
         "topologia": {
           "nome": "Topologia",
+          "tipo": "exemplo",
           "asyncapi": [
             {
               "titulo": "Topologia",
@@ -556,103 +1234,182 @@
         "mongo"
       ],
       "aplicacoes": {
-        "atendimento_cliente_agt": {
-          "nome": "Atendimento cliente AGT",
-          "asyncapi": [
-            {
-              "titulo": "atendimento-cliente",
-              "arquivo": "api/signal_driven/atendimento_cliente_agt.atendimento-cliente.asyncapi.json",
-              "sinais": 2
-            }
-          ]
-        },
-        "carrinho_compras": {
-          "nome": "Carrinho compras",
-          "asyncapi": [
-            {
-              "titulo": "carrinho-compras",
-              "arquivo": "api/signal_driven/carrinho_compras.carrinho-compras.asyncapi.json",
-              "sinais": 7
-            }
-          ]
-        },
-        "compra_ingressos": {
+        "compra-ingressos": {
           "nome": "Compra ingressos",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "signal_driven/compra_ingressos",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "compra-ingressos",
-              "arquivo": "api/signal_driven/compra_ingressos.compra-ingressos.asyncapi.json",
+              "arquivo": "api/signal_driven/compra-ingressos.compra-ingressos.asyncapi.json",
               "sinais": 17
             }
           ]
         },
-        "emissao_ingressos": {
-          "nome": "Emissao ingressos",
+        "carrinho-compras": {
+          "nome": "Carrinho compras",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "signal_driven/carrinho_compras",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "carrinho-compras",
+              "arquivo": "api/signal_driven/carrinho-compras.carrinho-compras.asyncapi.json",
+              "sinais": 7
+            }
+          ]
+        },
+        "emissao-ingressos": {
+          "nome": "Emissão ingressos",
+          "tipo": "servico",
+          "porta": 8103,
+          "pasta": "signal_driven/emissao_ingressos",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "emissao-ingressos",
-              "arquivo": "api/signal_driven/emissao_ingressos.emissao-ingressos.asyncapi.json",
+              "arquivo": "api/signal_driven/emissao-ingressos.emissao-ingressos.asyncapi.json",
               "sinais": 6
             }
           ]
         },
-        "gestao_filmes": {
-          "nome": "Gestao filmes",
+        "gestao-filmes": {
+          "nome": "Gestão filmes",
+          "tipo": "servico",
+          "porta": 8104,
+          "pasta": "signal_driven/gestao_filmes",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "gestao-filmes",
-              "arquivo": "api/signal_driven/gestao_filmes.gestao-filmes.asyncapi.json",
+              "arquivo": "api/signal_driven/gestao-filmes.gestao-filmes.asyncapi.json",
               "sinais": 5
             }
           ]
         },
-        "meus_ingressos_vas": {
+        "meus-ingressos-vas": {
           "nome": "Meus ingressos VAS",
+          "tipo": "servico",
+          "porta": 8105,
+          "pasta": "signal_driven/meus_ingressos_vas",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "consulta-compras",
-              "arquivo": "api/signal_driven/meus_ingressos_vas.consulta-compras.asyncapi.json",
+              "arquivo": "api/signal_driven/meus-ingressos-vas.consulta-compras.asyncapi.json",
               "sinais": 12
+            }
+          ]
+        },
+        "meus-ingressos-mfe": {
+          "nome": "Meus ingressos MFE",
+          "tipo": "servico",
+          "porta": 8106,
+          "pasta": "signal_driven/meus_ingressos_mfe",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "meus-ingressos",
+              "arquivo": "api/signal_driven/meus-ingressos-mfe.meus-ingressos.asyncapi.json",
+              "sinais": 5
+            }
+          ]
+        },
+        "ocupacao-sessoes-vas": {
+          "nome": "Ocupação sessões VAS",
+          "tipo": "servico",
+          "porta": 8107,
+          "pasta": "signal_driven/ocupacao_sessoes_vas",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "ocupacao-sessoes",
+              "arquivo": "api/signal_driven/ocupacao-sessoes-vas.ocupacao-sessoes.asyncapi.json",
+              "sinais": 5
+            }
+          ]
+        },
+        "deteccao-fraudes-inf": {
+          "nome": "Detecção fraudes INF",
+          "tipo": "servico",
+          "porta": 8108,
+          "pasta": "signal_driven/deteccao_fraudes_inf",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "deteccao-fraudes",
+              "arquivo": "api/signal_driven/deteccao-fraudes-inf.deteccao-fraudes.asyncapi.json",
+              "sinais": 1
+            }
+          ]
+        },
+        "atendimento-cliente-agt": {
+          "nome": "Atendimento cliente AGT",
+          "tipo": "servico",
+          "porta": 8109,
+          "pasta": "signal_driven/atendimento_cliente_agt",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "atendimento-cliente",
+              "arquivo": "api/signal_driven/atendimento-cliente-agt.atendimento-cliente.asyncapi.json",
+              "sinais": 2
+            }
+          ]
+        },
+        "recomendacao-filmes-agt": {
+          "nome": "Recomendação filmes AGT",
+          "tipo": "servico",
+          "porta": 8110,
+          "pasta": "signal_driven/recomendacao_filmes_agt",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "recomendacao-filmes",
+              "arquivo": "api/signal_driven/recomendacao-filmes-agt.recomendacao-filmes.asyncapi.json",
+              "sinais": 2
+            }
+          ]
+        },
+        "servidor-a2a": {
+          "nome": "Servidor A2A",
+          "tipo": "servico",
+          "porta": 8111,
+          "pasta": "signal_driven/servidor_a2a",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "a2a-publico",
+              "arquivo": "api/signal_driven/servidor-a2a.a2a-publico.asyncapi.json",
+              "sinais": 2
+            }
+          ]
+        },
+        "servidor-mcp": {
+          "nome": "Servidor MCP",
+          "tipo": "servico",
+          "porta": 8112,
+          "pasta": "signal_driven/servidor_mcp",
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "mcp-publico",
+              "arquivo": "api/signal_driven/servidor-mcp.mcp-publico.asyncapi.json",
+              "sinais": 0
             }
           ]
         },
         "nats_jetstream": {
           "nome": "Nats jetstream",
+          "tipo": "exemplo",
           "asyncapi": [
             {
               "titulo": "Nats jetstream",
               "arquivo": "api/signal_driven/nats_jetstream.asyncapi.json",
               "canais": 1
-            }
-          ]
-        },
-        "ocupacao_sessoes_vas": {
-          "nome": "Ocupacao sessoes VAS",
-          "asyncapi": [
-            {
-              "titulo": "ocupacao-sessoes",
-              "arquivo": "api/signal_driven/ocupacao_sessoes_vas.ocupacao-sessoes.asyncapi.json",
-              "sinais": 5
-            }
-          ]
-        },
-        "servidor_a2a": {
-          "nome": "Servidor A2A",
-          "asyncapi": [
-            {
-              "titulo": "a2a-publico",
-              "arquivo": "api/signal_driven/servidor_a2a.a2a-publico.asyncapi.json",
-              "sinais": 2
-            }
-          ]
-        },
-        "servidor_mcp": {
-          "nome": "Servidor MCP",
-          "asyncapi": [
-            {
-              "titulo": "mcp-publico",
-              "arquivo": "api/signal_driven/servidor_mcp.mcp-publico.asyncapi.json",
-              "sinais": 0
             }
           ]
         }
@@ -670,169 +1427,363 @@
         "nats"
       ],
       "aplicacoes": {
-        "celula_de_abstracao": {
-          "nome": "Celula de abstracao",
-          "openapi": "api/cellular/celula_de_abstracao.openapi.json",
-          "rotas": 3,
+        "celula-de-apresentacao": {
+          "nome": "Célula de apresentação",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "cellular/celula_de_apresentacao",
           "executavel": false,
-          "asyncapi": [
-            {
-              "titulo": "Celula de abstracao",
-              "arquivo": "api/cellular/celula_de_abstracao.asyncapi.json",
-              "canais": 2
-            }
-          ]
-        },
-        "celula_de_apresentacao": {
-          "nome": "Celula de apresentacao",
-          "openapi": "api/cellular/celula_de_apresentacao.openapi.json",
+          "openapi": "api/cellular/celula-de-apresentacao.openapi.json",
           "rotas": 4,
-          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Celula de apresentacao",
-              "arquivo": "api/cellular/celula_de_apresentacao.asyncapi.json",
+              "titulo": "Célula de apresentação",
+              "arquivo": "api/cellular/celula-de-apresentacao.asyncapi.json",
               "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{NOTIFICACOES_UI}/notificacoes",
+              "codigo": "cellular/celula_de_apresentacao/adaptadores/estilos.py:48"
+            },
+            {
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras",
+              "codigo": "cellular/celula_de_apresentacao/adaptadores/estilos.py:36"
+            },
+            {
+              "metodo": "GET",
+              "url": "{COMPRAS}/compras/{compra_id}",
+              "codigo": "cellular/celula_de_apresentacao/adaptadores/estilos.py:39"
             }
           ]
         },
-        "celula_de_consulta": {
-          "nome": "Celula de consulta",
-          "openapi": "api/cellular/celula_de_consulta.openapi.json",
-          "rotas": 4,
+        "celula-de-fachada": {
+          "nome": "Célula de fachada",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "cellular/celula_de_fachada",
           "executavel": false,
-          "asyncapi": [
-            {
-              "titulo": "Celula de consulta",
-              "arquivo": "api/cellular/celula_de_consulta.asyncapi.json",
-              "canais": 2
-            }
-          ]
-        },
-        "celula_de_fachada": {
-          "nome": "Celula de fachada",
-          "openapi": "api/cellular/celula_de_fachada.openapi.json",
+          "openapi": "api/cellular/celula-de-fachada.openapi.json",
           "rotas": 2,
-          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Celula de fachada",
-              "arquivo": "api/cellular/celula_de_fachada.asyncapi.json",
+              "titulo": "Célula de fachada",
+              "arquivo": "api/cellular/celula-de-fachada.asyncapi.json",
               "canais": 3
             }
-          ]
-        },
-        "celula_de_notificacao_parceiros": {
-          "nome": "Celula de notificacao parceiros",
-          "openapi": "api/cellular/celula_de_notificacao_parceiros.openapi.json",
-          "rotas": 2,
-          "executavel": false,
-          "asyncapi": [
+          ],
+          "http_saidas": [
             {
-              "titulo": "Celula de notificacao parceiros",
-              "arquivo": "api/cellular/celula_de_notificacao_parceiros.asyncapi.json",
-              "canais": 1
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras",
+              "codigo": "cellular/celula_de_fachada/adaptadores/estilos.py:38"
             }
           ]
         },
-        "celula_de_notificacao_ui": {
-          "nome": "Celula de notificacao ui",
-          "openapi": "api/cellular/celula_de_notificacao_ui.openapi.json",
-          "rotas": 2,
+        "celula-de-orquestracao": {
+          "nome": "Célula de orquestração",
+          "tipo": "servico",
+          "porta": 8103,
+          "pasta": "cellular/celula_de_orquestracao",
           "executavel": false,
-          "asyncapi": [
-            {
-              "titulo": "Celula de notificacao ui",
-              "arquivo": "api/cellular/celula_de_notificacao_ui.asyncapi.json",
-              "canais": 1
-            }
-          ]
-        },
-        "celula_de_orquestracao": {
-          "nome": "Celula de orquestracao",
-          "openapi": "api/cellular/celula_de_orquestracao.openapi.json",
+          "openapi": "api/cellular/celula-de-orquestracao.openapi.json",
           "rotas": 1,
-          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Celula de orquestracao",
-              "arquivo": "api/cellular/celula_de_orquestracao.asyncapi.json",
+              "titulo": "Célula de orquestração",
+              "arquivo": "api/cellular/celula-de-orquestracao.asyncapi.json",
               "canais": 5
             }
-          ]
-        },
-        "celula_de_processamento": {
-          "nome": "Celula de processamento",
-          "openapi": "api/cellular/celula_de_processamento.openapi.json",
-          "rotas": 3,
-          "executavel": false,
-          "asyncapi": [
+          ],
+          "http_saidas": [
             {
-              "titulo": "Celula de processamento",
-              "arquivo": "api/cellular/celula_de_processamento.asyncapi.json",
-              "canais": 3
+              "metodo": "POST",
+              "url": "ENDPOINTS[destino]",
+              "codigo": "cellular/celula_de_orquestracao/adaptadores/estilos.py:32"
+            },
+            {
+              "metodo": "POST",
+              "url": "ENDPOINTS[destino]",
+              "codigo": "cellular/celula_de_orquestracao/adaptadores/estilos.py:46"
             }
           ]
         },
-        "generative_cell": {
-          "nome": "Generative cell",
-          "openapi": "api/cellular/generative_cell.openapi.json",
-          "rotas": 2,
+        "celula-de-processamento": {
+          "nome": "Célula de processamento",
+          "tipo": "servico",
+          "porta": 8104,
+          "pasta": "cellular/celula_de_processamento",
           "executavel": false,
+          "openapi": "api/cellular/celula-de-processamento.openapi.json",
+          "rotas": 3,
+          "asyncapi": [
+            {
+              "titulo": "Célula de processamento",
+              "arquivo": "api/cellular/celula-de-processamento.asyncapi.json",
+              "canais": 3
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "pedido['callbackUrl']",
+              "codigo": "cellular/celula_de_processamento/adaptadores/estilos.py:37"
+            }
+          ]
+        },
+        "celula-de-abstracao": {
+          "nome": "Célula de abstração",
+          "tipo": "servico",
+          "porta": 8105,
+          "pasta": "cellular/celula_de_abstracao",
+          "executavel": false,
+          "openapi": "api/cellular/celula-de-abstracao.openapi.json",
+          "rotas": 3,
+          "asyncapi": [
+            {
+              "titulo": "Célula de abstração",
+              "arquivo": "api/cellular/celula-de-abstracao.asyncapi.json",
+              "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "p.callback",
+              "codigo": "cellular/celula_de_abstracao/adaptadores/estilos.py:41"
+            }
+          ]
+        },
+        "celula-de-consulta": {
+          "nome": "Célula de consulta",
+          "tipo": "servico",
+          "porta": 8106,
+          "pasta": "cellular/celula_de_consulta",
+          "executavel": false,
+          "openapi": "api/cellular/celula-de-consulta.openapi.json",
+          "rotas": 4,
+          "asyncapi": [
+            {
+              "titulo": "Célula de consulta",
+              "arquivo": "api/cellular/celula-de-consulta.asyncapi.json",
+              "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{FILMES}/filmes/{filme_id}",
+              "codigo": "cellular/celula_de_consulta/adaptadores/estilos.py:20"
+            },
+            {
+              "metodo": "GET",
+              "url": "{FILMES}/sessoes",
+              "codigo": "cellular/celula_de_consulta/adaptadores/estilos.py:23"
+            },
+            {
+              "metodo": "POST",
+              "url": "pedido['replyto']",
+              "codigo": "cellular/celula_de_consulta/adaptadores/estilos.py:75"
+            }
+          ]
+        },
+        "celula-de-notificacao-ui": {
+          "nome": "Célula de notificação ui",
+          "tipo": "servico",
+          "porta": 8107,
+          "pasta": "cellular/celula_de_notificacao_ui",
+          "executavel": false,
+          "openapi": "api/cellular/celula-de-notificacao-ui.openapi.json",
+          "rotas": 2,
+          "asyncapi": [
+            {
+              "titulo": "Célula de notificação ui",
+              "arquivo": "api/cellular/celula-de-notificacao-ui.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "celula-de-notificacao-parceiros": {
+          "nome": "Célula de notificação parceiros",
+          "tipo": "servico",
+          "porta": 8108,
+          "pasta": "cellular/celula_de_notificacao_parceiros",
+          "executavel": false,
+          "openapi": "api/cellular/celula-de-notificacao-parceiros.openapi.json",
+          "rotas": 2,
+          "asyncapi": [
+            {
+              "titulo": "Célula de notificação parceiros",
+              "arquivo": "api/cellular/celula-de-notificacao-parceiros.asyncapi.json",
+              "canais": 1
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "assinatura.url",
+              "codigo": "cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py:13"
+            }
+          ]
+        },
+        "generative-cell": {
+          "nome": "Generative cell",
+          "tipo": "servico",
+          "porta": 8109,
+          "pasta": "cellular/generative_cell",
+          "executavel": false,
+          "openapi": "api/cellular/generative-cell.openapi.json",
+          "rotas": 2,
           "asyncapi": [
             {
               "titulo": "Generative cell",
-              "arquivo": "api/cellular/generative_cell.asyncapi.json",
+              "arquivo": "api/cellular/generative-cell.asyncapi.json",
               "canais": 4
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "http://notificacao-ui/mensagens",
+              "codigo": "cellular/generative_cell/adaptadores/estilos.py:40"
+            },
+            {
+              "metodo": "POST",
+              "url": "m['callbackUrl']",
+              "codigo": "cellular/generative_cell/adaptadores/estilos.py:26"
             }
           ]
         },
-        "inference_cell": {
+        "inference-cell": {
           "nome": "Inference cell",
-          "openapi": "api/cellular/inference_cell.openapi.json",
-          "rotas": 2,
+          "tipo": "servico",
+          "porta": 8110,
+          "pasta": "cellular/inference_cell",
           "executavel": false,
+          "openapi": "api/cellular/inference-cell.openapi.json",
+          "rotas": 2,
           "asyncapi": [
             {
               "titulo": "Inference cell",
-              "arquivo": "api/cellular/inference_cell.asyncapi.json",
+              "arquivo": "api/cellular/inference-cell.asyncapi.json",
               "canais": 3
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "pedido['callbackUrl']",
+              "codigo": "cellular/inference_cell/adaptadores/estilos.py:36"
             }
           ]
         },
-        "information_cell": {
+        "knowledge-cell": {
+          "nome": "Knowledge cell",
+          "tipo": "servico",
+          "porta": 8111,
+          "pasta": "cellular/knowledge_cell",
+          "executavel": false,
+          "openapi": "api/cellular/knowledge-cell.openapi.json",
+          "rotas": 2,
+          "asyncapi": [
+            {
+              "titulo": "Knowledge cell",
+              "arquivo": "api/cellular/knowledge-cell.asyncapi.json",
+              "canais": 3
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "doc['callbackUrl']",
+              "codigo": "cellular/knowledge_cell/adaptadores/estilos.py:36"
+            }
+          ]
+        },
+        "information-cell": {
           "nome": "Information cell",
+          "tipo": "servico",
+          "porta": 8112,
+          "pasta": "cellular/information_cell",
+          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Information cell",
-              "arquivo": "api/cellular/information_cell.asyncapi.json",
+              "arquivo": "api/cellular/information-cell.asyncapi.json",
               "canais": 1
             }
           ]
         },
         "interacoes": {
-          "nome": "Interacoes",
+          "nome": "Interações",
+          "tipo": "exemplo",
           "openapi": "api/cellular/interacoes.openapi.json",
           "rotas": 1,
-          "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Interacoes",
+              "titulo": "Interações",
               "arquivo": "api/cellular/interacoes.asyncapi.json",
               "canais": 10
             }
-          ]
-        },
-        "knowledge_cell": {
-          "nome": "Knowledge cell",
-          "openapi": "api/cellular/knowledge_cell.openapi.json",
-          "rotas": 2,
-          "executavel": false,
-          "asyncapi": [
+          ],
+          "http_saidas": [
             {
-              "titulo": "Knowledge cell",
-              "arquivo": "api/cellular/knowledge_cell.asyncapi.json",
-              "canais": 3
+              "metodo": "POST",
+              "url": "{COMPRAS}/compras/{compra_id}/assentos",
+              "codigo": "cellular/interacoes/event_driven.py:23"
+            },
+            {
+              "metodo": "POST",
+              "url": "{ATENDIMENTO}/conversas/{conversa_id}/perguntas",
+              "codigo": "cellular/interacoes/event_driven.py:34"
+            },
+            {
+              "metodo": "POST",
+              "url": "{URL['NOTIFICACOES_UI']}/notificacoes",
+              "codigo": "cellular/interacoes/request_driven.py:19"
+            },
+            {
+              "metodo": "POST",
+              "url": "{URL['COMPRAS']}/compras/{compra_id}/assentos",
+              "codigo": "cellular/interacoes/request_driven.py:26"
+            },
+            {
+              "metodo": "POST",
+              "url": "{URL['COMPRAS']}/compras/{compra_id}/assentos",
+              "codigo": "cellular/interacoes/request_driven.py:44"
+            },
+            {
+              "metodo": "POST",
+              "url": "{URL['COMPRAS']}/compras/{compra_id}/assentos",
+              "codigo": "cellular/interacoes/request_driven.py:65"
+            },
+            {
+              "metodo": "POST",
+              "url": "{URL['COMPRAS']}/compras",
+              "codigo": "cellular/interacoes/request_driven.py:56"
+            },
+            {
+              "metodo": "GET",
+              "url": "{URL['CONSULTA_FILMES']}/programacao/{filme_id}",
+              "codigo": "cellular/interacoes/request_driven.py:16"
+            },
+            {
+              "metodo": "GET",
+              "url": "{URL['CONHECIMENTO']}/conhecimento",
+              "codigo": "cellular/interacoes/request_driven.py:72"
+            },
+            {
+              "metodo": "POST",
+              "url": "{URL['ATENDIMENTO']}/atendimento",
+              "codigo": "cellular/interacoes/request_driven.py:34"
+            },
+            {
+              "metodo": "POST",
+              "url": "{URL['DETECCAO_FRAUDES']}/risco",
+              "codigo": "cellular/interacoes/request_driven.py:54"
             }
           ]
         }
@@ -846,51 +1797,203 @@
         "postgres"
       ],
       "aplicacoes": {
-        "adaptacao": {
-          "nome": "Adaptacao",
-          "openapi": "api/agentic/adaptacao.openapi.json",
-          "rotas": 2,
+        "single": {
+          "nome": "Single",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "agentic/single",
           "executavel": false,
           "asyncapi": [
             {
-              "titulo": "Adaptacao",
+              "titulo": "Single",
+              "arquivo": "api/agentic/single.asyncapi.json",
+              "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{CINEMA}/compras/{compra_id}/troca",
+              "codigo": "agentic/single/tarefas.py:38"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/politicas/troca",
+              "codigo": "agentic/single/tarefas.py:28"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/compras/{compra_id}",
+              "codigo": "agentic/single/tarefas.py:23"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/sessoes/{sessao_id}/assentos-livres",
+              "codigo": "agentic/single/tarefas.py:33"
+            }
+          ]
+        },
+        "multi": {
+          "nome": "Multi",
+          "tipo": "servico",
+          "porta": 8102,
+          "pasta": "agentic/multi",
+          "executavel": false,
+          "openapi": "api/agentic/multi.openapi.json",
+          "rotas": 6,
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "cartao['url']",
+              "codigo": "agentic/multi/aplicacoes/atendimento.py:26"
+            },
+            {
+              "metodo": "GET",
+              "url": "{url}/.well-known/agent-card.json",
+              "codigo": "agentic/multi/aplicacoes/atendimento.py:20"
+            },
+            {
+              "metodo": "POST",
+              "url": "{OPERACAO}/agente/mensagens",
+              "codigo": "agentic/multi/aplicacoes/conversa.py:33"
+            },
+            {
+              "metodo": "POST",
+              "url": "{QUADRO}/tarefas/{tarefa['id']}/resultado",
+              "codigo": "agentic/multi/aplicacoes/quadro.py:45"
+            },
+            {
+              "metodo": "POST",
+              "url": "{QUADRO}/tarefas/pegar",
+              "codigo": "agentic/multi/aplicacoes/quadro.py:40"
+            },
+            {
+              "metodo": "GET",
+              "url": "{QUADRO}/objetivos/{tarefa['objetivo']}/concluidas",
+              "codigo": "agentic/multi/aplicacoes/quadro.py:42"
+            },
+            {
+              "metodo": "POST",
+              "url": "{VENDAS}/agente/conversas",
+              "codigo": "agentic/multi/aplicacoes/transferencia.py:22"
+            },
+            {
+              "metodo": "PUT",
+              "url": "{CANAL}/conversas/{conversa}",
+              "codigo": "agentic/multi/aplicacoes/transferencia.py:24"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CANAL}/conversas/{m['conversa_id']}/mensagens",
+              "codigo": "agentic/multi/aplicacoes/transferencia.py:39"
+            }
+          ]
+        },
+        "protocolos": {
+          "nome": "Protocolos",
+          "tipo": "servico",
+          "porta": 8103,
+          "pasta": "agentic/protocolos",
+          "executavel": false,
+          "openapi": "api/agentic/protocolos.openapi.json",
+          "rotas": 2,
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "push['url']",
+              "codigo": "agentic/protocolos/a2a_servidor.py:96"
+            }
+          ]
+        },
+        "adaptacao": {
+          "nome": "Adaptação",
+          "tipo": "exemplo",
+          "openapi": "api/agentic/adaptacao.openapi.json",
+          "rotas": 2,
+          "asyncapi": [
+            {
+              "titulo": "Adaptação",
               "arquivo": "api/agentic/adaptacao.asyncapi.json",
               "canais": 2
+            }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "self.endpoints[nome]",
+              "codigo": "agentic/adaptacao/arquiteturas.py:28"
+            },
+            {
+              "metodo": "POST",
+              "url": "http://agendador/lembretes",
+              "codigo": "agentic/adaptacao/arquiteturas.py:35"
             }
           ]
         },
         "conhecimento": {
           "nome": "Conhecimento",
+          "tipo": "exemplo",
           "openapi": "api/agentic/conhecimento.openapi.json",
           "rotas": 1,
-          "executavel": false,
           "asyncapi": [
             {
               "titulo": "Conhecimento",
               "arquivo": "api/agentic/conhecimento.asyncapi.json",
               "canais": 2
             }
+          ],
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{BASES[c]}/consultas",
+              "codigo": "agentic/conhecimento/onde/federada.py:22"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CONHECIMENTO}/consultas",
+              "codigo": "agentic/conhecimento/rag.py:24"
+            }
           ]
         },
-        "multi": {
-          "nome": "Multi",
-          "openapi": "api/agentic/multi.openapi.json",
-          "rotas": 6,
-          "executavel": false
-        },
-        "protocolos": {
-          "nome": "Protocolos",
-          "openapi": "api/agentic/protocolos.openapi.json",
-          "rotas": 2,
-          "executavel": false
-        },
-        "single": {
-          "nome": "Single",
-          "asyncapi": [
+        "padroes": {
+          "nome": "Padrões",
+          "tipo": "exemplo",
+          "http_saidas": [
             {
-              "titulo": "Single",
-              "arquivo": "api/agentic/single.asyncapi.json",
-              "canais": 1
+              "metodo": "POST",
+              "url": "{DADOS}/vendas-por-sessao/consultas",
+              "codigo": "agentic/padroes/pesquisa.py:25"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/sessoes",
+              "codigo": "agentic/padroes/react.py:20"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/sessoes/{sessao_id}/assentos-livres",
+              "codigo": "agentic/padroes/react.py:25"
+            }
+          ]
+        },
+        "workflows": {
+          "nome": "Workflows",
+          "tipo": "exemplo",
+          "http_saidas": [
+            {
+              "metodo": "POST",
+              "url": "{CINEMA}/compras/{e['compra_id']}/reembolsos",
+              "codigo": "agentic/workflows/grafo.py:52"
+            },
+            {
+              "metodo": "POST",
+              "url": "{CINEMA}/compras/{e['compra_id']}/mensagens",
+              "codigo": "agentic/workflows/grafo.py:57"
+            },
+            {
+              "metodo": "GET",
+              "url": "{CINEMA}/compras/{e['compra_id']}",
+              "codigo": "agentic/workflows/grafo.py:41"
             }
           ]
         }
@@ -904,17 +2007,36 @@
         "mosquitto"
       ],
       "aplicacoes": {
-        "polling": {
-          "nome": "Polling",
-          "openapi": "api/streaming/polling.openapi.json",
-          "rotas": 1,
-          "executavel": false
-        },
-        "sse": {
-          "nome": "SSE",
-          "openapi": "api/streaming/sse.openapi.json",
-          "rotas": 1,
-          "executavel": false
+        "streaming": {
+          "nome": "Streaming",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "streaming",
+          "executavel": false,
+          "openapi": "api/streaming/streaming.openapi.json",
+          "rotas": 2,
+          "grpc": {
+            "oferece": [
+              {
+                "servico": "Sessoes",
+                "proto": "api/grpc/nosso_cinema.json",
+                "codigo": "streaming/grpc_streaming.py:21"
+              }
+            ],
+            "consome": []
+          },
+          "http_saidas": [
+            {
+              "metodo": "GET",
+              "url": "{BFF}/v1/compras/{compra_id}/mudancas",
+              "codigo": "streaming/polling.py:37"
+            },
+            {
+              "metodo": "GET",
+              "url": "{BFF}/v1/compras/{compra_id}",
+              "codigo": "streaming/polling.py:16"
+            }
+          ]
         }
       }
     },
@@ -923,7 +2045,17 @@
       "nome": "Legacy Modernization",
       "descricao": "LeMoM na bilheteria legada: rotas do BFF, sagas e VAS na modernização.",
       "infra": [],
-      "aplicacoes": {}
+      "aplicacoes": {
+        "bilheteria": {
+          "nome": "Bilheteria",
+          "tipo": "servico",
+          "porta": 8101,
+          "pasta": "legacy_modernization/bilheteria",
+          "executavel": false,
+          "openapi": "api/legacy_modernization/bilheteria.openapi.json",
+          "rotas": 7
+        }
+      }
     }
   ],
   "grpc": [

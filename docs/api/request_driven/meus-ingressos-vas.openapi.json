@@ -1,0 +1,40 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Meus ingressos VAS · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven` · serviço `meus-ingressos-vas`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8108) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/compras": {
+      "get": {
+        "summary": "Compras do cliente",
+        "description": "Código: `request_driven/meus_ingressos_vas/adaptadores/entrada/http.py`, linha 11 (`compras_do_cliente`).",
+        "operationId": "compras_do_cliente",
+        "tags": [
+          "meus_ingressos_vas/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8108",
+      "description": "contêiner meus-ingressos-vas (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

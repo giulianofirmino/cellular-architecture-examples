@@ -1,0 +1,85 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Knowledge cell · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `knowledge-cell`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8111) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/conhecimento": {
+      "get": {
+        "summary": "Conhecimento",
+        "description": "Código: `cellular/knowledge_cell/adaptadores/estilos.py`, linha 40 (`conhecimento`).",
+        "operationId": "conhecimento",
+        "tags": [
+          "knowledge_cell/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "pergunta",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documentos": {
+      "post": {
+        "summary": "Documento",
+        "description": "Código: `cellular/knowledge_cell/adaptadores/estilos.py`, linha 31 (`documento`).",
+        "operationId": "documento",
+        "tags": [
+          "knowledge_cell/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "texto": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "id",
+                  "texto"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8111",
+      "description": "contêiner knowledge-cell (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Meus ingressos · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `meus-ingressos`: os sinais que emite e os que recebe, como declarados em `signal_driven/meus_ingressos_mfe/adaptadores/sinais.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "sinal_CancelarCompra": {
+      "address": "sdf.signals.{prioridade}.{kind}.CancelarCompra",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CancelarCompra": {
+          "$ref": "#/components/messages/CancelarCompra"
+        }
+      }
+    },
+    "sinal_ConsultarSituacaoCompra": {
+      "address": "sdf.signals.{prioridade}.{kind}.ConsultarSituacaoCompra",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "ConsultarSituacaoCompra": {
+          "$ref": "#/components/messages/ConsultarSituacaoCompra"
+        }
+      }
+    },
+    "sinal_CancelamentoRecusado": {
+      "address": "sdf.signals.{prioridade}.{kind}.CancelamentoRecusado",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CancelamentoRecusado": {
+          "$ref": "#/components/messages/CancelamentoRecusado"
+        }
+      }
+    },
+    "sinal_CompraCancelada": {
+      "address": "sdf.signals.{prioridade}.{kind}.CompraCancelada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CompraCancelada": {
+          "$ref": "#/components/messages/CompraCancelada"
+        }
+      }
+    },
+    "sinal_SituacaoCompra": {
+      "address": "sdf.signals.{prioridade}.{kind}.SituacaoCompra",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "SituacaoCompra": {
+          "$ref": "#/components/messages/SituacaoCompra"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_CancelarCompra": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_CancelarCompra"
+      },
+      "summary": "Emite CancelarCompra",
+      "description": "Declarado em `signal_driven/meus_ingressos_mfe/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_CancelarCompra/messages/CancelarCompra"
+        }
+      ]
+    },
+    "send_ConsultarSituacaoCompra": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_ConsultarSituacaoCompra"
+      },
+      "summary": "Emite ConsultarSituacaoCompra",
+      "description": "Declarado em `signal_driven/meus_ingressos_mfe/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_ConsultarSituacaoCompra/messages/ConsultarSituacaoCompra"
+        }
+      ]
+    },
+    "receive_CancelamentoRecusado": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_CancelamentoRecusado"
+      },
+      "summary": "Recebe CancelamentoRecusado",
+      "description": "Versão lida: latest. Declarado em `signal_driven/meus_ingressos_mfe/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_CancelamentoRecusado/messages/CancelamentoRecusado"
+        }
+      ]
+    },
+    "receive_CompraCancelada": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_CompraCancelada"
+      },
+      "summary": "Recebe CompraCancelada",
+      "description": "Versão lida: latest. Declarado em `signal_driven/meus_ingressos_mfe/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_CompraCancelada/messages/CompraCancelada"
+        }
+      ]
+    },
+    "receive_SituacaoCompra": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_SituacaoCompra"
+      },
+      "summary": "Recebe SituacaoCompra",
+      "description": "Versão lida: latest. Declarado em `signal_driven/meus_ingressos_mfe/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_SituacaoCompra/messages/SituacaoCompra"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "CancelarCompra": {
+        "name": "CancelarCompra",
+        "title": "CancelarCompra",
+        "summary": "Cancela uma compra ainda não utilizada e estorna o pagamento.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CancelarCompra"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "compraId",
+                "motivo"
+              ],
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              },
+              "description": "versão V1 (de V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "ConsultarSituacaoCompra": {
+        "name": "ConsultarSituacaoCompra",
+        "title": "ConsultarSituacaoCompra",
+        "summary": "Consulta a situação de uma compra: pagamento, ingressos e cancelamento.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ConsultarSituacaoCompra"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "compraId"
+              ],
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                }
+              },
+              "description": "versão V1 (de V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CancelamentoRecusado": {
+        "name": "CancelamentoRecusado",
+        "title": "CancelamentoRecusado",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CancelamentoRecusado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraCancelada": {
+        "name": "CompraCancelada",
+        "title": "CompraCancelada",
+        "summary": "CompraCancelada(compra_id: 'str', sessao_id: 'str', assentos: 'list[str]', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraCancelada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SituacaoCompra": {
+        "name": "SituacaoCompra",
+        "title": "SituacaoCompra",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SituacaoCompra"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

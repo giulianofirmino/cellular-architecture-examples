@@ -36,10 +36,12 @@ import typing
 from collections import defaultdict
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
+PROTO_DO_SERVICO: dict[str, str] = {}
 sys.path[:0] = [str(RAIZ), str(RAIZ / "signal_driven")]
 SAIDA = RAIZ / "docs" / "api"
 ARQUITETURAS = json.loads((RAIZ / "laboratorio" / "arquiteturas.json").read_text(encoding="utf-8"))
 METODOS = {"get", "post", "put", "patch", "delete", "query"}
+TOPICO_LIVRE = re.compile(r"^[a-z][a-z0-9_]*(?:[._-][a-z0-9_]+)*$")
 CANAL = re.compile(r"^[a-z][a-z0-9_-]*\.(outbound|inbound|dls|respostas|signals)(\.[a-z0-9_.-]+)?$")
 PUBLICA = {"send_and_wait", "send", "publicar", "publish", "EventosNoKafka", "SuperStreamProducer", "NewTopic",
            "produce", "declare_exchange", "emitir", "enviar"}
@@ -63,14 +65,34 @@ def rel(p: pathlib.Path) -> str:
 
 
 def aplicacao_de(arquivo: pathlib.Path, arquitetura: str) -> str:
+    """O serviço do manifesto a que o arquivo pertence (compra-ingressos); fora de um serviço, a pasta do
+    exemplo (comunicacao, antipadroes...)."""
+    rel_arq = rel(arquivo)
+    servicos = ARQUITETURAS.get(arquitetura, {}).get("servicos", {})
+    donos = [(len(s["pasta"]), nome) for nome, s in servicos.items()
+             if rel_arq == s["pasta"] or rel_arq.startswith(s["pasta"] + "/")]
+    if donos:
+        return max(donos)[1]
     partes = arquivo.relative_to(RAIZ / arquitetura).parts
     return partes[0] if len(partes) > 1 else arquivo.stem
 
 
+def e_servico(arquitetura: str, app: str) -> bool:
+    return app in ARQUITETURAS.get(arquitetura, {}).get("servicos", {})
+
+
 def titulo(nome: str) -> str:
+    nome = nome.replace("-", "_")
+    acentos = {"gestao": "gestão", "emissao": "emissão", "sessao": "sessão", "sessoes": "sessões", "notificacao": "notificação",
+               "celula": "célula", "abstracao": "abstração", "apresentacao": "apresentação", "orquestracao": "orquestração",
+               "deteccao": "detecção", "recomendacao": "recomendação", "ocupacao": "ocupação", "cobranca": "cobrança",
+               "lancamento": "lançamento", "comunicacao": "comunicação", "preparacao": "preparação", "padroes": "padrões",
+               "adaptacao": "adaptação", "transacoes": "transações", "monolito": "monólito", "interacoes": "interações",
+               "antipadroes": "antipadrões"}
+    nome = "_".join(acentos.get(p, p) for p in nome.split("_"))
     siglas = {"bff": "BFF", "vas": "VAS", "mfe": "MFE", "agt": "AGT", "inf": "INF", "a2a": "A2A", "mcp": "MCP",
               "api": "API", "rag": "RAG", "grpc": "gRPC", "acl": "ACL", "sse": "SSE"}
-    return " ".join(siglas.get(p, p.capitalize() if i == 0 else p) for i, p in enumerate(nome.split("_")))
+    return " ".join(siglas.get(p, p[:1].upper() + p[1:] if i == 0 else p) for i, p in enumerate(nome.split("_")))
 
 
 # ---------------------------------------------------------------- HTTP (OpenAPI)
@@ -220,6 +242,17 @@ def operacoes_http(arquivo: pathlib.Path) -> list[dict]:
             achadas.append((rota_do_decorador(no.func), funcoes[no.args[0].id], no.lineno))
 
     ops = []
+    for no in ast.walk(arvore):                     # tabelas de rotas, como ROTAS da bilheteria (rota -> sinal)
+        if isinstance(no, ast.Dict) and no.keys:
+            for k, v in zip(no.keys, no.values):
+                chave, valor = literal(k), literal(v)
+                if (isinstance(chave, tuple) and len(chave) == 2 and str(chave[0]).lower() in METODOS
+                        and str(chave[1]).startswith("/")):
+                    destino = f"vira o sinal {valor[0]} `{valor[1]}`" if isinstance(valor, tuple) and len(valor) == 2 else repr(valor)
+                    ops.append({"metodo": chave[0].lower(), "caminho": chave[1], "funcao": f"{chave[0].lower()}_{re.sub(r'\W+', '_', chave[1]).strip('_')}",
+                                "linha": k.lineno, "doc": f"Rota da tela que {destino}.", "comentario": "",
+                                "params": re.findall(r"\{(\w+)\}", chave[1]), "corpo": {}, "headers": {}, "query": {},
+                                "respostas": {}, "repassado": [], "arquivo": rel(arquivo)})
     for (metodo, caminho), fn, linha in achadas:
         leitor = LeitorDoHandler()
         for corpo in fn.body:
@@ -238,7 +271,7 @@ def operacoes_http(arquivo: pathlib.Path) -> list[dict]:
     return ops
 
 
-def openapi(arquitetura: str, app: str, ops: list[dict], executavel: bool) -> dict:
+def openapi(arquitetura: str, app: str, ops: list[dict], executavel: bool, porta: int | None) -> dict:
     arq = ARQUITETURAS.get(arquitetura, {"nome": titulo(arquitetura)})
     paths = defaultdict(dict)
     nomes_usados = set()
@@ -284,20 +317,58 @@ def openapi(arquitetura: str, app: str, ops: list[dict], executavel: bool) -> di
         alvo = "x-query" if metodo == "query" else metodo
         paths[op["caminho"]][alvo] = operacao
 
-    situacao = ("Esta aplicação roda no laboratório: suba com `python cinema.py subir "
-                f"{arquitetura}` e use o **Try it out**." if executavel else
-                "Esta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato "
-                "e o arquivo de cada rota.")
+    if executavel:
+        situacao = (f"Este serviço roda no laboratório: suba com `python cinema.py subir {arquitetura}` e use o "
+                    f"**Try it out** (http://localhost:{porta}).")
+    elif porta:
+        situacao = (f"Este serviço sobe no seu próprio contêiner (http://localhost:{porta}) com este contrato; até a "
+                    "aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está.")
+    else:
+        situacao = "Trecho de padrão do livro, não um serviço implantável: a página mostra o contrato e o arquivo de cada rota."
     doc = {
         "openapi": "3.1.0",
         "info": {"title": f"{titulo(app)} · {arq['nome']}", "version": "1.0.0",
-                 "description": f"Rotas HTTP de `{arquitetura}/{app}`, geradas do código por `laboratorio/gerar_docs.py`.\n\n{situacao}"},
+                 "description": f"Rotas HTTP de `{arquitetura}` · {'serviço' if porta else 'exemplo'} `{app}`, geradas do "
+                                f"código por `laboratorio/gerar_docs.py`.\n\n{situacao}"},
         "paths": dict(sorted(paths.items())),
         "x-executavel": executavel,
     }
-    if executavel:
-        doc["servers"] = [{"url": "http://localhost:8000", "description": "laboratório"}]
+    if porta:
+        doc["servers"] = [{"url": f"http://localhost:{porta}",
+                           "description": f"contêiner {app}" + ("" if executavel else " (responde 501 até a aplicação rodar)")}]
     return doc
+
+
+# ---------------------------------------------------------------- gRPC e chamadas de saída
+
+def ligacoes(arquivo: pathlib.Path) -> dict:
+    """O que o arquivo oferece e consome além das rotas e canais: serviços gRPC (XServicer, XStub) e
+    chamadas HTTP a outros serviços (http.get(f"{GESTAO_DE_FILMES}/sessoes/{id}"))."""
+    texto = arquivo.read_text(encoding="utf-8")
+    try:
+        arvore = ast.parse(texto)
+    except SyntaxError:
+        return {}
+    oferece, consome, http_saidas = set(), set(), []
+    for no in ast.walk(arvore):
+        if isinstance(no, ast.ClassDef):
+            for base in no.bases:
+                nome = nome_da_funcao(base) or ""
+                if nome.endswith("Servicer") and nome != "Servicer":
+                    oferece.add((nome.removesuffix("Servicer"), rel(arquivo), no.lineno))
+        if isinstance(no, ast.Call):
+            nome = nome_da_funcao(no.func) or ""
+            if nome.endswith("Stub") and nome != "Stub":
+                consome.add((nome.removesuffix("Stub"), rel(arquivo), no.lineno))
+            if (isinstance(no.func, ast.Attribute) and isinstance(no.func.value, ast.Name) and no.func.value.id == "http"
+                    and no.func.attr in ("get", "post", "put", "patch", "delete") and no.args):
+                try:
+                    alvo = ast.unparse(no.args[0])
+                except Exception:  # noqa: BLE001
+                    alvo = "?"
+                alvo = re.sub(r"^f?['\"]|['\"]$", "", alvo)
+                http_saidas.append({"metodo": no.func.attr.upper(), "url": alvo, "codigo": f"{rel(arquivo)}:{no.lineno}"})
+    return {"grpc_oferece": sorted(oferece), "grpc_consome": sorted(consome), "http_saidas": http_saidas}
 
 
 # ---------------------------------------------------------------- Mensagens (AsyncAPI)
@@ -387,6 +458,14 @@ def canais_do_arquivo(arquivo: pathlib.Path) -> list[dict]:
     def visitar(no, chamada: str | None):
         if isinstance(no, ast.Call):
             chamada = nome_da_funcao(no.func) or chamada
+            if chamada in PUBLICA | CONSOME and no.args:
+                primeiro = no.args[0]
+                alvos = primeiro.elts if isinstance(primeiro, (ast.List, ast.Tuple)) else [primeiro]
+                for alvo in alvos:                              # consumidor("compras_eventos"), send_and_wait("itens_compra")
+                    if (isinstance(alvo, ast.Constant) and isinstance(alvo.value, str)
+                            and TOPICO_LIVRE.match(alvo.value) and not CANAL.match(alvo.value)):
+                        usos.append({"canal": alvo.value, "acao": "send" if chamada in PUBLICA else "receive",
+                                     "linha": alvo.lineno, "chamada": chamada, "protocolo": protocolo(chamada, texto)})
             for filho in list(no.args) + [k.value for k in no.keywords]:
                 visitar(filho, chamada)
             return
@@ -451,7 +530,8 @@ def asyncapi_de_canais(arquitetura: str, app: str, usos: list[dict], dominio: di
                          "messages": {n: {"$ref": f"#/components/messages/{n}"} for n in nomes},
                          "description": {"outbound": "Canal de saída: o que o contexto publica.",
                                          "inbound": "Canal de entrada: comandos e respostas para o contexto.",
-                                         "dls": "Dead Letter Stream da própria aplicação."}.get(endereco.split(".")[1], "")}
+                                         "dls": "Dead Letter Stream da própria aplicação."}.get((endereco.split(".") + [""])[1],
+                                                                                 "Tópico do fluxo de mensagens.")}
         vistos = set()
         for u in lista:
             id_op = f"{u['acao']}_{chave}"
@@ -485,7 +565,23 @@ def celulas(arquitetura: str) -> tuple[dict, dict]:
             m = importlib.import_module(modulo)
         except Exception:  # noqa: BLE001
             continue
-        for valor in vars(m).values():
+        valores = list(vars(m).values())
+        try:                                             # Cell.named(...) dentro de funções
+            arvore = ast.parse(arquivo.read_text(encoding="utf-8"))
+            for no in ast.walk(arvore):
+                if (isinstance(no, ast.Call) and isinstance(no.func, ast.Attribute)
+                        and "Cell.named(" in (ast.get_source_segment(arquivo.read_text(encoding="utf-8"), no) or "")):
+                    trecho = ast.get_source_segment(arquivo.read_text(encoding="utf-8"), no)
+                    if trecho.startswith("Cell.named(") or trecho.startswith("(Cell.named("):
+                        try:
+                            valor = eval(compile(ast.Expression(no), str(arquivo), "eval"), vars(m))   # noqa: S307
+                            if isinstance(valor, Cell):
+                                valores.append(valor)
+                        except Exception:  # noqa: BLE001
+                            pass
+        except SyntaxError:
+            pass
+        for valor in valores:
             if isinstance(valor, Cell):
                 atual = achadas.get(valor.name)
                 if atual is None or len(valor.emitted | valor.interests) > len(atual[0].emitted | atual[0].interests):
@@ -630,30 +726,37 @@ def main():
     SAIDA.mkdir(parents=True)
     dominio = eventos_de_dominio()
     indice = {"arquiteturas": [], "grpc": []}
+    global PROTO_DO_SERVICO
+    PROTO_DO_SERVICO = {}
+    for proto in sorted(RAIZ.glob("*/proto/*.proto")):
+        for sv in ler_proto(proto)["servicos"]:
+            PROTO_DO_SERVICO.setdefault(sv["nome"], f"api/grpc/{proto.stem}.json")
 
     for nome, arq in ARQUITETURAS.items():
         pasta = RAIZ / nome
-        http, mensagens = defaultdict(list), defaultdict(list)
+        http, mensagens, liga = defaultdict(list), defaultdict(list), defaultdict(lambda: defaultdict(list))
         for arquivo in sorted(pasta.rglob("*.py")):
             if "testes" in arquivo.parts:
                 continue
             app = aplicacao_de(arquivo, nome)
             http[app] += operacoes_http(arquivo)
             mensagens[app] += canais_do_arquivo(arquivo)
+            for k, v in ligacoes(arquivo).items():
+                liga[app][k] += v
         if nome == "monolithic":     # a composição do laboratório registra também /_dados
-            http["compra_ingressos"] += operacoes_http(RAIZ / "laboratorio" / "apps" / "monolithic.py")
+            http["monolito"] += operacoes_http(RAIZ / "laboratorio" / "apps" / "monolithic.py")
 
-        apps = {}
-        executavel_app = {"monolithic": "compra_ingressos"}.get(nome)
+        apps = {s: {"nome": titulo(s), "tipo": "servico", "porta": d["porta"], "pasta": d["pasta"],
+                    "executavel": bool(d.get("executavel"))} for s, d in arq.get("servicos", {}).items()}
         for app, ops in http.items():
             if ops:
-                doc = openapi(nome, app, ops, executavel=(app == executavel_app and bool(arq.get("aplicacao"))))
+                servico = arq.get("servicos", {}).get(app, {})
+                doc = openapi(nome, app, ops, executavel=bool(servico.get("executavel")), porta=servico.get("porta"))
                 caminho = SAIDA / nome / f"{app}.openapi.json"
                 caminho.parent.mkdir(parents=True, exist_ok=True)
                 caminho.write_text(json.dumps(sem_vazios(doc), ensure_ascii=False, indent=2), encoding="utf-8")
-                apps.setdefault(app, {"nome": titulo(app)})["openapi"] = rel(caminho).removeprefix("docs/")
+                apps.setdefault(app, {"nome": titulo(app), "tipo": "exemplo"})["openapi"] = rel(caminho).removeprefix("docs/")
                 apps[app]["rotas"] = len(ops)
-                apps[app]["executavel"] = doc["x-executavel"]
         if nome in ("signal_driven", "cellular"):
             achadas, descritos = celulas(nome)
             for cell_nome, (cell, arquivo) in sorted(achadas.items()):
@@ -662,7 +765,7 @@ def main():
                 caminho = SAIDA / nome / f"{app}.{cell_nome}.asyncapi.json"
                 caminho.parent.mkdir(parents=True, exist_ok=True)
                 caminho.write_text(json.dumps(sem_vazios(doc), ensure_ascii=False, indent=2), encoding="utf-8")
-                entrada = apps.setdefault(app, {"nome": titulo(app)})
+                entrada = apps.setdefault(app, {"nome": titulo(app), "tipo": "exemplo"})
                 entrada.setdefault("asyncapi", []).append({"titulo": cell.title or cell_nome,
                                                            "arquivo": rel(caminho).removeprefix("docs/"),
                                                            "sinais": len(cell.emitted | cell.interests)})
@@ -672,11 +775,26 @@ def main():
                 caminho = SAIDA / nome / f"{app}.asyncapi.json"
                 caminho.parent.mkdir(parents=True, exist_ok=True)
                 caminho.write_text(json.dumps(sem_vazios(doc), ensure_ascii=False, indent=2), encoding="utf-8")
-                apps.setdefault(app, {"nome": titulo(app)}).setdefault("asyncapi", []).append(
+                apps.setdefault(app, {"nome": titulo(app), "tipo": "exemplo"}).setdefault("asyncapi", []).append(
                     {"titulo": titulo(app), "arquivo": rel(caminho).removeprefix("docs/"),
                      "canais": len(doc["channels"])})
+        for app, l in liga.items():
+            entrada = apps.get(app)
+            if entrada is None:
+                if not any(l.values()):
+                    continue
+                entrada = apps.setdefault(app, {"nome": titulo(app), "tipo": "exemplo"})
+            if l["grpc_oferece"] or l["grpc_consome"]:
+                entrada["grpc"] = {"oferece": [{"servico": s_, "proto": PROTO_DO_SERVICO.get(s_), "codigo": f"{a_}:{n_}"}
+                                               for s_, a_, n_ in sorted(set(l["grpc_oferece"]))],
+                                   "consome": [{"servico": s_, "proto": PROTO_DO_SERVICO.get(s_), "codigo": f"{a_}:{n_}"}
+                                               for s_, a_, n_ in sorted(set(l["grpc_consome"]))]}
+            if l["http_saidas"]:
+                entrada["http_saidas"] = l["http_saidas"]
         indice["arquiteturas"].append({"id": nome, "nome": arq["nome"], "descricao": arq["descricao"],
-                                       "infra": arq["infra"], "aplicacoes": dict(sorted(apps.items()))})
+                                       "infra": arq["infra"],
+                                       "aplicacoes": dict(sorted(apps.items(), key=lambda kv: (kv[1]["tipo"] != "servico",
+                                                                                          kv[1].get("porta") or 0, kv[0])))})
 
     for proto in sorted(RAIZ.glob("*/proto/*.proto")):
         p = ler_proto(proto)
@@ -702,12 +820,13 @@ def readme(indice: dict) -> str:
     for arq in indice["arquiteturas"]:
         if not arq["aplicacoes"]:
             continue
-        linhas += [f"## {arq['nome']}", "", "| Aplicação | HTTP (OpenAPI) | Mensagens (AsyncAPI) |", "|---|---|---|"]
+        linhas += [f"## {arq['nome']}", "", "| Serviço ou exemplo | HTTP (OpenAPI) | Mensagens (AsyncAPI) |", "|---|---|---|"]
         for app_id, app in arq["aplicacoes"].items():
             http = f"[{app['rotas']} rotas]({pathlib.Path(app['openapi']).relative_to('api').as_posix()})" if "openapi" in app else ""
             asy = ", ".join(f"[{a['titulo']}]({pathlib.Path(a['arquivo']).relative_to('api').as_posix()})"
                             for a in app.get("asyncapi", []))
-            linhas.append(f"| {app['nome']}{' (roda no laboratório)' if app.get('executavel') else ''} | {http} | {asy} |")
+            onde = (f" · :{app['porta']}" + (" (roda)" if app.get("executavel") else "")) if app.get("tipo") == "servico" else " · exemplo"
+            linhas.append(f"| {app['nome']}{onde} | {http} | {asy} |")
         linhas.append("")
     linhas += ["## gRPC", ""] + [f"- [{g['arquivo']}]({pathlib.Path(g['markdown']).relative_to('api').as_posix()}): "
                                  + ", ".join(g["servicos"]) for g in indice["grpc"]]

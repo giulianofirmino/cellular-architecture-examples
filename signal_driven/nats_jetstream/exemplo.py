@@ -54,7 +54,11 @@ async def provisionar():
     """O que o Signal Registry faz ao registrar a célula: o stream e os consumidores duráveis dela."""
     import nats
     from nats.js.api import AckPolicy, ConsumerConfig, StreamConfig
-    nc = await nats.connect(URL)
+    try:
+        nc = await nats.connect(URL, connect_timeout=5, max_reconnect_attempts=2, reconnect_time_wait=1)
+    except Exception as erro:  # noqa: BLE001
+        raise SystemExit(f"Não consegui conectar ao NATS em {URL} ({erro!r}). Suba a arquitetura: "
+                         "python cinema.py subir signal_driven") from None
     js = nc.jetstream()
     try:
         await js.delete_stream(STREAM)                # o exemplo começa do zero a cada execução

@@ -1,0 +1,74 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de notificação ui · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-notificacao-ui`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8107) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/notificacoes": {
+      "post": {
+        "summary": "Notificar",
+        "description": "Código: `cellular/celula_de_notificacao_ui/adaptadores/estilos.py`, linha 39 (`notificar`).",
+        "operationId": "notificar",
+        "tags": [
+          "celula_de_notificacao_ui/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "compraId": {}
+                },
+                "required": [
+                  "compraId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificacoes/{compraId}": {
+      "get": {
+        "summary": "Abrir",
+        "description": "Código: `cellular/celula_de_notificacao_ui/adaptadores/estilos.py`, linha 19 (`abrir`).",
+        "operationId": "abrir",
+        "tags": [
+          "celula_de_notificacao_ui/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "compraId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8107",
+      "description": "contêiner celula-de-notificacao-ui (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

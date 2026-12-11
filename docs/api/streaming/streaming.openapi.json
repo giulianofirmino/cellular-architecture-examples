@@ -1,0 +1,92 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Streaming · Streaming",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `streaming` · serviço `streaming`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8101) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/v1/compras/{id}/mudancas": {
+      "get": {
+        "summary": "no BFF: segura a pergunta até haver novidade",
+        "description": "Código: `streaming/polling.py`, linha 24 (`mudancas`).",
+        "operationId": "mudancas",
+        "tags": [
+          "polling.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "depoisDe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Sem conteúdo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/notificacoes": {
+      "get": {
+        "summary": "no serviço de notificação",
+        "description": "Código: `streaming/sse.py`, linha 11 (`notificar`).",
+        "operationId": "notificar",
+        "tags": [
+          "sse.py"
+        ],
+        "parameters": [
+          {
+            "name": "Last-Event-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "contêiner streaming (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

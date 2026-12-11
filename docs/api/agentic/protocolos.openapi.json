@@ -3,7 +3,7 @@
   "info": {
     "title": "Protocolos · Agentic",
     "version": "1.0.0",
-    "description": "Rotas HTTP de `agentic/protocolos`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+    "description": "Rotas HTTP de `agentic` · serviço `protocolos`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8103) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
   },
   "paths": {
     "/": {
@@ -80,5 +80,11 @@
       }
     }
   },
-  "x-executavel": false
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8103",
+      "description": "contêiner protocolos (responde 501 até a aplicação rodar)"
+    }
+  ]
 }

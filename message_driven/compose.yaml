@@ -1,0 +1,99 @@
+# Gerado por laboratorio/gerar_compose.py a partir de laboratorio/arquiteturas.json.
+# Não edite à mão: mude o manifesto (ou os imports) e rode `python cinema.py gerar`.
+
+# Message-Driven: Fluxos reativos de mensagens no Kafka: router, splitter, enricher, translator, ksqlDB e Schema Registry.
+# Subir:  python cinema.py subir message_driven        (ou: docker compose -f message_driven/compose.yaml up -d --build)
+# Testar: python cinema.py testar message_driven       (ou: docker compose -f message_driven/compose.yaml run --rm testes)
+name: cinema-message-driven
+
+x-ambiente: &ambiente
+  KAFKA: "kafka:9092"
+  MONGO: "mongodb://mongo:27017"
+  DATABASE_URL_POSTGRES: "postgresql://cinema:cinema@postgres:5432/cinema"
+  ESDB_URI: "esdb://eventstore:2113?tls=false"
+  NATS_URL: "nats://nats:4222"
+  SIGNAL_INBOX: "${SIGNAL_INBOX:-nats}"
+  SIGNAL_REGISTRY: "${SIGNAL_REGISTRY:-http://registry:8000}"
+  ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+  VOYAGE_API_KEY: "${VOYAGE_API_KEY:-}"
+  PORTAL: "http://localhost:8080"
+
+services:
+  # infraestrutura
+  postgres:
+    extends: { file: ../infra/servicos.yaml, service: postgres }
+  mongo:
+    extends: { file: ../infra/servicos.yaml, service: mongo }
+  kafka:
+    extends: { file: ../infra/servicos.yaml, service: kafka }
+  schema-registry:
+    extends: { file: ../infra/servicos.yaml, service: schema-registry }
+
+  # um contêiner por serviço, cada um com a sua imagem e a sua porta
+  compra-ingressos:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: compra-ingressos }
+    image: nosso-cinema/message-driven-compra-ingressos
+    environment: *ambiente
+    ports: ["8101:8000"]          # http://localhost:8101/_saude
+  emissao-ingressos:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: emissao-ingressos }
+    image: nosso-cinema/message-driven-emissao-ingressos
+    environment: *ambiente
+    ports: ["8102:8000"]          # http://localhost:8102/_saude
+  router-compras:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: router-compras }
+    image: nosso-cinema/message-driven-router-compras
+    environment: *ambiente
+    ports: ["8103:8000"]          # http://localhost:8103/_saude
+  splitter-itens:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: splitter-itens }
+    image: nosso-cinema/message-driven-splitter-itens
+    environment: *ambiente
+    ports: ["8104:8000"]          # http://localhost:8104/_saude
+  enricher-compras:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: enricher-compras }
+    image: nosso-cinema/message-driven-enricher-compras
+    environment: *ambiente
+    ports: ["8105:8000"]          # http://localhost:8105/_saude
+  filter-compras-aprovadas:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: filter-compras-aprovadas }
+    image: nosso-cinema/message-driven-filter-compras-aprovadas
+    environment: *ambiente
+    ports: ["8106:8000"]          # http://localhost:8106/_saude
+  translator-cobranca:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: translator-cobranca }
+    image: nosso-cinema/message-driven-translator-cobranca
+    environment: *ambiente
+    ports: ["8107:8000"]          # http://localhost:8107/_saude
+  crew-lancamento:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: crew-lancamento }
+    image: nosso-cinema/message-driven-crew-lancamento
+    environment: *ambiente
+    ports: ["8108:8000"]          # http://localhost:8108/_saude
+  agente-atendimento:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: agente-atendimento }
+    image: nosso-cinema/message-driven-agente-atendimento
+    environment: *ambiente
+    ports: ["8109:8000"]          # http://localhost:8109/_saude
+  servidor-a2a:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: servidor-a2a }
+    image: nosso-cinema/message-driven-servidor-a2a
+    environment: *ambiente
+    ports: ["8110:8000"]          # http://localhost:8110/_saude
+  servidor-mcp:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: servidor-mcp }
+    image: nosso-cinema/message-driven-servidor-mcp
+    environment: *ambiente
+    ports: ["8111:8000"]          # http://localhost:8111/_saude
+
+  # o portal com a documentação das APIs: http://localhost:8080
+  docs:
+    extends: { file: ../infra/servicos.yaml, service: docs }
+
+  # verificação e testes da arquitetura: python cinema.py testar message_driven
+  testes:
+    build: { context: .., dockerfile: message_driven/Dockerfile, target: testes }
+    image: nosso-cinema/message-driven-testes
+    profiles: [testes]
+    environment: *ambiente
+    depends_on: [postgres, mongo, kafka, schema-registry]

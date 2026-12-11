@@ -1,0 +1,129 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Célula de consulta · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular` · serviço `celula-de-consulta`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8106) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/callbacks/respostas": {
+      "post": {
+        "summary": "a Projection: Result Composition das respostas",
+        "description": "Código: `cellular/celula_de_consulta/adaptadores/estilos.py`, linha 67 (`ao_responder`).",
+        "operationId": "ao_responder",
+        "tags": [
+          "celula_de_consulta/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correlationid": {},
+                  "type": {},
+                  "data": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consultas/programacao": {
+      "post": {
+        "summary": "a consulta chega pelo endpoint, com o replyto do BFF",
+        "description": "Código: `cellular/celula_de_consulta/adaptadores/estilos.py`, linha 58 (`ao_pedir`).",
+        "operationId": "ao_pedir",
+        "tags": [
+          "celula_de_consulta/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "correlationid": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correlationid": {},
+                  "data": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/programacao/{filmeId}": {
+      "get": {
+        "summary": "Programacao",
+        "description": "Código: `cellular/celula_de_consulta/adaptadores/estilos.py`, linha 37 (`programacao`).",
+        "operationId": "programacao_",
+        "tags": [
+          "celula_de_consulta/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "filmeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8106",
+      "description": "contêiner celula-de-consulta (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

@@ -24,6 +24,9 @@
   nav li .app { font-size:14px; }
   nav li a { display:inline-block; margin:2px 6px 0 0; font-size:12px; padding:1px 7px; border-radius:10px; text-decoration:none; border:1px solid var(--linha); color:var(--tinta2); }
   nav li a:hover, nav li a.ativo { background:var(--acento2); border-color:var(--acento); color:var(--acento); }
+  .porta { font-size:11px; color:var(--tinta2); margin-left:4px; }
+  .grupo { padding:4px 16px 2px 26px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--tinta2); }
+  .boas-vindas th { width:190px; background:#fafbfc; }
   .roda { font-size:11px; color:#fff; background:var(--acento); border-radius:8px; padding:0 6px; margin-left:4px; }
   main { padding:0 0 40px; min-width:0; }
   .boas-vindas { max-width:860px; padding:28px 32px; }
@@ -65,17 +68,22 @@ async function iniciar() {
 
 function desenharMenu() {
   const termo = $('#filtro').value.toLowerCase();
+  const item = (arq, id, a) => {
+    const links = [`<a href="#${arq.id}/${id}">Visão geral</a>`];
+    if (a.openapi) links.push(`<a href="#${arq.id}/${id}/openapi">HTTP · ${a.rotas}</a>`);
+    (a.asyncapi || []).forEach((d, i) => links.push(`<a href="#${arq.id}/${id}/asyncapi/${i}">${(a.asyncapi.length > 1 ? esc(d.titulo) + ' · ' : '')}${d.sinais !== undefined ? 'Sinais' : 'Mensagens'}</a>`));
+    if (a.grpc && a.grpc.oferece.length) links.push(`<a href="#${arq.id}/${id}">gRPC</a>`);
+    const porta = a.tipo === 'servico' ? `<span class="porta">:${a.porta}</span>` : '';
+    return `<li><div class="app">${esc(a.nome)}${porta}${a.executavel ? '<span class="roda">roda</span>' : ''}</div>${links.join('')}</li>`;
+  };
   const partes = indice.arquiteturas.map(arq => {
     const apps = Object.entries(arq.aplicacoes).filter(([id, a]) =>
       !termo || (arq.nome + ' ' + id + ' ' + a.nome).toLowerCase().includes(termo));
     if (!apps.length) return '';
-    const itens = apps.map(([id, a]) => {
-      const links = [];
-      if (a.openapi) links.push(`<a href="#${arq.id}/${id}/openapi">HTTP · ${a.rotas}</a>`);
-      (a.asyncapi || []).forEach((d, i) => links.push(`<a href="#${arq.id}/${id}/asyncapi/${i}">${(a.asyncapi.length > 1 ? esc(d.titulo) + ' · ' : '')}${d.sinais !== undefined ? 'Sinais' : 'Mensagens'}</a>`));
-      return `<li><div class="app">${esc(a.nome)}${a.executavel ? '<span class="roda">roda</span>' : ''}</div>${links.join('')}</li>`;
-    }).join('');
-    return `<details ${termo || location.hash.startsWith('#' + arq.id) ? 'open' : ''}><summary>${esc(arq.nome)} <small>${apps.length}</small></summary><ul>${itens}</ul></details>`;
+    const servicos = apps.filter(([, a]) => a.tipo === 'servico'), exemplos = apps.filter(([, a]) => a.tipo !== 'servico');
+    return `<details ${termo || location.hash.startsWith('#' + arq.id) ? 'open' : ''}><summary>${esc(arq.nome)} <small>${servicos.length} serviços</small></summary>
+      <ul>${servicos.map(([id, a]) => item(arq, id, a)).join('')}</ul>
+      ${exemplos.length ? `<div class="grupo">Exemplos de padrões</div><ul>${exemplos.map(([id, a]) => item(arq, id, a)).join('')}</ul>` : ''}</details>`;
   }).join('');
   const grpc = indice.grpc.map((g, i) => `<li><div class="app">${esc(g.arquivo)}</div><a href="#grpc/${i}">gRPC · ${g.servicos.length} serviços</a></li>`).join('');
   $('#menu').innerHTML = partes + `<details ${location.hash.startsWith('#grpc') ? 'open' : ''}><summary>gRPC <small>${indice.grpc.length}</small></summary><ul>${grpc}</ul></details>`;
@@ -88,16 +96,21 @@ function marcarAtivo() {
 
 function inicio(arqId) {
   const arqs = arqId ? indice.arquiteturas.filter(a => a.id === arqId) : indice.arquiteturas;
-  const linhas = arqs.map(a => `<tr><td><b>${esc(a.nome)}</b><br><small>${esc(a.descricao)}</small></td>
-    <td>${a.infra.length ? a.infra.map(esc).join(', ') : 'em memória'}</td>
-    <td><code>python cinema.py subir ${a.id}</code></td><td>${Object.keys(a.aplicacoes).length}</td></tr>`).join('');
+  const linhas = arqs.map(a => {
+    const servicos = Object.entries(a.aplicacoes).filter(([, x]) => x.tipo === 'servico');
+    return `<tr><td><b>${esc(a.nome)}</b><br><small>${esc(a.descricao)}</small></td>
+    <td>${a.infra.length ? a.infra.map(esc).join(', ') : '—'}</td>
+    <td><code>python cinema.py subir ${a.id}</code></td>
+    <td>${servicos.map(([id, x]) => `<a href="#${a.id}/${id}">${esc(id)}</a> <small>:${x.porta}</small>`).join('<br>')}</td></tr>`;
+  }).join('');
   $('#conteudo').innerHTML = `<div class="boas-vindas">
     <h2>${arqId ? esc(arqs[0].nome) : 'Escolha uma aplicação no menu'}</h2>
-    <p>Cada aplicação dos exemplos tem aqui o seu contrato: as rotas HTTP (OpenAPI, no Swagger UI), os canais de mensagens
-    e sinais (AsyncAPI) e os serviços gRPC. Cada operação aponta o arquivo e a linha de onde saiu, para você ir direto ao código.</p>
-    <p>As aplicações marcadas com <span class="roda">roda</span> já sobem no laboratório: no Swagger UI, o <b>Try it out</b> chama
-    a API de verdade em <code>http://localhost:8000</code>.</p>
-    <table><tr><th>Arquitetura</th><th>Infraestrutura</th><th>Subir</th><th>Aplicações</th></tr>${linhas}</table>
+    <p>Cada arquitetura sobe com o seu <code>compose.yaml</code>: um contêiner por serviço, cada um com a sua imagem e a sua porta.
+    Aqui está o contrato de cada serviço: as rotas HTTP (OpenAPI, no Swagger UI), os canais de mensagens e sinais (AsyncAPI) e os
+    serviços gRPC. Cada operação aponta o arquivo e a linha de onde saiu, para você ir direto ao código.</p>
+    <p>Com a arquitetura no ar, o <b>Try it out</b> do Swagger UI chama o contêiner do serviço. Os marcados com <span class="roda">roda</span>
+    executam de verdade; os demais respondem <code>501</code> com o arquivo e a linha da rota, até a aplicação rodar no laboratório.</p>
+    <table><tr><th>Arquitetura</th><th>Infraestrutura</th><th>Subir</th><th>Serviços e portas</th></tr>${linhas}</table>
     <p>Depois de mudar o código, regere as docs com <code>python cinema.py docs</code> e recarregue esta página.</p></div>`;
 }
 
@@ -112,11 +125,13 @@ async function abrir() {
   if (!app) return inicio(arq.id);
   const a = arq.aplicacoes[app];
   if (!a) return inicio(arq.id);
+  if (!tipo) return visaoGeral(arq, app, a);
   if (tipo === 'openapi') {
-    if (!a.executavel) $('#aviso').innerHTML = `<div class="aviso">Esta aplicação ainda não roda como serviço no laboratório: a página mostra o contrato e o arquivo de cada rota; o <b>Try it out</b> fica desligado.</div>`;
+    if (a.tipo === 'servico' && !a.executavel) $('#aviso').innerHTML = `<div class="aviso">Este serviço sobe no seu contêiner (<code>http://localhost:${a.porta}</code>), mas a aplicação ainda não roda no laboratório: o <b>Try it out</b> recebe <code>501</code> com o arquivo e a linha de cada rota.</div>`;
+    if (a.tipo !== 'servico') $('#aviso').innerHTML = `<div class="aviso">Trecho de padrão do livro, não um serviço implantável: a página mostra o contrato e o arquivo de cada rota.</div>`;
     $('#conteudo').innerHTML = '<div id="swagger"></div>';
     SwaggerUIBundle({ url: a.openapi, dom_id: '#swagger', deepLinking: false, docExpansion: 'list',
-      supportedSubmitMethods: a.executavel ? ['get','post','put','patch','delete'] : [] });
+      supportedSubmitMethods: a.tipo === 'servico' ? ['get','post','put','patch','delete'] : [] });
   } else if (tipo === 'asyncapi') {
     const doc = a.asyncapi[+n || 0];
     $('#conteudo').innerHTML = '<div id="asyncapi"></div>';
@@ -126,6 +141,33 @@ async function abrir() {
   } else {
     inicio(arq.id);
   }
+}
+
+function visaoGeral(arq, id, a) {
+  const linha = (rot, val) => `<tr><th>${rot}</th><td>${val}</td></tr>`;
+  const contratos = [];
+  if (a.openapi) contratos.push(`<a href="#${arq.id}/${id}/openapi">HTTP (OpenAPI) · ${a.rotas} rotas</a>`);
+  (a.asyncapi || []).forEach((d, i) => contratos.push(`<a href="#${arq.id}/${id}/asyncapi/${i}">${d.sinais !== undefined ? 'Sinais' : 'Mensagens'} (AsyncAPI) · ${esc(d.titulo)}</a>`));
+  const grpcLinha = (lista) => lista.map(g => {
+    const i = indice.grpc.findIndex(p => g.proto && p.json === g.proto);
+    return `<code>${esc(g.servico)}</code>${i >= 0 ? ` (<a href="#grpc/${i}">${esc(indice.grpc[i].arquivo)}</a>)` : ''} <small>${esc(g.codigo)}</small>`;
+  }).join('<br>');
+  const saidas = (a.http_saidas || []).map(h => `<code>${esc(h.metodo)} ${esc(h.url)}</code> <small>${esc(h.codigo)}</small>`).join('<br>');
+  const servico = a.tipo === 'servico';
+  $('#conteudo').innerHTML = `<div class="boas-vindas"><h2>${esc(a.nome)} <small style="font-weight:400;color:var(--tinta2)">· ${esc(arq.nome)}</small></h2>
+    <table>
+      ${linha('Tipo', servico ? 'Serviço: um contêiner próprio' : 'Exemplo de padrão (não é implantável)')}
+      ${servico ? linha('Pasta', `<code>${esc(a.pasta)}</code>`) : ''}
+      ${servico ? linha('Endereço', `<code>http://localhost:${a.porta}</code>`) : ''}
+      ${servico ? linha('Situação', a.executavel ? '<span class="roda">roda</span> a aplicação executa de verdade' : 'contrato: o contêiner sobe e cada rota responde <code>501</code> com o arquivo de onde ela está') : ''}
+      ${servico ? linha('No ar', `<code>GET /_saude</code> · <code>GET /openapi.json</code> · <code>GET /asyncapi.json</code> · <code>GET /_rotas</code>`) : ''}
+      ${linha('Contratos', contratos.join('<br>') || '—')}
+      ${a.grpc && a.grpc.oferece.length ? linha('gRPC oferecido', grpcLinha(a.grpc.oferece)) : ''}
+      ${a.grpc && a.grpc.consome.length ? linha('gRPC consumido', grpcLinha(a.grpc.consome)) : ''}
+      ${saidas ? linha('Chamadas HTTP de saída', saidas) : ''}
+    </table>
+    ${servico ? `<p>Subir: <code>python cinema.py subir ${arq.id}</code> · Logs: <code>python cinema.py logs ${arq.id} ${id}</code> · Terminal: <code>python cinema.py shell ${arq.id} ${id}</code></p>` : ''}
+  </div>`;
 }
 
 async function grpc(g) {

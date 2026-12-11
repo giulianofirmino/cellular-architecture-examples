@@ -1,0 +1,89 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Checkout BFF · Command-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `command_driven` · serviço `checkout-bff`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8101) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/callbacks/respostas": {
+      "post": {
+        "summary": "o webhook: o replyto dos comandos do BFF",
+        "description": "Código: `command_driven/checkout_bff/adaptadores/entrada/http.py`, linha 20 (`ao_responder`).",
+        "operationId": "ao_responder",
+        "tags": [
+          "checkout_bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `reservar.ao_receber`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compras/{id}/assentos": {
+      "post": {
+        "summary": "Reservar assentos",
+        "description": "Código: `command_driven/checkout_bff/adaptadores/entrada/http.py`, linha 15 (`reservar_assentos`).",
+        "operationId": "reservar_assentos",
+        "tags": [
+          "checkout_bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `reservar.executar`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "contêiner checkout-bff (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

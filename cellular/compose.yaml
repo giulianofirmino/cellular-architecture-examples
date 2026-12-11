@@ -1,0 +1,106 @@
+# Gerado por laboratorio/gerar_compose.py a partir de laboratorio/arquiteturas.json.
+# Não edite à mão: mude o manifesto (ou os imports) e rode `python cinema.py gerar`.
+
+# Cellular: Os tipos de célula (Domain, Delivery, Value Added, Agentic, Intelligence, Information) e os estilos de comunicação.
+# Subir:  python cinema.py subir cellular        (ou: docker compose -f cellular/compose.yaml up -d --build)
+# Testar: python cinema.py testar cellular       (ou: docker compose -f cellular/compose.yaml run --rm testes)
+name: cinema-cellular
+
+x-ambiente: &ambiente
+  KAFKA: "kafka:9092"
+  MONGO: "mongodb://mongo:27017"
+  DATABASE_URL_POSTGRES: "postgresql://cinema:cinema@postgres:5432/cinema"
+  ESDB_URI: "esdb://eventstore:2113?tls=false"
+  NATS_URL: "nats://nats:4222"
+  SIGNAL_INBOX: "${SIGNAL_INBOX:-nats}"
+  SIGNAL_REGISTRY: "${SIGNAL_REGISTRY:-http://registry:8000}"
+  ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+  VOYAGE_API_KEY: "${VOYAGE_API_KEY:-}"
+  PORTAL: "http://localhost:8080"
+
+services:
+  # infraestrutura
+  postgres:
+    extends: { file: ../infra/servicos.yaml, service: postgres }
+  mongo:
+    extends: { file: ../infra/servicos.yaml, service: mongo }
+  kafka:
+    extends: { file: ../infra/servicos.yaml, service: kafka }
+  eventstoredb:
+    extends: { file: ../infra/servicos.yaml, service: eventstoredb }
+  nats:
+    extends: { file: ../infra/servicos.yaml, service: nats }
+
+  # um contêiner por serviço, cada um com a sua imagem e a sua porta
+  celula-de-apresentacao:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-apresentacao }
+    image: nosso-cinema/cellular-celula-de-apresentacao
+    environment: *ambiente
+    ports: ["8101:8000"]          # http://localhost:8101/_saude
+  celula-de-fachada:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-fachada }
+    image: nosso-cinema/cellular-celula-de-fachada
+    environment: *ambiente
+    ports: ["8102:8000"]          # http://localhost:8102/_saude
+  celula-de-orquestracao:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-orquestracao }
+    image: nosso-cinema/cellular-celula-de-orquestracao
+    environment: *ambiente
+    ports: ["8103:8000"]          # http://localhost:8103/_saude
+  celula-de-processamento:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-processamento }
+    image: nosso-cinema/cellular-celula-de-processamento
+    environment: *ambiente
+    ports: ["8104:8000"]          # http://localhost:8104/_saude
+  celula-de-abstracao:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-abstracao }
+    image: nosso-cinema/cellular-celula-de-abstracao
+    environment: *ambiente
+    ports: ["8105:8000"]          # http://localhost:8105/_saude
+  celula-de-consulta:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-consulta }
+    image: nosso-cinema/cellular-celula-de-consulta
+    environment: *ambiente
+    ports: ["8106:8000"]          # http://localhost:8106/_saude
+  celula-de-notificacao-ui:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-notificacao-ui }
+    image: nosso-cinema/cellular-celula-de-notificacao-ui
+    environment: *ambiente
+    ports: ["8107:8000"]          # http://localhost:8107/_saude
+  celula-de-notificacao-parceiros:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: celula-de-notificacao-parceiros }
+    image: nosso-cinema/cellular-celula-de-notificacao-parceiros
+    environment: *ambiente
+    ports: ["8108:8000"]          # http://localhost:8108/_saude
+  generative-cell:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: generative-cell }
+    image: nosso-cinema/cellular-generative-cell
+    environment: *ambiente
+    ports: ["8109:8000"]          # http://localhost:8109/_saude
+  inference-cell:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: inference-cell }
+    image: nosso-cinema/cellular-inference-cell
+    environment: *ambiente
+    ports: ["8110:8000"]          # http://localhost:8110/_saude
+  knowledge-cell:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: knowledge-cell }
+    image: nosso-cinema/cellular-knowledge-cell
+    environment: *ambiente
+    ports: ["8111:8000"]          # http://localhost:8111/_saude
+  information-cell:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: information-cell }
+    image: nosso-cinema/cellular-information-cell
+    environment: *ambiente
+    ports: ["8112:8000"]          # http://localhost:8112/_saude
+
+  # o portal com a documentação das APIs: http://localhost:8080
+  docs:
+    extends: { file: ../infra/servicos.yaml, service: docs }
+
+  # verificação e testes da arquitetura: python cinema.py testar cellular
+  testes:
+    build: { context: .., dockerfile: cellular/Dockerfile, target: testes }
+    image: nosso-cinema/cellular-testes
+    profiles: [testes]
+    environment: *ambiente
+    depends_on: [postgres, mongo, kafka, eventstoredb, nats]

@@ -1,7 +1,7 @@
 {
   "asyncapi": "3.0.0",
   "info": {
-    "title": "Comunicacao · Request-Driven",
+    "title": "Comunicação · Request-Driven",
     "version": "1.0.0",
     "description": "Canais de `request_driven/comunicacao`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
   },

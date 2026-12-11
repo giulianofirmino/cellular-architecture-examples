@@ -4,11 +4,10 @@ Nos exemplos do livro, `comum.web.app` só registra rotas (`@app.get`, `@app.pos
 servidor em aberto, para não amarrar o código a um framework. Aqui está um servidor mínimo que lê
 essas rotas e responde a elas, o bastante para testar as aplicações no laboratório.
 
-    python -m laboratorio.servidor laboratorio.apps.monolithic --porta 8000
+    python -m laboratorio.servidor laboratorio.servico --porta 8000
 
 O módulo indicado precisa ter uma função `montar()` que registra as rotas em `comum.web.app`.
-Rotas extras do laboratório:
-    GET /_saude   responde 200 quando a aplicação está no ar
+Rota extra do laboratório:
     GET /_rotas   lista as rotas registradas
 """
 from __future__ import annotations
@@ -99,8 +98,6 @@ def criar_atendimento(roteador: Roteador):
 
             if metodo == "OPTIONS":
                 return await escrever(writer, 204)
-            if caminho == "/_saude":
-                return await escrever(writer, 200, b'{"status":"ok"}', {"Content-Type": "application/json"})
             if caminho == "/_rotas":
                 lista = [{"metodo": m, "caminho": c} for m, c, _, _ in roteador.rotas]
                 return await escrever(writer, 200, json.dumps(lista).encode(), {"Content-Type": "application/json"})
@@ -141,7 +138,7 @@ async def servir(modulo: str, porta: int):
         await resultado
     roteador = Roteador(app.rotas)
     servidor = await asyncio.start_server(criar_atendimento(roteador), "0.0.0.0", porta)
-    print(f"[laboratório] {modulo} no ar em http://localhost:{porta}  ({len(app.rotas)} rotas)", flush=True)
+    print(f"[laboratório] {modulo} ouvindo na porta {porta} ({len(app.rotas)} rotas)", flush=True)
     for metodo, caminho, _, _ in roteador.rotas:
         print(f"    {metodo:6} {caminho}", flush=True)
     async with servidor:

@@ -3,12 +3,12 @@
   "info": {
     "title": "Shell · Micro Frontends",
     "version": "1.0.0",
-    "description": "Rotas HTTP de `micro_frontends/shell`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+    "description": "Rotas HTTP de `micro_frontends` · serviço `shell`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8101) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
   },
   "paths": {
     "/sessoes/{id}": {
       "get": {
-        "summary": "Sessao",
+        "summary": "Sessão",
         "description": "Código: `micro_frontends/shell/adaptadores/entrada/http.py`, linha 10 (`sessao`).",
         "operationId": "sessao",
         "tags": [
@@ -39,5 +39,11 @@
       }
     }
   },
-  "x-executavel": false
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "contêiner shell (responde 501 até a aplicação rodar)"
+    }
+  ]
 }

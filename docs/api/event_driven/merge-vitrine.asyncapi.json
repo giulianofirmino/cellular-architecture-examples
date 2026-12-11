@@ -1,0 +1,138 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Merge vitrine · Event-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `event_driven/merge-vitrine`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "filmes_outbound": {
+      "address": "filmes_outbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    },
+    "produtos_outbound": {
+      "address": "produtos_outbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    },
+    "vitrine": {
+      "address": "vitrine",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Tópico do fluxo de mensagens."
+    }
+  },
+  "operations": {
+    "receive_filmes_outbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/filmes_outbound"
+      },
+      "summary": "Consome de filmes_outbound",
+      "description": "Código: `event_driven/merge_vitrine/adaptadores/fluxo.py`, linha 7 (`consumidor`).",
+      "messages": [
+        {
+          "$ref": "#/channels/filmes_outbound/messages/Envelope"
+        }
+      ]
+    },
+    "receive_produtos_outbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/produtos_outbound"
+      },
+      "summary": "Consome de produtos_outbound",
+      "description": "Código: `event_driven/merge_vitrine/adaptadores/fluxo.py`, linha 7 (`consumidor`).",
+      "messages": [
+        {
+          "$ref": "#/channels/produtos_outbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_vitrine": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/vitrine"
+      },
+      "summary": "Publica em vitrine",
+      "description": "Código: `event_driven/merge_vitrine/adaptadores/fluxo.py`, linha 8 (`send_and_wait`).",
+      "messages": [
+        {
+          "$ref": "#/channels/vitrine/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

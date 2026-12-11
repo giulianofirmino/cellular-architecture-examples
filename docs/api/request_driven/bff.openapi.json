@@ -3,7 +3,7 @@
   "info": {
     "title": "BFF · Request-Driven",
     "version": "1.0.0",
-    "description": "Rotas HTTP de `request_driven/bff`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+    "description": "Rotas HTTP de `request_driven` · serviço `bff`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8101) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
   },
   "paths": {
     "/compras": {
@@ -169,7 +169,7 @@
     },
     "/v1/sessoes": {
       "get": {
-        "summary": "Sessoes",
+        "summary": "Sessões",
         "description": "Código: `request_driven/bff/telas.py`, linha 29 (`sessoes`).",
         "operationId": "sessoes",
         "tags": [
@@ -226,5 +226,11 @@
       }
     }
   },
-  "x-executavel": false
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "contêiner bff (responde 501 até a aplicação rodar)"
+    }
+  ]
 }

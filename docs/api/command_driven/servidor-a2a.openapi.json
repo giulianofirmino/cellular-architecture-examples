@@ -1,0 +1,45 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Servidor A2A · Command-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `command_driven` · serviço `servidor-a2a`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8109) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/callbacks/respostas": {
+      "post": {
+        "summary": "a resposta volta só a quem perguntou",
+        "description": "Código: `command_driven/servidor_a2a/servidor.py`, linha 27 (`ao_responder`).",
+        "operationId": "ao_responder",
+        "tags": [
+          "servidor_a2a/servidor.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `servidor.ao_responder`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8109",
+      "description": "contêiner servidor-a2a (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

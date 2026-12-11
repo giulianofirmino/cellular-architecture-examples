@@ -20,7 +20,7 @@
           "$ref": "#/components/messages/Envelope"
         }
       },
-      "description": ""
+      "description": "Tópico do fluxo de mensagens."
     }
   },
   "operations": {

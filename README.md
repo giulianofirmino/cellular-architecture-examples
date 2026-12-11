@@ -19,89 +19,116 @@ Todas as aplicações seguem as camadas do livro (O núcleo da célula): **adapt
 Precisa só do [Docker](https://docs.docker.com/get-docker/) (com o Compose 2.20 ou mais novo) e do Python 3.9+.
 
 ```
-python cinema.py doutor              # confere o Docker e o Compose
-python cinema.py subir monolithic    # sobe a arquitetura (ou rode só `python cinema.py` e escolha no menu)
-python cinema.py logs monolithic     # acompanha a verificação, os testes e a aplicação subindo
+python cinema.py doutor               # confere o Docker e o Compose
+python cinema.py subir event_driven   # sobe a arquitetura (ou rode só `python cinema.py` e escolha no menu)
+python cinema.py testar event_driven  # verificação dos exemplos e testes da arquitetura
 ```
 
 Com a arquitetura no ar:
 
-- **http://localhost:8000**: a aplicação da arquitetura, quando ela já roda no laboratório (hoje, o Monolithic); nas
-  demais, uma página que diz o que está no ar e como testar.
-- **http://localhost:8080**: o portal com a documentação das APIs de todas as aplicações (OpenAPI no Swagger UI,
+- **http://localhost:8101, 8102...**: cada serviço no seu próprio contêiner (`/_saude` mostra a situação dele);
+- **http://localhost:8080**: o portal com a documentação das APIs de todos os serviços (OpenAPI no Swagger UI,
   AsyncAPI e gRPC), que funciona sem internet.
+
+## Um compose por arquitetura, um contêiner por serviço
+
+A fragmentação do livro vale também para o laboratório. Cada arquitetura tem, na sua própria pasta:
+
+- **`compose.yaml`**: a infraestrutura que a arquitetura usa (estendida de `infra/servicos.yaml`), **um contêiner por
+  serviço**, cada um com a sua imagem e a sua porta, o portal de docs e o contêiner de testes;
+- **`Dockerfile`**: um estágio `base` (Python, as bibliotecas da arquitetura, o núcleo comum `nosso_cinema/` e
+  `comum/`, e o runtime do laboratório) e **um estágio por serviço**, que copia só o código daquele serviço e os
+  arquivos que ele importa de fora da sua pasta (a biblioteca `signals`, os stubs gRPC, os módulos de agentes...).
+  O estágio `testes` copia o repositório inteiro, para verificar os exemplos e rodar os testes.
+
+```
+event_driven/
+├── compose.yaml        postgres, mongo, kafka, eventstoredb, rabbitmq + 16 serviços + docs + testes
+├── Dockerfile          base + um estágio por serviço (compra-ingressos, emissao-ingressos, bff...) + testes
+├── compra_ingressos/   o código de cada serviço
+├── emissao_ingressos/
+└── ...
+```
+
+Direto pelo Docker Compose, sem a CLI:
+
+```
+docker compose -f event_driven/compose.yaml up -d --build          # sobe
+docker compose -f event_driven/compose.yaml run --rm testes        # testa
+docker compose -f event_driven/compose.yaml down                   # para
+```
+
+Os `compose.yaml` e `Dockerfile` são gerados por `laboratorio/gerar_compose.py` a partir de
+`laboratorio/arquiteturas.json` (o manifesto: os serviços de cada arquitetura, a pasta e a porta de cada um). As
+dependências de cada imagem são descobertas seguindo os imports do serviço. Para mudar um serviço, edite o
+manifesto e rode `python cinema.py gerar`.
+
+### O que cada contêiner de serviço faz
+
+Ao subir, o contêiner importa os módulos da sua aplicação e se apresenta:
+
+| Rota | O que responde |
+|---|---|
+| `GET /_saude` | a situação do serviço, os módulos carregados e o que ainda está pendente |
+| `GET /openapi.json` | o contrato HTTP do serviço |
+| `GET /asyncapi.json` | o contrato de mensagens ou sinais (`?n=2`... quando há mais de um) |
+| `GET /_rotas` | as rotas registradas |
+| `GET /docs` | redireciona para a página do serviço no portal |
+| as rotas do serviço | **executando**: chamam os casos de uso de verdade; **contrato**: respondem `501` com o arquivo e a linha da rota |
+
+Hoje o Monolithic executa de verdade. Nos outros serviços, o contêiner sobe com o contrato: a topologia, as portas e
+o caminho de cada chamada já estão no ar, e as aplicações passam a executar serviço por serviço (cada uma ganha a
+sua composição e o campo `executavel` no manifesto).
 
 ## A CLI `cinema`
 
-`cinema.py` monta e sobe cada arquitetura com o Docker Compose: a infraestrutura que ela usa, o **laboratório**
-(um contêiner com Python e as bibliotecas daquela arquitetura, com o código do repositório montado) e o
-**portal de docs**. Só usa a biblioteca padrão do Python, então roda igual no Windows, no macOS e no Linux.
+`cinema.py` só monta e roda os comandos do Docker Compose (e mostra cada um antes de rodar). Só usa a biblioteca
+padrão do Python, então roda igual no Windows, no macOS e no Linux.
 
 | Comando | O que faz |
 |---|---|
 | `python cinema.py` | menu interativo: escolha a arquitetura e a ação |
-| `python cinema.py listar` | as arquiteturas, o que cada uma sobe, os testes e os comandos |
-| `python cinema.py subir <arquitetura>` | infraestrutura + laboratório + portal de docs (`--sem-portal`, `--sem-build`) |
-| `python cinema.py subir signal_driven --broker kafka` | escolhe o broker do Signal Stream: `nats` (padrão), `kafka` ou `rabbit-stream` |
+| `python cinema.py listar` | as arquiteturas, os serviços de cada uma, as portas e a situação |
+| `python cinema.py subir <arquitetura>` | infraestrutura + um contêiner por serviço + portal (`--sem-portal`, `--sem-build`) |
+| `python cinema.py subir signal_driven --broker kafka` | o broker do Signal Stream: `nats` (padrão), `kafka` ou `rabbit-stream` |
 | `python cinema.py status` | o que está no ar, com as portas |
-| `python cinema.py logs <arquitetura> [serviço]` | logs do laboratório, ou de um serviço (`kafka`, `nats`, `postgres`...) |
-| `python cinema.py testar <arquitetura>` | roda de novo a verificação dos exemplos e os testes da arquitetura |
-| `python cinema.py shell <arquitetura>` | um terminal dentro do laboratório, já com tudo instalado |
+| `python cinema.py logs <arquitetura> [serviço]` | logs de todos, ou de um serviço (`compra-ingressos`, `kafka`, `nats`...) |
+| `python cinema.py testar <arquitetura>` | verificação dos exemplos e testes, no contêiner de testes |
+| `python cinema.py shell <arquitetura> [serviço]` | um terminal no contêiner de testes, ou no de um serviço |
 | `python cinema.py descer [<arquitetura>]` | para tudo (`--limpar` apaga também os dados; `--todas`) |
 | `python cinema.py docs` | regera a documentação das APIs em `docs/api` |
+| `python cinema.py gerar` | regera os `compose.yaml` e `Dockerfile` das arquiteturas |
 | `python cinema.py portal` | sobe só o portal de docs |
 | `python cinema.py doutor` | confere o Docker, o Compose, as portas e as chaves de API |
 
-Uma arquitetura por vez: as portas são as mesmas, então `subir` para a que estiver no ar antes de subir a nova.
-Cada arquitetura é um projeto do Compose (`cinema-event-driven`, por exemplo), com a sua própria rede e os seus volumes.
+Uma arquitetura por vez: as portas se repetem entre as arquiteturas, então `subir` para a que estiver no ar antes.
+Cada arquitetura é um projeto do Compose (`cinema-event-driven`, por exemplo), com a sua rede e os seus volumes.
 
-Ao subir, o laboratório:
+## As arquiteturas
 
-1. espera a infraestrutura da arquitetura responder;
-2. gera os stubs gRPC a partir dos `.proto` (em `.gerado/`);
-3. confere os exemplos da arquitetura (`python verificar.py <arquitetura>`) e roda os testes dela;
-4. sobe a aplicação em `:8000` (ou a página do laboratório) e fica no ar para o `cinema shell`.
-
-O código é montado no contêiner: o que você edita no seu computador vale na hora lá dentro.
-
-### Direto pelo Docker Compose
-
-A CLI só monta os comandos do Compose, e mostra cada um antes de rodar. Para fazer à mão:
-
-```
-ARQUITETURA=event_driven docker compose -p cinema-event-driven --profile event-driven up -d --build
-```
-
-`compose.yaml` (na raiz) inclui `infra/compose.yaml` e acrescenta o `laboratorio` e o `docs`.
-
-## O que cada arquitetura sobe
-
-| Arquitetura | `subir` | Infraestrutura | No laboratório | Testes ao subir |
+| Arquitetura | Pasta | Serviços | Portas | Infraestrutura |
 |---|---|---|---|---|
-| Monolithic | `monolithic` | — (em memória) | **a API de compras roda** em :8000 | núcleo |
-| Microservice | `microservice` | PostgreSQL, MongoDB, Redis | docs + infra + testes | núcleo |
-| Micro Frontends | `micro_frontends` | — | docs + testes (o React roda com Node) | núcleo |
-| Request-Driven | `request_driven` | PostgreSQL | docs + infra + testes + stubs gRPC | núcleo |
-| Event-Driven | `event_driven` | PostgreSQL, MongoDB, Kafka, EventStoreDB, RabbitMQ | docs + infra + testes | núcleo |
-| Command-Driven | `command_driven` | PostgreSQL, EventStoreDB, RabbitMQ | docs + infra + testes | núcleo |
-| Message-Driven | `message_driven` | PostgreSQL, MongoDB, Kafka, Schema Registry | docs + infra + testes | núcleo |
-| Signal-Driven | `signal_driven` | **NATS JetStream**, Kafka, RabbitMQ, MongoDB | docs + infra + testes + **exemplo NATS** | núcleo, sinais, NATS JetStream |
-| Cellular | `cellular` | PostgreSQL (pgvector), MongoDB, Kafka, EventStoreDB, NATS | docs + infra + testes | núcleo, inteligência |
-| Agentic | `agentic` | PostgreSQL (pgvector) | docs + infra + testes | mensageria dos agentes |
-| Streaming | `streaming` | Mosquitto (MQTT) | docs + infra + stubs gRPC | núcleo |
-| Legacy Modernization | `legacy_modernization` | — | docs + testes | bilheteria |
+| Monolithic | `monolithic` | 1 (o monólito, **executando**) | 8101 | — |
+| Microservice | `microservice` | 2 | 8101–8102 | PostgreSQL, MongoDB, Redis |
+| Micro Frontends | `micro_frontends` | 1 (o shell) | 8101 | — |
+| Request-Driven | `request_driven` | 9 | 8101–8109 | PostgreSQL |
+| Event-Driven | `event_driven` | 16 | 8101–8116 | PostgreSQL, MongoDB, Kafka, EventStoreDB, RabbitMQ |
+| Command-Driven | `command_driven` | 10 | 8101–8110 | PostgreSQL, EventStoreDB, RabbitMQ |
+| Message-Driven | `message_driven` | 11 | 8101–8111 | PostgreSQL, MongoDB, Kafka, Schema Registry |
+| Signal-Driven | `signal_driven` | 12 | 8101–8112 | **NATS JetStream**, Kafka, RabbitMQ, MongoDB |
+| Cellular | `cellular` | 12 | 8101–8112 | PostgreSQL (pgvector), MongoDB, Kafka, EventStoreDB, NATS |
+| Agentic | `agentic` | 3 | 8101–8103 | PostgreSQL (pgvector) |
+| Streaming | `streaming` | 1 | 8101 | Mosquitto (MQTT) |
+| Legacy Modernization | `legacy_modernization` | 1 (a bilheteria) | 8101 | — |
 
-**Situação:** hoje o Monolithic roda inteiro como serviço. Nas outras arquiteturas, o laboratório sobe a
-infraestrutura, confere os exemplos, roda os testes e documenta as APIs. As aplicações passam a rodar como
-serviços arquitetura por arquitetura: cada uma ganha um módulo em `laboratorio/apps/<arquitetura>.py` e o campo
-`aplicacao` em `laboratorio/arquiteturas.json`.
+`python cinema.py listar` mostra cada serviço com a porta e a pasta. As pastas que são trechos de padrões do livro
+(`comunicacao`, `consultas`, `preparacao`, `latencia`, `antipadroes`, `topologia`, `dimensionamento`...) não viram
+contêineres: continuam como exemplos, verificados pelo `verificar.py` e documentados no portal.
 
-### Portas no seu computador
+### Portas da infraestrutura
 
-| Serviço | Endereço |
+| Serviço | Endereço no seu computador |
 |---|---|
-| Aplicação / laboratório | http://localhost:8000 |
-| Portal de docs | http://localhost:8080 |
 | PostgreSQL | localhost:5432 (usuário, senha e banco: `cinema`) |
 | MongoDB | localhost:27017 |
 | Redis | localhost:6379 |
@@ -111,9 +138,10 @@ serviços arquitetura por arquitetura: cada uma ganha um módulo em `laboratorio
 | RabbitMQ | localhost:5672 · Streams 5552 · painel http://localhost:15672 (guest/guest) |
 | NATS JetStream | localhost:4222 · monitoramento http://localhost:8222 |
 | Mosquitto (MQTT) | localhost:1883 |
+| Portal de docs | http://localhost:8080 |
 
 Os nomes usados pelo código dos exemplos (`eventstore`, `db-gestao-filmes`, `conhecimento-db`, `nats`...) são
-apelidos de rede no compose: o mesmo código roda no laboratório sem mudar endereços.
+apelidos de rede na infraestrutura: o mesmo código roda nos contêineres sem mudar endereços.
 
 ## Testar
 
@@ -121,22 +149,30 @@ apelidos de rede no compose: o mesmo código roda no laboratório sem mudar ende
 
 ```
 python cinema.py subir monolithic
-curl localhost:8000/_dados                              # o filme e as sessões criados ao subir, com os IDs
-curl -X POST localhost:8000/compras -H 'Content-Type: application/json' \
+curl localhost:8101/_dados                              # o filme e as sessões criados ao subir, com os IDs
+curl -X POST localhost:8101/compras -H 'Content-Type: application/json' \
      -d '{"clienteId": "cliente-1", "sessaoId": "<id da sessão>"}'
-curl -X POST localhost:8000/compras/<id da compra>/assentos -d '{"assentos": ["F7", "F8"]}'
-curl localhost:8000/compras/<id da compra>
+curl -X POST localhost:8101/compras/<id da compra>/assentos -d '{"assentos": ["F7", "F8"]}'
+curl localhost:8101/compras/<id da compra>
 ```
 
 Recusas de negócio voltam como `422` com `code` e `message` (por exemplo, `SESSAO_NAO_ENCONTRADA`). O mesmo dá para
-fazer pelo portal: em http://localhost:8080/#monolithic, o **Try it out** do Swagger UI chama a API de verdade.
+fazer pelo portal: em http://localhost:8080/#monolithic, o **Try it out** do Swagger UI chama o contêiner do monólito.
+
+### Os serviços das outras arquiteturas
+
+```
+python cinema.py subir request_driven
+curl localhost:8101/_saude                   # o BFF: situação, módulos carregados, contratos
+curl -X POST localhost:8101/compras -d '{}'  # 501, com o arquivo e a linha da rota no BFF
+curl localhost:8104/openapi.json             # o contrato da Compra de Ingressos
+```
 
 ### Signal-Driven com NATS JetStream
 
 ```
 python cinema.py subir signal_driven            # o Signal Stream usa o NATS por padrão
-python cinema.py logs signal_driven             # o exemplo NATS roda junto com os testes
-python cinema.py testar signal_driven           # ou roda de novo, quando quiser
+python cinema.py testar signal_driven           # inclui o exemplo do NATS JetStream
 ```
 
 `signal_driven/nats_jetstream/exemplo.py` usa a biblioteca `signals` (`NatsBus` e `NatsInbox`) contra o NATS do
@@ -152,6 +188,8 @@ células: `python cinema.py subir signal_driven --broker kafka` (ou `rabbit-stre
 
 ### Os testes de cada arquitetura
 
+`python cinema.py testar <arquitetura>` roda, no contêiner de testes, a verificação dos exemplos da arquitetura e:
+
 | Teste | O que cobre |
 |---|---|
 | `nosso_cinema/testes/test_nucleo.py` | o fluxo da compra conduzido pela orquestração, com compensações, em memória |
@@ -163,16 +201,21 @@ células: `python cinema.py subir signal_driven --broker kafka` (ou `rabbit-stre
 
 ## Documentação das APIs
 
-Cada aplicação tem o seu contrato documentado e gerado do próprio código, para mostrar o caminho de cada teste:
+Cada serviço tem o seu contrato documentado e gerado do próprio código, para mostrar o caminho de cada teste:
 
 - **OpenAPI 3.1**: as rotas HTTP dos BFFs e serviços (`@app.get`, `@app.post`...), com os parâmetros, os campos do
   corpo, os códigos de resposta e o arquivo e a linha de cada rota;
 - **AsyncAPI 3.0**: os canais de cada aplicação (`<contexto>.outbound`, `.inbound`, `.dls`), quem publica e quem
   consome, com o envelope CloudEvents e o schema de cada evento de domínio; em Signal-Driven e Cellular, os sinais
   que cada célula emite e recebe, como declarados para o Signal Registry;
-- **gRPC**: os serviços, RPCs e mensagens de cada `.proto`.
+- **gRPC**: os serviços, RPCs e mensagens de cada `.proto`, e quais serviços os oferecem e quais os consomem;
+- **chamadas de saída**: as chamadas HTTP que cada serviço faz a outros (como a Compra chamando a Gestão de Filmes).
 
-Para navegar: http://localhost:8080 (sobe junto com a arquitetura, ou só ele com `python cinema.py portal`).
+No portal, a visão geral de cada serviço reúne a pasta, a porta, a situação, os contratos e as ligações com os
+outros serviços. Os trechos de padrões aparecem à parte, como exemplos.
+
+Para navegar: http://localhost:8080 (sobe junto com a arquitetura, ou só ele com `python cinema.py portal`). Cada
+serviço também publica o seu contrato no próprio contêiner (`/openapi.json` e `/asyncapi.json`).
 Para ler no GitHub: [docs/api](docs/api/README.md). Depois de mudar o código, regere com `python cinema.py docs`
 e recarregue o portal. O gerador é `laboratorio/gerar_docs.py`, e os documentos passam na validação dos schemas
 oficiais do OpenAPI e da AsyncAPI.
@@ -182,11 +225,10 @@ oficiais do OpenAPI e da AsyncAPI.
 ```
 exemplos/
 ├── cinema.py               a CLI do laboratório
-├── compose.yaml            o laboratório e o portal; inclui infra/compose.yaml
-├── infra/compose.yaml      infraestrutura de referência, por perfil (uma por arquitetura)
-├── laboratorio/            a imagem, a entrada do contêiner, o servidor HTTP, as aplicações que já rodam,
-│                           o manifesto das arquiteturas e o gerador das docs
-├── docs/                   o portal (index.html) e as docs geradas (api/)
+├── infra/servicos.yaml     a infraestrutura de referência e o portal, definidos uma vez; cada compose estende daqui
+├── laboratorio/            o manifesto das arquiteturas e dos serviços, o runtime de cada contêiner (servico.py e
+│                           servidor.py), o monólito executando, os testes e os geradores das docs e dos composes
+├── docs/                   o portal (index.html e Dockerfile) e as docs geradas (api/)
 ├── nosso_cinema/           o núcleo: modelo de domínio e casos de uso de cada contexto,
 │   ├── comum/              iguais em todas as arquiteturas
 │   ├── gestao_filmes/   ├── modelo/     agregados, eventos e recusas (sem dependências)
@@ -197,7 +239,7 @@ exemplos/
 │   └── testes/             o fluxo da compra inteiro, em memória
 ├── comum/                  adaptadores técnicos reaproveitados: HTTP, canais, Kafka, EventStoreDB,
 │                           caixas de entrada, sinais, resiliência e o marcador pendente(...)
-├── monolithic/             cada arquitetura: as aplicações, cada uma com adaptadores/entrada e
+├── monolithic/             cada arquitetura: compose.yaml, Dockerfile e as aplicações, cada uma com adaptadores/entrada e
 ├── microservice/           adaptadores/saida sobre o núcleo; as aplicações de entrega, de
 ├── micro_frontends/        inteligência e de dados têm também o seu modelo/ e aplicacao/
 ├── agentic/                arquiteturas agênticas com LangChain, LangGraph e CrewAI: workflows, agente
@@ -222,7 +264,7 @@ processing em ksqlDB, com os arquivos de teste).
 O Signal Stream completo (Signal Registry, Signal Subscribers e Signal Supervisor) é o do repositório
 **signal-driven-fabric**, a implementação de referência do capítulo Signal-Driven. Para rodar as
 células de `signal_driven/` e de `cellular/` com o registry, suba o signal-driven-fabric e aponte
-`SIGNAL_REGISTRY` para ele (o laboratório repassa a variável: `SIGNAL_REGISTRY=http://... python cinema.py subir signal_driven`).
+`SIGNAL_REGISTRY` para ele (os contêineres recebem a variável: `SIGNAL_REGISTRY=http://... python cinema.py subir signal_driven`).
 
 ## Reaproveitar
 
@@ -256,5 +298,6 @@ módulo importa e compila, e ao ser usado avisa exatamente o que falta.
 python verificar.py --importar                 # compila os trechos e importa todos os módulos
 python nosso_cinema/testes/test_nucleo.py      # o fluxo da compra, com compensações, em memória
 python signal_driven/testes/test_signals.py    # os sinais do capítulo, com um Signal Stream em memória
-python -m laboratorio.servidor laboratorio.apps.monolithic   # o monólito em http://localhost:8000
+ARQUITETURA=monolithic SERVICO=monolito PASTA=monolithic EXECUTAVEL=laboratorio.apps.monolithic \
+  python -m laboratorio.servidor laboratorio.servico --porta 8101   # o monólito, sem Docker
 ```

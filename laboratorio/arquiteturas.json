@@ -7,8 +7,14 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": "laboratorio.apps.monolithic",
-    "notas": "Roda inteiro em memória: a API de compras responde em http://localhost:8000."
+    "notas": "O monólito é um único serviço, como deve ser: a API de compras responde em http://localhost:8101.",
+    "servicos": {
+      "monolito": {
+        "pasta": "monolithic",
+        "porta": 8101,
+        "executavel": "laboratorio.apps.monolithic"
+      }
+    }
   },
   "microservice": {
     "nome": "Microservice",
@@ -22,7 +28,16 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": null
+    "servicos": {
+      "compra-ingressos": {
+        "pasta": "microservice/compra_ingressos",
+        "porta": 8101
+      },
+      "gestao-filmes": {
+        "pasta": "microservice/gestao_filmes",
+        "porta": 8102
+      }
+    }
   },
   "micro_frontends": {
     "nome": "Micro Frontends",
@@ -32,8 +47,13 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": null,
-    "notas": "A parte em React (micro_frontends/react) roda com Node, fora do laboratório."
+    "notas": "A parte em React (micro_frontends/react) roda com Node, fora do laboratório.",
+    "servicos": {
+      "shell": {
+        "pasta": "micro_frontends/shell",
+        "porta": 8101
+      }
+    }
   },
   "request_driven": {
     "nome": "Request-Driven",
@@ -45,7 +65,44 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": null
+    "servicos": {
+      "bff": {
+        "pasta": "request_driven/bff",
+        "porta": 8101
+      },
+      "app-bff": {
+        "pasta": "request_driven/app_bff",
+        "porta": 8102
+      },
+      "orchestration-control": {
+        "pasta": "request_driven/orchestration_control",
+        "porta": 8103
+      },
+      "compra-ingressos": {
+        "pasta": "request_driven/compra_ingressos",
+        "porta": 8104
+      },
+      "carrinho-compras": {
+        "pasta": "request_driven/carrinho_compras",
+        "porta": 8105
+      },
+      "emissao-ingressos": {
+        "pasta": "request_driven/emissao_ingressos",
+        "porta": 8106
+      },
+      "gestao-filmes": {
+        "pasta": "request_driven/gestao_filmes",
+        "porta": 8107
+      },
+      "meus-ingressos-vas": {
+        "pasta": "request_driven/meus_ingressos_vas",
+        "porta": 8108
+      },
+      "sessao-vas": {
+        "pasta": "request_driven/sessao_vas",
+        "porta": 8109
+      }
+    }
   },
   "event_driven": {
     "nome": "Event-Driven",
@@ -61,7 +118,72 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": null
+    "servicos": {
+      "bff": {
+        "pasta": "event_driven/bff",
+        "porta": 8101
+      },
+      "compra-ingressos": {
+        "pasta": "event_driven/compra_ingressos",
+        "porta": 8102
+      },
+      "emissao-ingressos": {
+        "pasta": "event_driven/emissao_ingressos",
+        "porta": 8103
+      },
+      "meus-ingressos-vas": {
+        "pasta": "event_driven/meus_ingressos_vas",
+        "porta": 8104
+      },
+      "ocupacao-sessoes": {
+        "pasta": "event_driven/ocupacao_sessoes",
+        "porta": 8105
+      },
+      "compositor-compras": {
+        "pasta": "event_driven/compositor_compras",
+        "porta": 8106
+      },
+      "merge-vitrine": {
+        "pasta": "event_driven/merge_vitrine",
+        "porta": 8107
+      },
+      "notificacao": {
+        "pasta": "event_driven/notificacao",
+        "porta": 8108
+      },
+      "analytics": {
+        "pasta": "event_driven/analytics",
+        "porta": 8109
+      },
+      "subscriber-emissao-ingressos": {
+        "pasta": "event_driven/subscriber_emissao_ingressos",
+        "porta": 8110
+      },
+      "re-executor-emissao": {
+        "pasta": "event_driven/re_executor_emissao",
+        "porta": 8111
+      },
+      "sink-de-ingressos": {
+        "pasta": "event_driven/sink_de_ingressos",
+        "porta": 8112
+      },
+      "agente-atendimento": {
+        "pasta": "event_driven/agente_atendimento",
+        "porta": 8113
+      },
+      "agente-trocas": {
+        "pasta": "event_driven/agente_trocas",
+        "porta": 8114
+      },
+      "servidor-a2a": {
+        "pasta": "event_driven/servidor_a2a",
+        "porta": 8115
+      },
+      "servidor-mcp": {
+        "pasta": "event_driven/servidor_mcp",
+        "porta": 8116
+      }
+    }
   },
   "command_driven": {
     "nome": "Command-Driven",
@@ -75,7 +197,48 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": null
+    "servicos": {
+      "checkout-bff": {
+        "pasta": "command_driven/checkout_bff",
+        "porta": 8101
+      },
+      "compra-ingressos": {
+        "pasta": "command_driven/compra_ingressos",
+        "porta": 8102
+      },
+      "carrinho-compras": {
+        "pasta": "command_driven/carrinho_compras",
+        "porta": 8103
+      },
+      "meus-ingressos-vas": {
+        "pasta": "command_driven/meus_ingressos_vas",
+        "porta": 8104
+      },
+      "roteador-comandos": {
+        "pasta": "command_driven/roteador_comandos",
+        "porta": 8105
+      },
+      "subscriber-pagamentos": {
+        "pasta": "command_driven/subscriber_pagamentos",
+        "porta": 8106
+      },
+      "re-executor-pagamentos": {
+        "pasta": "command_driven/re_executor_pagamentos",
+        "porta": 8107
+      },
+      "agente-atendimento": {
+        "pasta": "command_driven/agente_atendimento",
+        "porta": 8108
+      },
+      "servidor-a2a": {
+        "pasta": "command_driven/servidor_a2a",
+        "porta": 8109
+      },
+      "servidor-mcp": {
+        "pasta": "command_driven/servidor_mcp",
+        "porta": 8110
+      }
+    }
   },
   "message_driven": {
     "nome": "Message-Driven",
@@ -90,7 +253,52 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": null
+    "servicos": {
+      "compra-ingressos": {
+        "pasta": "message_driven/compra_ingressos",
+        "porta": 8101
+      },
+      "emissao-ingressos": {
+        "pasta": "message_driven/emissao_ingressos",
+        "porta": 8102
+      },
+      "router-compras": {
+        "pasta": "message_driven/router_compras",
+        "porta": 8103
+      },
+      "splitter-itens": {
+        "pasta": "message_driven/splitter_itens",
+        "porta": 8104
+      },
+      "enricher-compras": {
+        "pasta": "message_driven/enricher_compras",
+        "porta": 8105
+      },
+      "filter-compras-aprovadas": {
+        "pasta": "message_driven/filter_compras_aprovadas",
+        "porta": 8106
+      },
+      "translator-cobranca": {
+        "pasta": "message_driven/translator_cobranca",
+        "porta": 8107
+      },
+      "crew-lancamento": {
+        "pasta": "message_driven/crew_lancamento",
+        "porta": 8108
+      },
+      "agente-atendimento": {
+        "pasta": "message_driven/agente_atendimento",
+        "porta": 8109
+      },
+      "servidor-a2a": {
+        "pasta": "message_driven/servidor_a2a",
+        "porta": 8110
+      },
+      "servidor-mcp": {
+        "pasta": "message_driven/servidor_mcp",
+        "porta": 8111
+      }
+    }
   },
   "signal_driven": {
     "nome": "Signal-Driven",
@@ -107,8 +315,57 @@
       "signal_driven/testes/test_signals.py",
       "signal_driven/nats_jetstream/exemplo.py"
     ],
-    "aplicacao": null,
-    "notas": "O Signal Stream é o do repositório signal-driven-fabric: suba-o e aponte SIGNAL_REGISTRY para o registry. Os agentes precisam de ANTHROPIC_API_KEY."
+    "notas": "O Signal Stream é o do repositório signal-driven-fabric: suba-o e aponte SIGNAL_REGISTRY para o registry. Os agentes precisam de ANTHROPIC_API_KEY.",
+    "servicos": {
+      "compra-ingressos": {
+        "pasta": "signal_driven/compra_ingressos",
+        "porta": 8101
+      },
+      "carrinho-compras": {
+        "pasta": "signal_driven/carrinho_compras",
+        "porta": 8102
+      },
+      "emissao-ingressos": {
+        "pasta": "signal_driven/emissao_ingressos",
+        "porta": 8103
+      },
+      "gestao-filmes": {
+        "pasta": "signal_driven/gestao_filmes",
+        "porta": 8104
+      },
+      "meus-ingressos-vas": {
+        "pasta": "signal_driven/meus_ingressos_vas",
+        "porta": 8105
+      },
+      "meus-ingressos-mfe": {
+        "pasta": "signal_driven/meus_ingressos_mfe",
+        "porta": 8106
+      },
+      "ocupacao-sessoes-vas": {
+        "pasta": "signal_driven/ocupacao_sessoes_vas",
+        "porta": 8107
+      },
+      "deteccao-fraudes-inf": {
+        "pasta": "signal_driven/deteccao_fraudes_inf",
+        "porta": 8108
+      },
+      "atendimento-cliente-agt": {
+        "pasta": "signal_driven/atendimento_cliente_agt",
+        "porta": 8109
+      },
+      "recomendacao-filmes-agt": {
+        "pasta": "signal_driven/recomendacao_filmes_agt",
+        "porta": 8110
+      },
+      "servidor-a2a": {
+        "pasta": "signal_driven/servidor_a2a",
+        "porta": 8111
+      },
+      "servidor-mcp": {
+        "pasta": "signal_driven/servidor_mcp",
+        "porta": 8112
+      }
+    }
   },
   "cellular": {
     "nome": "Cellular",
@@ -125,8 +382,57 @@
       "nosso_cinema/testes/test_nucleo.py",
       "cellular/testes/test_inteligencia.py"
     ],
-    "aplicacao": null,
-    "notas": "O Apache Airflow (DAGs da Information Cell) fica fora da imagem por ser muito pesado. Os agentes precisam de ANTHROPIC_API_KEY."
+    "notas": "O Apache Airflow (DAGs da Information Cell) fica fora da imagem por ser muito pesado. Os agentes precisam de ANTHROPIC_API_KEY.",
+    "servicos": {
+      "celula-de-apresentacao": {
+        "pasta": "cellular/celula_de_apresentacao",
+        "porta": 8101
+      },
+      "celula-de-fachada": {
+        "pasta": "cellular/celula_de_fachada",
+        "porta": 8102
+      },
+      "celula-de-orquestracao": {
+        "pasta": "cellular/celula_de_orquestracao",
+        "porta": 8103
+      },
+      "celula-de-processamento": {
+        "pasta": "cellular/celula_de_processamento",
+        "porta": 8104
+      },
+      "celula-de-abstracao": {
+        "pasta": "cellular/celula_de_abstracao",
+        "porta": 8105
+      },
+      "celula-de-consulta": {
+        "pasta": "cellular/celula_de_consulta",
+        "porta": 8106
+      },
+      "celula-de-notificacao-ui": {
+        "pasta": "cellular/celula_de_notificacao_ui",
+        "porta": 8107
+      },
+      "celula-de-notificacao-parceiros": {
+        "pasta": "cellular/celula_de_notificacao_parceiros",
+        "porta": 8108
+      },
+      "generative-cell": {
+        "pasta": "cellular/generative_cell",
+        "porta": 8109
+      },
+      "inference-cell": {
+        "pasta": "cellular/inference_cell",
+        "porta": 8110
+      },
+      "knowledge-cell": {
+        "pasta": "cellular/knowledge_cell",
+        "porta": 8111
+      },
+      "information-cell": {
+        "pasta": "cellular/information_cell",
+        "porta": 8112
+      }
+    }
   },
   "agentic": {
     "nome": "Agentic",
@@ -138,8 +444,21 @@
     "testes": [
       "agentic/testes/test_mensageria.py"
     ],
-    "aplicacao": null,
-    "notas": "Precisa de ANTHROPIC_API_KEY (e VOYAGE_API_KEY para os embeddings do RAG). O PostgreSQL já vem com pgvector."
+    "notas": "Os serviços são o agente de conversação (single), o sistema multiagente (multi) e os servidores MCP e A2A (protocolos); workflows, conhecimento, adaptação e padrões são exemplos. Precisa de ANTHROPIC_API_KEY (e VOYAGE_API_KEY para o RAG).",
+    "servicos": {
+      "single": {
+        "pasta": "agentic/single",
+        "porta": 8101
+      },
+      "multi": {
+        "pasta": "agentic/multi",
+        "porta": 8102
+      },
+      "protocolos": {
+        "pasta": "agentic/protocolos",
+        "porta": 8103
+      }
+    }
   },
   "streaming": {
     "nome": "Streaming",
@@ -151,7 +470,12 @@
     "testes": [
       "nosso_cinema/testes/test_nucleo.py"
     ],
-    "aplicacao": null
+    "servicos": {
+      "streaming": {
+        "pasta": "streaming",
+        "porta": 8101
+      }
+    }
   },
   "legacy_modernization": {
     "nome": "Legacy Modernization",
@@ -161,6 +485,11 @@
     "testes": [
       "legacy_modernization/bilheteria/testes.py"
     ],
-    "aplicacao": null
+    "servicos": {
+      "bilheteria": {
+        "pasta": "legacy_modernization/bilheteria",
+        "porta": 8101
+      }
+    }
   }
 }

@@ -1,0 +1,41 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "App BFF · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven` · serviço `app-bff`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEste serviço sobe no seu próprio contêiner (http://localhost:8102) com este contrato; até a aplicação rodar de verdade, cada rota responde 501 com o arquivo e a linha de onde ela está."
+  },
+  "paths": {
+    "/app/ingressos": {
+      "get": {
+        "summary": "Meus ingressos",
+        "description": "Código: `request_driven/app_bff/adaptadores/entrada/http.py`, linha 15 (`meus_ingressos`).",
+        "operationId": "meus_ingressos",
+        "tags": [
+          "app_bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false,
+  "servers": [
+    {
+      "url": "http://localhost:8102",
+      "description": "contêiner app-bff (responde 501 até a aplicação rodar)"
+    }
+  ]
+}

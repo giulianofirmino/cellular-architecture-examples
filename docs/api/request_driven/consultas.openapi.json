@@ -3,7 +3,7 @@
   "info": {
     "title": "Consultas · Request-Driven",
     "version": "1.0.0",
-    "description": "Rotas HTTP de `request_driven/consultas`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+    "description": "Rotas HTTP de `request_driven` · exemplo `consultas`, geradas do código por `laboratorio/gerar_docs.py`.\n\nTrecho de padrão do livro, não um serviço implantável: a página mostra o contrato e o arquivo de cada rota."
   },
   "paths": {
     "/v1/sessoes": {
