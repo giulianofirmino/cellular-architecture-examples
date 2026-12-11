@@ -1,0 +1,5 @@
+# Request-Driven
+httpx
+grpcio
+grpcio-tools   # gera nosso_cinema_pb2 a partir de proto/
+protobuf

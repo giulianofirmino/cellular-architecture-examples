@@ -1,0 +1,15 @@
+POST /graphql HTTP/1.1
+Host: bff-consulta-filmes
+Authorization: Bearer eyJhbGciOi...
+Content-Type: application/json
+Accept: application/graphql-response+json
+X-Source: consulta-filmes-mfe
+X-Correlation-Id: c8f42b19
+X-Request-Deadline: 1783006203000
+
+{
+  "operationName": "SessoesDoFilme",
+  "query": "query SessoesDoFilme($filme: ID!, $data: Date!) { filme(id: $filme) { titulo sessoes(data: $data) { id inicio sala preco } } }",
+  "variables": { "filme": "42", "data": "2026-06-20" },
+  "extensions": { "persistedQuery": { "version": 1, "sha256Hash": "9f1c2a..." } }
+}

@@ -1,0 +1,11 @@
+{
+  "hostApi": "3.2",
+  "microApps": [
+    { "id": "checkout", "versao": "7.4.0", "pacote": "https://cdn.nossocinema.com.br/microapps/checkout-7.4.0.zip",
+      "hostApiMinima": "3.0", "sha256": "9f2c...e1" },
+    { "id": "bomboniere", "versao": "2.3.0", "pacote": "https://cdn.nossocinema.com.br/microapps/bomboniere-2.3.0.zip",
+      "hostApiMinima": "3.2", "sha256": "41ab...07", "liberadoPara": 0.10 },
+    { "id": "meus-ingressos", "versao": "1.9.2", "pacote": "https://cdn.nossocinema.com.br/microapps/meus-ingressos-1.9.2.zip",
+      "hostApiMinima": "2.8", "sha256": "c3d0...5a" }
+  ]
+}

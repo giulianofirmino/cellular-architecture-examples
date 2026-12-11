@@ -1,0 +1,19 @@
+_format_version: "3.0"
+services:
+  - name: gestao-filmes
+    url: http://gestao-filmes:8080
+    routes: [{ name: filmes, paths: [/api/filmes] }]
+  - name: compra-ingressos
+    url: http://compra-ingressos:8080
+    routes: [{ name: compras, paths: [/api/compras] }]
+    plugins:
+      - name: rate-limiting                     # limita compras por cliente
+        config:
+          minute: 30
+          limit_by: consumer                    # conta por cliente autenticado
+          policy: redis                         # a contagem é comum a todas as réplicas do gateway
+          redis: { host: redis, port: 6379 }
+plugins:                                        # valem para todas as rotas
+  - name: jwt                                   # autenticação
+  - name: correlation-id                        # gera o X-Correlation-Id
+    config: { header_name: X-Correlation-Id, generator: uuid }

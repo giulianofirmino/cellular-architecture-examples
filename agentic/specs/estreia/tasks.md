@@ -1,0 +1,4 @@
+- [ ] T1 Reservar as salas de cada cinema para o fim de semana da estreia
+- [ ] T2 Criar as sessões nas salas reservadas, respeitando a limpeza
+- [ ] T3 Publicar as sessões na programação
+- [ ] T4 Abrir a pré-venda das sessões publicadas

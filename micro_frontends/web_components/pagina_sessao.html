@@ -1,0 +1,9 @@
+<!-- página da sessão, da equipe do Checkout de Ingressos: ela decide quais trechos entram e onde -->
+<chk-assentos sessao="s-0412"></chk-assentos>
+<bomb-combos sessao="s-0412"></bomb-combos>                <!-- trecho da Bomboniere -->
+<reco-parecidos filme="planeta-areia-2"></reco-parecidos>   <!-- trecho da Recomendação -->
+
+<script type="module">
+  document.addEventListener("bomb:combo-escolhido", (e) =>
+    document.querySelector("chk-assentos").setAttribute("combo", e.detail.comboId));   // sem estado compartilhado
+</script>

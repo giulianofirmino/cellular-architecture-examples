@@ -1,0 +1,2685 @@
+{
+  "1": {
+    "chave": "a1ba0cb0a002",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/aplicacao/portas.py",
+        "regiao": "acl_contrato",
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "monolithic/compra_ingressos/adaptadores/saida/gestao_filmes.py",
+        "regiao": 1,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "microservice/compra_ingressos/adaptadores/saida/gestao_filmes.py",
+        "regiao": 1,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "2": {
+    "chave": "c6cf62333f7a",
+    "arquivos": [
+      {
+        "arquivo": "microservice/gestao_filmes/configuracao.env",
+        "regiao": null,
+        "rotulo": "Configuração da Gestão de Filmes:",
+        "lang": "env"
+      },
+      {
+        "arquivo": "microservice/gestao_filmes/adaptadores/entrada/http.py",
+        "regiao": 2,
+        "rotulo": "A API pública, na camada de adaptadores, chama os casos de uso e expõe só o contrato:",
+        "lang": "python"
+      }
+    ]
+  },
+  "3": {
+    "chave": "403c9608339e",
+    "arquivos": [
+      {
+        "arquivo": "microservice/compra_ingressos/configuracao.env",
+        "regiao": null,
+        "rotulo": "Configuração da Compra de Ingressos:",
+        "lang": "env"
+      },
+      {
+        "arquivo": "microservice/compra_ingressos/adaptadores/saida/gestao_filmes.py",
+        "regiao": 3,
+        "rotulo": "O adaptador da Compra de Ingressos pergunta pela API:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/aplicacao/compra.py",
+        "regiao": "criar_compra",
+        "rotulo": "E o caso de uso aplica a regra da classificação indicativa, que é do modelo:",
+        "lang": "python"
+      }
+    ]
+  },
+  "7": {
+    "chave": "434358810072",
+    "arquivos": [
+      {
+        "arquivo": "micro_frontends/shell/adaptadores/entrada/http.py",
+        "regiao": 7,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "micro_frontends/shell/aplicacao/compor_pagina.py",
+        "regiao": 7,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "micro_frontends/shell/adaptadores/saida/fragmentos.py",
+        "regiao": 7,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "17": {
+    "chave": "669927243458",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/proto/nosso_cinema.proto",
+        "regiao": 17,
+        "rotulo": "O contrato, no arquivo `.proto`:",
+        "lang": "proto"
+      },
+      {
+        "arquivo": "request_driven/bff/adaptadores/saida/servicos.py",
+        "regiao": 17,
+        "rotulo": "O cliente, gerado a partir dele, num adaptador de saída do BFF:",
+        "lang": "python"
+      }
+    ]
+  },
+  "20": {
+    "chave": "6979213eab3a",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py",
+        "regiao": 20,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "21": {
+    "chave": "40a33579ad4e",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/antipadroes/polling_pagamento.py",
+        "regiao": 21,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "22": {
+    "chave": "e7bde4badcd6",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/carrinho_compras/adaptadores/entrada/http.py",
+        "regiao": 22,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/carrinho_compras/adaptadores/saida/webhooks.py",
+        "regiao": 22,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "23": {
+    "chave": "2f0d635e49ea",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py",
+        "regiao": 23,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/entrada/http.py",
+        "regiao": 23,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "24": {
+    "chave": "13e6091729d4",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/bff/adaptadores/entrada/http.py",
+        "regiao": 24,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/bff/aplicacao/consultas.py",
+        "regiao": 24,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/bff/modelo/telas.py",
+        "regiao": 24,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "25": {
+    "chave": "43f577154211",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/antipadroes/n_mais_1.py",
+        "regiao": 25,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "26": {
+    "chave": "f1634323ceb9",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/bff/aplicacao/consultas.py",
+        "regiao": 26,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "27": {
+    "chave": "edb7df954bab",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/bff/aplicacao/consultas.py",
+        "regiao": 27,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "29": {
+    "chave": "f90bf55149e2",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/app_bff/adaptadores/entrada/http.py",
+        "regiao": 29,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/app_bff/modelo/ingresso.py",
+        "regiao": 29,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "33": {
+    "chave": "8f59d494e959",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/sessao_vas/adaptadores/entrada/http.py",
+        "regiao": 33,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/sessao_vas/aplicacao/sessao_completa.py",
+        "regiao": 33,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "36": {
+    "chave": "fa9dbb74b6b5",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/meus_ingressos_vas/adaptadores/entrada/http.py",
+        "regiao": 36,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/meus_ingressos_vas/adaptadores/saida/postgres.py",
+        "regiao": 36,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "37": {
+    "chave": "ad0e62252389",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/emissao_ingressos/adaptadores/entrada/grpc.py",
+        "regiao": 37,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "38": {
+    "chave": "73adae8e3641",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/emissao.py",
+        "regiao": 38,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "39": {
+    "chave": "34bc3487e63b",
+    "arquivos": [
+      {
+        "arquivo": "comum/resiliencia.py",
+        "regiao": 39,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/emissao.py",
+        "regiao": 39,
+        "rotulo": "No adaptador da Emissão de Ingressos, a chamada passa pelo retry:",
+        "lang": "python"
+      }
+    ]
+  },
+  "40": {
+    "chave": "61555d06b1a0",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/bff/aplicacao/consultas.py",
+        "regiao": 40,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "41": {
+    "chave": "9b176697555c",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py",
+        "regiao": 41,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "42": {
+    "chave": "f0936b92f7bb",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py",
+        "regiao": 42,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "43": {
+    "chave": "c9dc97737c35",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/antipadroes/reserva_encadeada.py",
+        "regiao": 43,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "44": {
+    "chave": "5e558a8cc8ec",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/entrada/http.py",
+        "regiao": 44,
+        "rotulo": "Na Compra de Ingressos, o adaptador chama os casos de uso, e as regras ficam no modelo:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/aplicacao/compra.py",
+        "regiao": "reservar_assentos",
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/bff/aplicacao/consultas.py",
+        "regiao": 44,
+        "rotulo": "No BFF:",
+        "lang": "python"
+      }
+    ]
+  },
+  "45": {
+    "chave": "9df829a67661",
+    "arquivos": [
+      {
+        "arquivo": "comum/resiliencia.py",
+        "regiao": 45,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/deteccao_fraudes.py",
+        "regiao": 45,
+        "rotulo": "O adaptador da Detecção de Fraudes usa o bulkhead junto com o circuit breaker:",
+        "lang": "python"
+      }
+    ]
+  },
+  "46": {
+    "chave": "f1dc0c71267d",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/bff/aplicacao/consultas.py",
+        "regiao": 46,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "comum/resiliencia.py",
+        "regiao": 46,
+        "rotulo": "Os prazos e a requisição de reserva são utilitários técnicos, fora das camadas:",
+        "lang": "python"
+      }
+    ]
+  },
+  "47": {
+    "chave": "1ac22c255a23",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/bff/aplicacao/consultas.py",
+        "regiao": 47,
+        "rotulo": "No BFF:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/entrada/grpc.py",
+        "regiao": 47,
+        "rotulo": "Na Compra de Ingressos:",
+        "lang": "python"
+      }
+    ]
+  },
+  "48": {
+    "chave": "9027ed77b6f9",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/entrada/http.py",
+        "regiao": 48,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "49": {
+    "chave": "be0a71dc8aab",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/saida/carrinho.py",
+        "regiao": 49,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "50": {
+    "chave": "bab23c4657e5",
+    "arquivos": [
+      {
+        "arquivo": "request_driven/compra_ingressos/adaptadores/entrada/http.py",
+        "regiao": 50,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "59": {
+    "chave": "4edc3fb41e9c",
+    "arquivos": [
+      {
+        "arquivo": "comum/eventos.py",
+        "regiao": "eventos_no_kafka",
+        "rotulo": "Na Compra de Ingressos, a publicação, feita pela porta Eventos dos casos de uso:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+        "regiao": 59,
+        "rotulo": "Na Emissão de Ingressos, a leitura:",
+        "lang": "python"
+      }
+    ]
+  },
+  "60": {
+    "chave": "9eec778fc327",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 60,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "61": {
+    "chave": "e4209de5ab45",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 61,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/modelo/compra.py",
+        "regiao": "compra_aplicar",
+        "rotulo": "E é o modelo que diz como cada evento muda o estado da compra:",
+        "lang": "python"
+      }
+    ]
+  },
+  "62": {
+    "chave": "d094e117b69b",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/kafka.py",
+        "regiao": 62,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "63": {
+    "chave": "6bd11d4ef6d4",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 63,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "64": {
+    "chave": "a16873ec9138",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+        "regiao": 64,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "65": {
+    "chave": "dbdc87b4b41a",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/event_store.py",
+        "regiao": 65,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "66": {
+    "chave": "18eeac4ad771",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/event_store.py",
+        "regiao": 66,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "67": {
+    "chave": "1c0c003a11b9",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/antipadroes/dual_write.py",
+        "regiao": 67,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "68": {
+    "chave": "eae74b9c0667",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/antipadroes/dual_write.py",
+        "regiao": 68,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "69": {
+    "chave": "92603c4ee59d",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/postgres.py",
+        "regiao": 69,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "70": {
+    "chave": "9d338c4ae2ce",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/postgres.py",
+        "regiao": 70,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "71": {
+    "chave": "e21fa9626040",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/postgres.py",
+        "regiao": 71,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "74": {
+    "chave": "33a904064f4b",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 74,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "75": {
+    "chave": "b57b1c79c4a2",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 75,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "76": {
+    "chave": "242639804472",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 76,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "77": {
+    "chave": "a2d8dd1855b2",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/kafka_como_store.py",
+        "regiao": 77,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "78": {
+    "chave": "a37562961c25",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/kafka_como_store.py",
+        "regiao": 78,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "79": {
+    "chave": "07085e3c2570",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+        "regiao": 79,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "82": {
+    "chave": "ee42cedc9cc1",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/emissao_ingressos/aplicacao/__init__.py",
+        "regiao": "emitir_ingressos",
+        "rotulo": "O caso de uso transforma a regra violada em uma recusa, publicada pela mesma porta dos eventos:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "comum/eventos.py",
+        "regiao": "eventos_no_kafka",
+        "rotulo": "e o adaptador a grava no `.outbound` com `kind: error`, sem retentar:",
+        "lang": "python"
+      }
+    ]
+  },
+  "84": {
+    "chave": "0a3df87dfc97",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+        "regiao": 84,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "85": {
+    "chave": "2c2d03da0cd3",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/re_executor_emissao/re_executor.py",
+        "regiao": 85,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "91": {
+    "chave": "05c56fc3b563",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/ocupacao_sessoes/modelo/ocupacao.py",
+        "regiao": 91,
+        "rotulo": "O modelo: a redução da ocupação.",
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/ocupacao_sessoes/aplicacao/ocupacao_atual.py",
+        "regiao": 91,
+        "rotulo": "O caso de uso: parte do snapshot e reduz só os eventos posteriores.",
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/ocupacao_sessoes/adaptadores/saida/event_store.py",
+        "regiao": 91,
+        "rotulo": "O adaptador: os streams da sessão e dos snapshots no EventStoreDB.",
+        "lang": "python"
+      }
+    ]
+  },
+  "92": {
+    "chave": "72a049fdde11",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/ocupacao_sessoes/adaptadores/saida/event_store.py",
+        "regiao": 92,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "93": {
+    "chave": "60bff6bb5af6",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compositor_compras/modelo/visao.py",
+        "regiao": 93,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/compositor_compras/aplicacao/compor.py",
+        "regiao": 93,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/compositor_compras/adaptadores/saida/mongo.py",
+        "regiao": 93,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "94": {
+    "chave": "138b8167f27a",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compositor_compras/modelo/visao.py",
+        "regiao": 94,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/compositor_compras/aplicacao/compor.py",
+        "regiao": 94,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/compositor_compras/adaptadores/saida/mongo.py",
+        "regiao": 94,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "95": {
+    "chave": "d7fd4c64d12b",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compositor_compras/adaptadores/saida/mongo.py",
+        "regiao": 95,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "96": {
+    "chave": "012bd42ccd95",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/sink_de_ingressos/sinks.py",
+        "regiao": 96,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "97": {
+    "chave": "1f7cabef69de",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/sink_de_ingressos/sinks.py",
+        "regiao": 97,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "100": {
+    "chave": "9ba87e1cbc8d",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 100,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "101": {
+    "chave": "84e3d1b9f4c8",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 101,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "102": {
+    "chave": "973c621a64df",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/aplicacao/compra.py",
+        "regiao": "confirmar_compra",
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 102,
+        "rotulo": "O repositório grava o novo evento com a revisão lida:",
+        "lang": "python"
+      }
+    ]
+  },
+  "106": {
+    "chave": "64472f8c99d2",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/kafka.py",
+        "regiao": 106,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "107": {
+    "chave": "f4cb84483a93",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/kafka.py",
+        "regiao": 107,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "108": {
+    "chave": "53ee457716c6",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+        "regiao": 108,
+        "rotulo": "Na Emissão de Ingressos:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "event_driven/notificacao/adaptadores/entrada/consumidor.py",
+        "regiao": 108,
+        "rotulo": "Na Notificação:",
+        "lang": "python"
+      }
+    ]
+  },
+  "109": {
+    "chave": "aea0eb310f78",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+        "regiao": 109,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "115": {
+    "chave": "c1af2c6c1c49",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/subscriber_emissao_ingressos/subscriber.py",
+        "regiao": 115,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "116": {
+    "chave": "85cf9c754537",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+        "regiao": 116,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "118": {
+    "chave": "d4bcbed5d353",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/saida/postgres.py",
+        "regiao": 118,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "119": {
+    "chave": "7abc69f71257",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/compra_ingressos/adaptadores/entrada/jobs.py",
+        "regiao": 119,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "120": {
+    "chave": "6c4281188b40",
+    "arquivos": [
+      {
+        "arquivo": "comum/eventos.py",
+        "regiao": 120,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "126": {
+    "chave": "c0eeeb38b95c",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/emissao_ingressos/aplicacao/__init__.py",
+        "regiao": "emitir_ingressos",
+        "rotulo": "O caso de uso é o mesmo do núcleo: um evento quando emite, um erro quando recusa.",
+        "lang": "python"
+      },
+      {
+        "arquivo": "command_driven/emissao_ingressos/adaptadores/saida/event_store.py",
+        "regiao": 126,
+        "rotulo": "O que muda é o repositório: cada comando aceito vira um evento no stream da sessão.",
+        "lang": "python"
+      }
+    ]
+  },
+  "127": {
+    "chave": "4d06d699e19b",
+    "arquivos": [
+      {
+        "arquivo": "command_driven/meus_ingressos_vas/subscriber.py",
+        "regiao": 127,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "comum/caixas.py",
+        "regiao": 127,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "128": {
+    "chave": "c9fbe765b172",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/modelo/processo.py",
+        "regiao": "processo_regras",
+        "rotulo": "As regras do fluxo são do modelo de domínio da Compra:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/aplicacao/conduzir_compra.py",
+        "regiao": "conduzir_compra",
+        "rotulo": "O Orchestration Control é um caso de uso, que pergunta ao modelo e envia os comandos pela porta:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "command_driven/compra_ingressos/adaptadores/entrada/caixa.py",
+        "regiao": 128,
+        "rotulo": "E a caixa de entrada entrega a ele cada resultado posto pelos subscribers:",
+        "lang": "python"
+      }
+    ]
+  },
+  "129": {
+    "chave": "5c87c5219d7b",
+    "arquivos": [
+      {
+        "arquivo": "command_driven/checkout_bff/adaptadores/entrada/http.py",
+        "regiao": 129,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "command_driven/checkout_bff/aplicacao/espera_limitada.py",
+        "regiao": 129,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "131": {
+    "chave": "4a44f7df4bcd",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/carrinho_compras/aplicacao/__init__.py",
+        "regiao": "aprovar_pagamento",
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "134": {
+    "chave": "21b08dadca4f",
+    "arquivos": [
+      {
+        "arquivo": "command_driven/re_executor_pagamentos/re_executor.py",
+        "regiao": "134a",
+        "rotulo": "No re-executor:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "command_driven/carrinho_compras/adaptadores/entrada/caixa.py",
+        "regiao": "134b",
+        "rotulo": "No Carrinho de Compras:",
+        "lang": "python"
+      }
+    ]
+  },
+  "135": {
+    "chave": "1378dc8732eb",
+    "arquivos": [
+      {
+        "arquivo": "command_driven/subscriber_pagamentos/subscriber.py",
+        "regiao": 135,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "136": {
+    "chave": "6a6d7dc3dff1",
+    "arquivos": [
+      {
+        "arquivo": "command_driven/carrinho_compras/adaptadores/entrada/caixa.py",
+        "regiao": 136,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "138": {
+    "chave": "eb4ec21fd544",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/compra_ingressos/modelo/processo.py",
+        "regiao": "processo_avancar",
+        "rotulo": "O modelo do processo guarda as etapas, descarta repetições e decide, para cada resultado, entre avançar, concluir ou compensar:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "command_driven/compra_ingressos/adaptadores/entrada/caixa.py",
+        "regiao": 138,
+        "rotulo": "A caixa de entrada só separa comandos de resultados:",
+        "lang": "python"
+      }
+    ]
+  },
+  "139": {
+    "chave": "0d45f09c91dc",
+    "arquivos": [
+      {
+        "arquivo": "command_driven/compra_ingressos/adaptadores/entrada/caixa.py",
+        "regiao": "139a",
+        "rotulo": "A Compra de Ingressos declara a sua caixa de entrada:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "command_driven/checkout_bff/aplicacao/espera_limitada.py",
+        "regiao": "139b",
+        "rotulo": "Quem envia um comando, como o BFF, usa a prioridade normal:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "comum/caixas.py",
+        "regiao": "139c",
+        "rotulo": "O subscriber da Compra põe os eventos à frente:",
+        "lang": "python"
+      }
+    ]
+  },
+  "142": {
+    "chave": "24b40623856d",
+    "arquivos": [
+      {
+        "arquivo": "message_driven/compra_ingressos/adaptadores/saida/avro.py",
+        "regiao": 142,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "160": {
+    "chave": "266bfccdbcac",
+    "arquivos": [
+      {
+        "arquivo": "message_driven/filter_compras_aprovadas/adaptadores/fluxo.py",
+        "regiao": 160,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "message_driven/filter_compras_aprovadas/modelo/regra.py",
+        "regiao": 160,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "164": {
+    "chave": "99ec95932a8c",
+    "arquivos": [
+      {
+        "arquivo": "message_driven/translator_cobranca/adaptadores/fluxo.py",
+        "regiao": 164,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "message_driven/translator_cobranca/modelo/traducao.py",
+        "regiao": 164,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "167": {
+    "chave": "5414eac85567",
+    "arquivos": [
+      {
+        "arquivo": "message_driven/router_comandos/adaptadores/fluxo.py",
+        "regiao": 167,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "message_driven/router_comandos/modelo/rotas.py",
+        "regiao": 167,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "170": {
+    "chave": "635c0a24fc25",
+    "arquivos": [
+      {
+        "arquivo": "message_driven/enricher_compras/adaptadores/fluxo.py",
+        "regiao": 170,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "message_driven/enricher_compras/modelo/enriquecimento.py",
+        "regiao": 170,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "173": {
+    "chave": "edebbaf4edc3",
+    "arquivos": [
+      {
+        "arquivo": "event_driven/merge_vitrine/adaptadores/fluxo.py",
+        "regiao": 173,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "176": {
+    "chave": "0ffa4737155a",
+    "arquivos": [
+      {
+        "arquivo": "message_driven/splitter_itens/adaptadores/fluxo.py",
+        "regiao": 176,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "message_driven/splitter_itens/modelo/divisao.py",
+        "regiao": 176,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "179": {
+    "chave": "d161e71bb48c",
+    "arquivos": [
+      {
+        "arquivo": "message_driven/emissao_ingressos/adaptadores/entrada/command_handler.py",
+        "regiao": 179,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "182": {
+    "chave": "1c87794368c0",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/signal.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 182
+      }
+    ]
+  },
+  "183": {
+    "chave": "2f97934d930a",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/cliente.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 183
+      }
+    ]
+  },
+  "184": {
+    "chave": "497e8a03011f",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/kafka.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 184
+      }
+    ]
+  },
+  "185": {
+    "chave": "bd076a0ddd77",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/rabbit.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 185
+      }
+    ]
+  },
+  "188": {
+    "chave": "1f8a93570deb",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/application.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 188
+      }
+    ]
+  },
+  "189": {
+    "chave": "2a0f70d975fc",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/cliente.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 189
+      }
+    ]
+  },
+  "190": {
+    "chave": "03315029178b",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/cliente.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 190
+      }
+    ]
+  },
+  "191": {
+    "chave": "828a8198c607",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/kafka.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 191
+      }
+    ]
+  },
+  "192": {
+    "chave": "ae2d6945b2c3",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/signals/rabbit.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 192
+      }
+    ]
+  },
+  "193": {
+    "chave": "85eb31406b58",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_client/pyproject.toml",
+        "rotulo": null,
+        "lang": "toml",
+        "regiao": 193
+      }
+    ]
+  },
+  "196": {
+    "chave": "329a4be60c7a",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/proto/catalogo.proto",
+        "rotulo": null,
+        "lang": "proto",
+        "regiao": 196
+      }
+    ]
+  },
+  "197": {
+    "chave": "0352ae300f1e",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_dispatcher/dispatcher/servico.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 197
+      },
+      {
+        "arquivo": "signal_driven/signal_dispatcher/dispatcher/catalogo.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 197
+      }
+    ]
+  },
+  "198": {
+    "chave": "147e55a62142",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_dispatcher/dispatcher/kafka_dispatcher.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 198
+      }
+    ]
+  },
+  "199": {
+    "chave": "60cd52671222",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_dispatcher/dispatcher/rabbit_dispatcher.py",
+        "rotulo": null,
+        "lang": "python",
+        "regiao": 199
+      }
+    ]
+  },
+  "181": {
+    "chave": "736be07bee39",
+    "arquivos": [
+      {
+        "arquivo": "comum/sinais.py",
+        "regiao": "eventos_como_sinais",
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "186": {
+    "chave": "5671b9946970",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/emissao_ingressos/adaptadores/sinais.py",
+        "regiao": 186,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "187": {
+    "chave": "2c7786e233ba",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/emissao_ingressos/adaptadores/sinais.py",
+        "regiao": 187,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "194": {
+    "chave": "06f095889047",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_dispatcher/catalogo_por_sinal.txt",
+        "rotulo": null,
+        "lang": "text"
+      }
+    ]
+  },
+  "195": {
+    "chave": "ce69fdf367b2",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/signal_dispatcher/catalogo_por_aplicacao.txt",
+        "regiao": null,
+        "rotulo": null,
+        "lang": "text"
+      }
+    ]
+  },
+  "200": {
+    "chave": "ed1db85aeea0",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/emissao_ingressos/aplicacao/__init__.py",
+        "regiao": "emitir_ingressos",
+        "rotulo": "A Emissão de Ingressos usa o mesmo caso de uso dos outros estilos:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "comum/sinais.py",
+        "regiao": "eventos_como_sinais",
+        "rotulo": "e a porta Eventos emite o resultado como um sinal da sua natureza:",
+        "lang": "python"
+      }
+    ]
+  },
+  "201": {
+    "chave": "96d42ced95f4",
+    "arquivos": [
+      {
+        "arquivo": "comum/sinais.py",
+        "regiao": "comandos_como_sinais",
+        "rotulo": "Na Compra de Ingressos, a orquestração do núcleo envia o comando pela porta Comandos, que o emite como sinal:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/carrinho_compras/adaptadores/sinais.py",
+        "regiao": "sd_comando",
+        "rotulo": "O Carrinho de Compras, que declarou interesse nele, o executa:",
+        "lang": "python"
+      }
+    ]
+  },
+  "202": {
+    "chave": "7c8dbbc816a7",
+    "arquivos": [
+      {
+        "arquivo": "nosso_cinema/emissao_ingressos/aplicacao/__init__.py",
+        "regiao": "emitir_ingressos",
+        "rotulo": "A recusa é decidida no caso de uso, que publica a EmissaoRecusada com `kind: error`:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "comum/sinais.py",
+        "regiao": "eventos_como_sinais",
+        "rotulo": "e o adaptador a emite como Signal.error, para quem declarou interesse:",
+        "lang": "python"
+      }
+    ]
+  },
+  "203": {
+    "chave": "77891329ffbe",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/atendimento_cliente_agt/adaptadores/sinais.py",
+        "regiao": "sd_qa_atendimento",
+        "rotulo": "O agente de atendimento declara os seus sinais e trata a resposta:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/atendimento_cliente_agt/aplicacao/atender.py",
+        "regiao": "sd_atender",
+        "rotulo": "e faz a pergunta:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/recomendacao_filmes_agt/adaptadores/sinais.py",
+        "regiao": "sd_qa_recomendacao",
+        "rotulo": "O agente de recomendação, interessado na pergunta,",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/recomendacao_filmes_agt/aplicacao/recomendar.py",
+        "regiao": "sd_recomendar",
+        "rotulo": "responde com o mesmo correlationid:",
+        "lang": "python"
+      }
+    ]
+  },
+  "205": {
+    "chave": "fa87a3daedea",
+    "arquivos": [
+      {
+        "arquivo": "signal_driven/deteccao_fraudes_inf/aplicacao/alertar.py",
+        "regiao": "sd_alerta",
+        "rotulo": "A Detecção de Fraudes emite o alerta:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/compra_ingressos/adaptadores/sinais.py",
+        "regiao": "sd_alerta_compra",
+        "rotulo": "Cada interessado reage a seu modo, com os seus casos de uso. A Compra de Ingressos:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/carrinho_compras/adaptadores/sinais.py",
+        "regiao": "sd_alerta_carrinho",
+        "rotulo": "O Carrinho de Compras:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/emissao_ingressos/adaptadores/sinais.py",
+        "regiao": "sd_alerta_emissao",
+        "rotulo": "A Emissão de Ingressos:",
+        "lang": "python"
+      },
+      {
+        "arquivo": "signal_driven/atendimento_cliente_agt/adaptadores/sinais.py",
+        "regiao": "sd_alerta_atendimento",
+        "rotulo": "E o agente de atendimento:",
+        "lang": "python"
+      }
+    ]
+  },
+  "206": {
+    "chave": "72aec0e30361",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_processamento/adaptadores/estilos.py",
+        "regiao": 206,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "207": {
+    "chave": "87cb637e81d3",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_processamento/adaptadores/estilos.py",
+        "regiao": 207,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "208": {
+    "chave": "136ea7b8e22b",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_processamento/adaptadores/estilos.py",
+        "regiao": 208,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "209": {
+    "chave": "036d40b46359",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_processamento/adaptadores/estilos.py",
+        "regiao": 209,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "210": {
+    "chave": "20b4f15492c6",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_processamento/adaptadores/estilos.py",
+        "regiao": 210,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "211": {
+    "chave": "d4924ef118a4",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_processamento/adaptadores/estilos.py",
+        "regiao": 211,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "212": {
+    "chave": "6974216165cd",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_abstracao/adaptadores/estilos.py",
+        "regiao": 212,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "213": {
+    "chave": "ea4a4e620676",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_abstracao/adaptadores/estilos.py",
+        "regiao": 213,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "214": {
+    "chave": "78e52993d7b0",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_abstracao/adaptadores/estilos.py",
+        "regiao": 214,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "215": {
+    "chave": "c803bcf7aa59",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_abstracao/adaptadores/estilos.py",
+        "regiao": 215,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "216": {
+    "chave": "5c866b9b2565",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_abstracao/adaptadores/estilos.py",
+        "regiao": 216,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "217": {
+    "chave": "d0cadd16e957",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_abstracao/adaptadores/estilos.py",
+        "regiao": 217,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "218": {
+    "chave": "5da0d68f08fd",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_orquestracao/adaptadores/estilos.py",
+        "regiao": 218,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "219": {
+    "chave": "cdc1370a4317",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_orquestracao/adaptadores/estilos.py",
+        "regiao": 219,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "220": {
+    "chave": "989d6bfd9614",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_orquestracao/adaptadores/estilos.py",
+        "regiao": 220,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "221": {
+    "chave": "98066d37c1a4",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_orquestracao/adaptadores/estilos.py",
+        "regiao": 221,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "222": {
+    "chave": "7ba166d00655",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_orquestracao/adaptadores/estilos.py",
+        "regiao": 222,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "223": {
+    "chave": "efcaab320b38",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_orquestracao/adaptadores/estilos.py",
+        "regiao": 223,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "224": {
+    "chave": "66b38f043901",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_apresentacao/adaptadores/estilos.py",
+        "regiao": 224,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "225": {
+    "chave": "3f93944a6cb5",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_apresentacao/adaptadores/estilos.py",
+        "regiao": 225,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "226": {
+    "chave": "6d729cd6f5c7",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_apresentacao/adaptadores/estilos.py",
+        "regiao": 226,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/celula_de_apresentacao/aplicacao/checkout.py",
+        "regiao": "projection_checkout",
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "227": {
+    "chave": "6e394a01c6e4",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_apresentacao/adaptadores/estilos.py",
+        "regiao": 227,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "228": {
+    "chave": "2c02db933e23",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_apresentacao/adaptadores/estilos.py",
+        "regiao": 228,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/celula_de_apresentacao/aplicacao/checkout.py",
+        "regiao": "projection_checkout",
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "229": {
+    "chave": "94ba069f7f52",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_apresentacao/adaptadores/estilos.py",
+        "regiao": 229,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "230": {
+    "chave": "2ba6b2ab64d5",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_consulta/adaptadores/estilos.py",
+        "regiao": 230,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/celula_de_consulta/aplicacao/programacao.py",
+        "regiao": 230,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "231": {
+    "chave": "4e3519893a65",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_consulta/adaptadores/estilos.py",
+        "regiao": 231,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "232": {
+    "chave": "a1d1fcaea5cb",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_consulta/adaptadores/estilos.py",
+        "regiao": 232,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "233": {
+    "chave": "ffce52522e5e",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_consulta/adaptadores/estilos.py",
+        "regiao": 233,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "234": {
+    "chave": "f57d45575fc9",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_consulta/adaptadores/estilos.py",
+        "regiao": 234,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "235": {
+    "chave": "0a6d4fb6c616",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_ui/adaptadores/estilos.py",
+        "regiao": 235,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "236": {
+    "chave": "84f52e842045",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_ui/adaptadores/estilos.py",
+        "regiao": 236,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "237": {
+    "chave": "9048818bf8f3",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_ui/adaptadores/estilos.py",
+        "regiao": 237,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "238": {
+    "chave": "13ee8cc3553c",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_ui/adaptadores/estilos.py",
+        "regiao": 238,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "239": {
+    "chave": "2f8bf5de797e",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_parceiros/aplicacao/entregar.py",
+        "regiao": 239,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py",
+        "regiao": 239,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "240": {
+    "chave": "cfe615af73ab",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py",
+        "regiao": 240,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "241": {
+    "chave": "84d45fee098c",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py",
+        "regiao": 241,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "242": {
+    "chave": "ba69036d2d03",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py",
+        "regiao": 242,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "243": {
+    "chave": "75c269084ac1",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_fachada/adaptadores/estilos.py",
+        "regiao": 243,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/celula_de_fachada/aplicacao/api_parceiros.py",
+        "regiao": "fachada_criar",
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "244": {
+    "chave": "7499fbb42ba7",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_fachada/adaptadores/estilos.py",
+        "regiao": 244,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "245": {
+    "chave": "53cb56a16354",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_fachada/adaptadores/estilos.py",
+        "regiao": 245,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "246": {
+    "chave": "75b6fd058121",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_fachada/adaptadores/estilos.py",
+        "regiao": 246,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "247": {
+    "chave": "6775e274e4d2",
+    "arquivos": [
+      {
+        "arquivo": "cellular/celula_de_fachada/adaptadores/estilos.py",
+        "regiao": 247,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "248": {
+    "chave": "8e0d3bc08436",
+    "arquivos": [
+      {
+        "arquivo": "cellular/generative_cell/adaptadores/estilos.py",
+        "regiao": 248,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/generative_cell/aplicacao/atendimento.py",
+        "regiao": 248,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "249": {
+    "chave": "dd47ad6a82e0",
+    "arquivos": [
+      {
+        "arquivo": "cellular/generative_cell/adaptadores/estilos.py",
+        "regiao": 249,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "250": {
+    "chave": "92330824e686",
+    "arquivos": [
+      {
+        "arquivo": "cellular/generative_cell/adaptadores/estilos.py",
+        "regiao": 250,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/generative_cell/aplicacao/atendimento.py",
+        "regiao": 250,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "251": {
+    "chave": "59b5cd1d061a",
+    "arquivos": [
+      {
+        "arquivo": "cellular/generative_cell/adaptadores/estilos.py",
+        "regiao": 251,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "252": {
+    "chave": "f9b6bf26ac93",
+    "arquivos": [
+      {
+        "arquivo": "cellular/generative_cell/adaptadores/estilos.py",
+        "regiao": 252,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "253": {
+    "chave": "f6cd1b1ac8d7",
+    "arquivos": [
+      {
+        "arquivo": "cellular/generative_cell/adaptadores/sinais.py",
+        "regiao": 253,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "254": {
+    "chave": "e17326b6b2b1",
+    "arquivos": [
+      {
+        "arquivo": "cellular/inference_cell/adaptadores/estilos.py",
+        "regiao": 254,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/inference_cell/aplicacao/risco.py",
+        "regiao": "risco",
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "255": {
+    "chave": "1cccd99d0272",
+    "arquivos": [
+      {
+        "arquivo": "cellular/inference_cell/adaptadores/estilos.py",
+        "regiao": 255,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "256": {
+    "chave": "bd3ad014d849",
+    "arquivos": [
+      {
+        "arquivo": "cellular/inference_cell/adaptadores/estilos.py",
+        "regiao": 256,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "257": {
+    "chave": "d96622bf955e",
+    "arquivos": [
+      {
+        "arquivo": "cellular/inference_cell/adaptadores/estilos.py",
+        "regiao": 257,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "258": {
+    "chave": "7a0000337995",
+    "arquivos": [
+      {
+        "arquivo": "cellular/inference_cell/adaptadores/estilos.py",
+        "regiao": 258,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "259": {
+    "chave": "55d533b8e52f",
+    "arquivos": [
+      {
+        "arquivo": "cellular/inference_cell/adaptadores/estilos.py",
+        "regiao": 259,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "260": {
+    "chave": "836d1e08eddd",
+    "arquivos": [
+      {
+        "arquivo": "cellular/knowledge_cell/adaptadores/estilos.py",
+        "regiao": 260,
+        "rotulo": null,
+        "lang": "python"
+      },
+      {
+        "arquivo": "cellular/knowledge_cell/aplicacao/conhecimento.py",
+        "regiao": "conhecimento",
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "261": {
+    "chave": "6e0641fcf176",
+    "arquivos": [
+      {
+        "arquivo": "cellular/knowledge_cell/adaptadores/estilos.py",
+        "regiao": 261,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "262": {
+    "chave": "e253a63ec760",
+    "arquivos": [
+      {
+        "arquivo": "cellular/knowledge_cell/adaptadores/estilos.py",
+        "regiao": 262,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "263": {
+    "chave": "8c9fb72a6b7c",
+    "arquivos": [
+      {
+        "arquivo": "cellular/knowledge_cell/adaptadores/estilos.py",
+        "regiao": 263,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "264": {
+    "chave": "a1786c94e778",
+    "arquivos": [
+      {
+        "arquivo": "cellular/knowledge_cell/adaptadores/estilos.py",
+        "regiao": 264,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "266": {
+    "chave": "4170c3e8c393",
+    "arquivos": [
+      {
+        "arquivo": "cellular/information_cell/adaptadores/sinks.py",
+        "regiao": 266,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "267": {
+    "chave": "0aada7825519",
+    "arquivos": [
+      {
+        "arquivo": "cellular/information_cell/adaptadores/sinks.py",
+        "regiao": 267,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "269": {
+    "chave": "5af4060adab9",
+    "arquivos": [
+      {
+        "arquivo": "cellular/information_cell/dags/silver_compras.py",
+        "regiao": 269,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "271": {
+    "chave": "c28b4877e59f",
+    "arquivos": [
+      {
+        "arquivo": "cellular/information_cell/dags/vendas_sessao.py",
+        "regiao": 271,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "276": {
+    "chave": "73ef623923e7",
+    "arquivos": [
+      {
+        "arquivo": "cellular/information_cell/analise/sessoes_que_mais_faturaram.py",
+        "regiao": 276,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "277": {
+    "chave": "2d3a93759533",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/dados.py",
+        "regiao": 277,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "278": {
+    "chave": "b1edb4f0ab0b",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/dados.py",
+        "regiao": 278,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "280": {
+    "chave": "5d1e33195a29",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/request_driven.py",
+        "regiao": 280,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "281": {
+    "chave": "c517e4702e27",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/request_driven.py",
+        "regiao": 281,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "282": {
+    "chave": "f454fdf18131",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/request_driven.py",
+        "regiao": 282,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "283": {
+    "chave": "dcf267d43c67",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/request_driven.py",
+        "regiao": 283,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "284": {
+    "chave": "6d211d13ea50",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/request_driven.py",
+        "regiao": 284,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "285": {
+    "chave": "8cc834081e8e",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/request_driven.py",
+        "regiao": 285,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "286": {
+    "chave": "fab64dd42c87",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/request_driven.py",
+        "regiao": 286,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "287": {
+    "chave": "cfcc9267523d",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/event_driven.py",
+        "regiao": 287,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "288": {
+    "chave": "a8e5e099a51b",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/event_driven.py",
+        "regiao": 288,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "289": {
+    "chave": "4a7430563fb1",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/event_driven.py",
+        "regiao": 289,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "290": {
+    "chave": "ccef1086bb10",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/event_driven.py",
+        "regiao": 290,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "291": {
+    "chave": "99f19b3c7f5b",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/event_driven.py",
+        "regiao": 291,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "292": {
+    "chave": "9037a625cf8c",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/event_driven.py",
+        "regiao": 292,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "293": {
+    "chave": "efb6095ee137",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/command_driven.py",
+        "regiao": 293,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "294": {
+    "chave": "f56b2283cb96",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/command_driven.py",
+        "regiao": 294,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "295": {
+    "chave": "281f3446ba9d",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/command_driven.py",
+        "regiao": 295,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "296": {
+    "chave": "91c419a42ec7",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/command_driven.py",
+        "regiao": 296,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "297": {
+    "chave": "d901c88c1f5b",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/message_driven.py",
+        "regiao": 297,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "298": {
+    "chave": "0ea2f7e88393",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/message_driven.py",
+        "regiao": 298,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "299": {
+    "chave": "bd2f79fd7623",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/message_driven.py",
+        "regiao": 299,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "300": {
+    "chave": "542d02e0882d",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/message_driven.py",
+        "regiao": 300,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "301": {
+    "chave": "b9e54bef1d7d",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/message_driven.py",
+        "regiao": 301,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "302": {
+    "chave": "d97a11eabb70",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/message_driven.py",
+        "regiao": 302,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "303": {
+    "chave": "28170cc44b32",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/signal_driven.py",
+        "regiao": 303,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "304": {
+    "chave": "087de0ab42da",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/signal_driven.py",
+        "regiao": 304,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "305": {
+    "chave": "c1be06be9992",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/signal_driven.py",
+        "regiao": 305,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "306": {
+    "chave": "a485b11024e6",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/signal_driven.py",
+        "regiao": 306,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "307": {
+    "chave": "9c3f46efb9f8",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/signal_driven.py",
+        "regiao": 307,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "308": {
+    "chave": "8a011e707b7d",
+    "arquivos": [
+      {
+        "arquivo": "cellular/interacoes/signal_driven.py",
+        "regiao": 308,
+        "rotulo": null,
+        "lang": "python"
+      }
+    ]
+  }
+}

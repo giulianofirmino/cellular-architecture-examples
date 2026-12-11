@@ -1,0 +1,5 @@
+# Message-Driven
+aiokafka
+confluent-kafka   # Schema Registry
+fastavro
+motor

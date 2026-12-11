@@ -1,0 +1,5 @@
+# Command-Driven
+aio-pika
+esdbclient
+grpcio
+protobuf

@@ -1,0 +1,19 @@
+# [livro:mono_fronteiras]
+# importlinter.toml do monólito: as fronteiras entre os módulos, verificadas a cada build (import-linter)
+[tool.importlinter]
+root_package = "monolithic"
+
+[[tool.importlinter.contracts]]
+name = "Os módulos são independentes"
+type = "independence"                       # nenhum módulo importa outro diretamente
+modules = ["monolithic.compra_ingressos", "monolithic.gestao_filmes", "monolithic.emissao_ingressos"]
+ignore_imports = [                           # só a ACL conhece o outro contexto, pela sua API pública
+  "monolithic.compra_ingressos.adaptadores.saida.gestao_filmes -> monolithic.gestao_filmes.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "Cada módulo, em camadas"
+type = "layers"                              # o modelo não conhece a aplicação, nem a aplicação os adaptadores
+layers = ["adaptadores", "aplicacao", "modelo"]
+containers = ["monolithic.compra_ingressos", "monolithic.gestao_filmes", "monolithic.emissao_ingressos"]
+# [/livro:mono_fronteiras]

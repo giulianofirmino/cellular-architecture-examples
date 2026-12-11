@@ -1,0 +1,9 @@
+# Cellular
+-r ../signal_driven/requirements.txt   # a biblioteca signals
+aiokafka
+aio-pika
+esdbclient
+httpx
+pandas
+trino
+apache-airflow   # só para as DAGs da Information Cell

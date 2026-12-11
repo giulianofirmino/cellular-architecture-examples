@@ -1,0 +1,1 @@
+# Micro Frontends: o shell é servido pela mesma abstração HTTP; os microfrontends ficam em JS/TS

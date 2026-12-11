@@ -1,0 +1,9 @@
+{
+  "name": "nosso-cinema",
+  "private": true,
+  "dependencies": {
+    "@nossocinema/programacao-ui": "^3.2.0",
+    "@nossocinema/checkout-ui": "^5.0.1",
+    "react": "^18.3.1"
+  }
+}

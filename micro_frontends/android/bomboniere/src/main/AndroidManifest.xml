@@ -1,0 +1,6 @@
+<manifest xmlns:dist="http://schemas.android.com/apk/distribution">
+  <dist:module dist:title="@string/titulo_bomboniere">
+    <dist:delivery><dist:on-demand /></dist:delivery>   <!-- baixado sob demanda -->
+    <dist:fusing dist:include="true" />
+  </dist:module>
+</manifest>

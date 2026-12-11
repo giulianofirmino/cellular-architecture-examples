@@ -1,0 +1,19 @@
+// [livro:st_grpc_proto]
+syntax = "proto3";
+package nosso_cinema.streaming;
+
+service Sessoes {
+  rpc BuscarSessao (SessaoId) returns (Sessao);                       // Unary: uma pergunta, uma resposta
+  rpc AcompanharOcupacao (SessaoId) returns (stream Ocupacao);        // Server Streaming
+  rpc EnviarLeituras (stream LeituraCatraca) returns (Resumo);        // Client Streaming
+  rpc EscolherAssentos (stream Escolha) returns (stream MapaAssentos); // Bidirectional Streaming
+}
+
+message SessaoId       { string id = 1; }
+message Sessao         { string id = 1; string filme = 2; string inicio = 3; }
+message Ocupacao       { string sessao_id = 1; int32 livres = 2; int32 ocupados = 3; }
+message LeituraCatraca { string ingresso = 1; string catraca = 2; int64 momento = 3; }
+message Resumo         { int32 validos = 1; int32 recusados = 2; }
+message Escolha        { string sessao_id = 1; string assento = 2; bool segurar = 3; }
+message MapaAssentos   { string sessao_id = 1; repeated string ocupados = 2; }
+// [/livro:st_grpc_proto]

@@ -1,0 +1,14 @@
+# request_driven/bff/contratos/sessao.http
+GET /sessoes/s-42 HTTP/1.1
+Host: api.nossocinema.com.br
+If-None-Match: "v7"
+
+HTTP/1.1 200 OK
+ETag: "v8"
+Cache-Control: max-age=60
+Content-Type: application/json
+
+{"id": "s-42", "inicio": "2026-07-02T20:00:00Z", "sala": "sala-1", "preco": 3000,
+ "filme": {"id": "f-7", "titulo": "Planeta Areia"},
+ "_links": {"assentos": {"href": "/sessoes/s-42/assentos"},
+            "comprar":  {"href": "/compras", "method": "POST"}}}

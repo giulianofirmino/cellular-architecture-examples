@@ -1,0 +1,14 @@
+# request_driven/bff/contratos/sessoes.graphql
+# a tela de sessões pede só os campos que mostra; os resolvers do BFF buscam cada parte no seu dono
+query SessoesDoFilme($filmeId: ID!, $dia: Date!) {
+  filme(id: $filmeId) {                 # Gestão de Filmes
+    titulo
+    classificacao
+    sessoes(dia: $dia) {                # Gestão de Filmes
+      id
+      inicio
+      sala
+      assentosLivres                    # Emissão de Ingressos, em lote (DataLoader)
+    }
+  }
+}

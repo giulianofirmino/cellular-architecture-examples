@@ -1,0 +1,19 @@
+POST /graphql HTTP/1.1
+Host: bff-checkout
+Authorization: Bearer eyJhbGciOi...
+Content-Type: application/json
+X-Source: checkout-mfe
+X-Correlation-Id: c8f42b19
+Idempotency-Key: comprar-7d1e
+
+{
+  "operationName": "Comprar",
+  "query": "mutation Comprar($entrada: CompraInput!) { comprar(entrada: $entrada) { compra { id situacao } erros { codigo mensagem } } }",
+  "variables": { "entrada": { "sessaoId": "4512", "assentos": ["F7", "F8"] } }
+}
+
+HTTP/1.1 200 OK
+Content-Type: application/graphql-response+json
+
+{ "data": { "comprar": { "compra": null, "erros": [{ "codigo": "ASSENTO_OCUPADO", "mensagem": "F7 já foi vendido" }] } },
+  "extensions": { "correlationId": "c8f42b19" } }

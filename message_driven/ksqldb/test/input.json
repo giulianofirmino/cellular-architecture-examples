@@ -1,0 +1,9 @@
+{
+  "inputs": [
+    {
+      "topic": "filmes",
+      "key": 294,
+      "value": { "TITULO": "Die Hard::1988", "GENERO": "action" }
+    }
+  ]
+}

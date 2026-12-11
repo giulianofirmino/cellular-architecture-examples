@@ -1,0 +1,9 @@
+{
+  "outputs": [
+    {
+      "topic": "filmes_tratados",
+      "key": 294,
+      "value": { "TITULO": "Die Hard", "ANO": 1988, "GENERO": "action" }
+    }
+  ]
+}

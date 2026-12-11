@@ -1,0 +1,36 @@
+// Contratos gRPC entre os serviços do Nosso Cinema (Request-Driven).
+// Stubs Python: python -m grpc_tools.protoc -I proto --python_out=. --grpc_python_out=. proto/nosso_cinema.proto
+syntax = "proto3";
+package nosso_cinema;
+
+// [livro:17]
+service GestaoFilmes {
+  rpc ListarSessoes (ListarSessoesRequest) returns (ListarSessoesReply);
+}
+message ListarSessoesRequest { string filme_id = 1; string data = 2; }
+// [/livro:17]
+message Sessao { string id = 1; string filme_id = 2; string sala = 3; string inicio = 4; int64 preco = 5; }
+message ListarSessoesReply { repeated Sessao sessoes = 1; }
+
+service Compras {
+  rpc Criar (CriarCompraRequest) returns (CompraReply);
+}
+message CriarCompraRequest { string cliente_id = 1; string sessao_id = 2; repeated string assentos = 3; }
+message CompraReply { string id = 1; string situacao = 2; int64 valor = 3; }
+
+service Carrinho {
+  rpc AprovarPagamento (AprovarPagamentoRequest) returns (PagamentoReply);
+}
+message AprovarPagamentoRequest { string compra_id = 1; int64 valor = 2; string moeda = 3; }
+message PagamentoReply { string id = 1; string situacao = 2; }
+
+service Emissao {
+  rpc EmitirIngressos (EmitirIngressosRequest) returns (EmitirIngressosReply);
+}
+message EmitirIngressosRequest { string compra_id = 1; string sessao_id = 2; repeated string assentos = 3; }
+message EmitirIngressosReply { repeated string ingressos = 1; }
+
+service Sessoes {
+  rpc Buscar (BuscarSessaoRequest) returns (Sessao);
+}
+message BuscarSessaoRequest { string id = 1; }

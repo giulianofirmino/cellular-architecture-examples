@@ -1,0 +1,1 @@
+android { dynamicFeatures += setOf(":bomboniere") }

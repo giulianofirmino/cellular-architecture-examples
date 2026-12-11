@@ -1,0 +1,4 @@
+grpcio
+grpcio-tools     # gera streaming_pb2 a partir de proto/
+python-socketio
+aiomqtt

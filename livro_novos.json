@@ -1,0 +1,218 @@
+[
+ {
+  "ancora": "Mas algo curioso ocorreu ao longo dos anos, pois toda vez que era falado que EDA",
+  "desloc": 0,
+  "blocos": [
+   {
+    "p": "**Exemplo.** A Compra de Ingressos publica os seus eventos no canal de saída, pela porta Eventos dos casos de uso, sem saber quem vai ouvi-los:"
+   },
+   {
+    "arquivo": "comum/eventos.py",
+    "regiao": "eventos_no_kafka",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "Cada interessado assina o canal com o seu próprio grupo de consumidores e recebe todos os eventos, sem que um interfira no outro. A Emissão de Ingressos guarda a reserva de cada compra, de onde tirará a sessão e os assentos na emissão:"
+   },
+   {
+    "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/consumidores.py",
+    "regiao": "novo_pubsub_emissao",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "E a Notificação, que assina o mesmo canal com outro grupo, avisa o cliente. Um novo interessado entra da mesma forma, sem nenhuma mudança na Compra de Ingressos:"
+   },
+   {
+    "arquivo": "event_driven/notificacao/adaptadores/entrada/consumidor.py",
+    "regiao": "novo_pubsub_notificacao",
+    "rotulo": null,
+    "lang": "python"
+   }
+  ]
+ },
+ {
+  "ancora": "**Queue (point-to-point):**",
+  "desloc": 0,
+  "blocos": [
+   {
+    "p": "**Exemplo.** O mesmo evento pode trafegar em uma fila ou em um stream. Na fila do RabbitMQ, as instâncias da Emissão de Ingressos disputam as mensagens, e cada uma deixa de existir depois do `ack`:"
+   },
+   {
+    "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/outras.py",
+    "regiao": "novo_fila",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "No stream do Kafka, o evento continua no canal depois de lido. Uma aplicação que chega depois, como o Analytics, relê o histórico a partir do primeiro offset:"
+   },
+   {
+    "arquivo": "event_driven/analytics/stream_kafka.py",
+    "regiao": "novo_stream",
+    "rotulo": null,
+    "lang": "python"
+   }
+  ]
+ },
+ {
+  "ancora": "Microsserviços com database per service na arquitetura event-driven",
+  "desloc": 0,
+  "blocos": [
+   {
+    "p": "**Exemplo.** A Emissão de Ingressos precisa da sala e do horário da sessão. Em vez de consultar a Gestão de Filmes, mantém no próprio banco uma cópia alimentada pelos eventos. O consumidor, na camada de adaptadores de entrada:"
+   },
+   {
+    "arquivo": "event_driven/emissao_ingressos/adaptadores/entrada/outras.py",
+    "regiao": "novo_dbps",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "e a cópia, num adaptador de saída. A consulta é local, e a Emissão continua funcionando mesmo com a Gestão de Filmes fora do ar:"
+   },
+   {
+    "arquivo": "event_driven/emissao_ingressos/adaptadores/saida/sessoes.py",
+    "regiao": "novo_dbps",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "arquivo": "event_driven/emissao_ingressos/adaptadores/saida/sessoes.py",
+    "regiao": "novo_dbps_consulta",
+    "rotulo": null,
+    "lang": "python"
+   }
+  ]
+ },
+ {
+  "ancora": "Os eventos não chegam ao BFF pelo canal de saída de cada serviço: um padrão de e",
+  "desloc": 0,
+  "blocos": [
+   {
+    "p": "**Exemplo.** O BFF do site envia o comando por chamada síncrona e já grava a compra no seu modelo de leitura como `PROCESSANDO`. A interface acompanha a compra pelo BFF, que responde sem chamar nenhum serviço de domínio:"
+   },
+   {
+    "arquivo": "event_driven/bff/adaptadores/entrada/http.py",
+    "regiao": "novo_bff_comprar",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "arquivo": "event_driven/bff/aplicacao/acompanhar.py",
+    "regiao": "novo_bff_comprar",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "A Projection do BFF lê o `.inbound`, que recebe apenas os eventos de que a interface precisa, e o modelo de entrega diz como cada evento aparece na tela, com a hora da última atualização:"
+   },
+   {
+    "arquivo": "event_driven/bff/adaptadores/entrada/http.py",
+    "regiao": "novo_bff_projection",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "arquivo": "event_driven/bff/aplicacao/acompanhar.py",
+    "regiao": "novo_bff_projection",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "arquivo": "event_driven/bff/modelo/compra_na_tela.py",
+    "regiao": "novo_bff_projection",
+    "rotulo": null,
+    "lang": "python"
+   }
+  ]
+ },
+ {
+  "ancora": "Aqui a consolidação sai do BFF e vai para o VAS: ele consome os eventos de vário",
+  "desloc": 0,
+  "blocos": [
+   {
+    "p": "**Exemplo.** O VAS Meus Ingressos consome os eventos da Compra e da Emissão e mantém, por cliente, a lista de compras com os seus ingressos:"
+   },
+   {
+    "arquivo": "event_driven/meus_ingressos_vas/adaptadores/entrada/entradas.py",
+    "regiao": "novo_vas",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "arquivo": "event_driven/meus_ingressos_vas/aplicacao/consolidar.py",
+    "regiao": "novo_vas",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "arquivo": "event_driven/meus_ingressos_vas/adaptadores/saida/mongo.py",
+    "regiao": "novo_vas",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "Os BFFs do site e do aplicativo leem o agregado pronto e só o adaptam à sua interface:"
+   },
+   {
+    "arquivo": "event_driven/meus_ingressos_vas/adaptadores/entrada/entradas.py",
+    "regiao": "novo_vas_api",
+    "rotulo": null,
+    "lang": "python"
+   }
+  ]
+ },
+ {
+  "ancora": "**Um escritor por conjunto de dados.**",
+  "desloc": 1,
+  "blocos": [
+   {
+    "p": "**Exemplo.** A visão de ingressos reúne dados da Compra e da Emissão. Em vez de um Sink para cada fonte gravando o mesmo documento, um único escritor consome as duas, e cada evento atualiza apenas os campos da sua fonte. A versão de cada fonte impede que um evento antigo, reprocessado ou fora de ordem, faça o estado regredir:"
+   },
+   {
+    "arquivo": "event_driven/sink_de_ingressos/sinks.py",
+    "regiao": "novo_escritor_unico",
+    "rotulo": null,
+    "lang": "python"
+   }
+  ]
+ },
+ {
+  "ancora": "Embora produtores e consumidores sejam frequentemente apresentados como elemento",
+  "desloc": 0,
+  "blocos": [
+   {
+    "p": "**Exemplo.** O número de partições sai da vazão de cada consumidor. Com um pico de 24 mil compras por segundo no tópico, o cálculo fica assim:"
+   },
+   {
+    "arquivo": "event_driven/dimensionamento/particoes_por_consumidor.py",
+    "regiao": "novo_particoes",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "O tópico precisa de 120 partições por causa do Faturamento, embora o Analytics se baste com 5. E se o Faturamento chegar depois, quando o tópico já tiver sido criado com 6 partições, ele fica limitado a 6 instâncias e não acompanha o pico."
+   }
+  ]
+ },
+ {
+  "ancora": "Esse fenômeno cria uma tensão arquitetural importante: a escalabilidade da aplic",
+  "desloc": 0,
+  "blocos": [
+   {
+    "p": "**Exemplo.** Escalando a aplicação pelo Tópico C, com 32 instâncias em um mesmo grupo, a distribuição por faixas do Kafka (`RangeAssignor`) entrega as partições de cada tópico às primeiras instâncias:"
+   },
+   {
+    "arquivo": "event_driven/dimensionamento/instancias_por_topico.py",
+    "regiao": "novo_topicos",
+    "rotulo": null,
+    "lang": "python"
+   },
+   {
+    "p": "As quatro primeiras instâncias recebem os três tópicos, e metade delas recebe só o Tópico C. Se o Tópico B for o de maior carga, 16 instâncias ficam sobrecarregadas e 16 quase ociosas: a aplicação está bem dimensionada e mal balanceada ao mesmo tempo."
+   }
+  ]
+ }
+]

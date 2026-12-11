@@ -1,0 +1,11 @@
+{
+  "_id": "planeta-areia-2",
+  "titulo": "Planeta Areia: Parte Dois",
+  "classificacao": "14",
+  "duracaoMinutos": 166,
+  "generos": ["ficção científica", "aventura"],
+  "sessoes": [
+    {"id": "s-0412", "sala": "3", "inicio": "2026-11-21T20:00:00-03:00", "idioma": "legendado"},
+    {"id": "s-0413", "sala": "IMAX", "inicio": "2026-11-21T21:30:00-03:00", "idioma": "dublado"}
+  ]
+}
