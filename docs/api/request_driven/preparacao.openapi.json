@@ -1,0 +1,70 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Preparacao · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/preparacao`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/compras/{id}/confirmacao": {
+      "post": {
+        "summary": "inbound: uma API chamada por quem quer confirmar",
+        "description": "Código: `request_driven/preparacao/inbound_outbound.py`, linha 21 (`confirmar_compra`).",
+        "operationId": "confirmar_compra",
+        "tags": [
+          "preparacao/inbound_outbound.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

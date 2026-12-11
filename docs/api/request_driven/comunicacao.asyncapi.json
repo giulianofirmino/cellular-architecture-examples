@@ -1,0 +1,164 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Comunicacao · Request-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `request_driven/comunicacao`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "compra_ingressos_inbound": {
+      "address": "compra-ingressos.inbound",
+      "messages": {
+        "ConfirmarCompra": {
+          "$ref": "#/components/messages/ConfirmarCompra"
+        }
+      },
+      "description": "Canal de entrada: comandos e respostas para o contexto."
+    },
+    "compra_ingressos_outbound_checkout_7": {
+      "address": "compra-ingressos.outbound.checkout-7",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Canal de saída: o que o contexto publica."
+    }
+  },
+  "operations": {
+    "send_compra_ingressos_inbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/compra_ingressos_inbound"
+      },
+      "summary": "Publica em compra-ingressos.inbound",
+      "description": "Código: `request_driven/comunicacao/reply.py`, linha 19 (`publicar`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compra_ingressos_inbound/messages/ConfirmarCompra"
+        }
+      ]
+    },
+    "send_compra_ingressos_outbound_checkout_7": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/compra_ingressos_outbound_checkout_7"
+      },
+      "summary": "Publica em compra-ingressos.outbound.checkout-7",
+      "description": "Código: `request_driven/comunicacao/reply.py`, linha 10.",
+      "messages": [
+        {
+          "$ref": "#/channels/compra_ingressos_outbound_checkout_7/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "ConfirmarCompra": {
+        "name": "ConfirmarCompra",
+        "title": "ConfirmarCompra",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ConfirmarCompra"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

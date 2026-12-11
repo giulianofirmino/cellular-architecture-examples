@@ -1,0 +1,68 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Celula de notificacao ui · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular/celula_de_notificacao_ui`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/notificacoes": {
+      "post": {
+        "summary": "Notificar",
+        "description": "Código: `cellular/celula_de_notificacao_ui/adaptadores/estilos.py`, linha 39 (`notificar`).",
+        "operationId": "notificar",
+        "tags": [
+          "celula_de_notificacao_ui/adaptadores/estilos.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "compraId": {}
+                },
+                "required": [
+                  "compraId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificacoes/{compraId}": {
+      "get": {
+        "summary": "Abrir",
+        "description": "Código: `cellular/celula_de_notificacao_ui/adaptadores/estilos.py`, linha 19 (`abrir`).",
+        "operationId": "abrir",
+        "tags": [
+          "celula_de_notificacao_ui/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "compraId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

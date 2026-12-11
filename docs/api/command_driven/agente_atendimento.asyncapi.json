@@ -1,0 +1,107 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Agente atendimento · Command-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `command_driven/agente_atendimento`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "atendimento_inbound": {
+      "address": "atendimento.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Canal de entrada: comandos e respostas para o contexto."
+    }
+  },
+  "operations": {
+    "send_atendimento_inbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/atendimento_inbound"
+      },
+      "summary": "Publica em atendimento.inbound",
+      "description": "Código: `command_driven/agente_atendimento/agente.py`, linha 34.",
+      "messages": [
+        {
+          "$ref": "#/channels/atendimento_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "receive_atendimento_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/atendimento_inbound"
+      },
+      "summary": "Consome de atendimento.inbound",
+      "description": "Código: `command_driven/agente_atendimento/agente.py`, linha 49 (`consumir`).",
+      "messages": [
+        {
+          "$ref": "#/channels/atendimento_inbound/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

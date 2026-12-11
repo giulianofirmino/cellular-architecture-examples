@@ -1,0 +1,164 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Crew lancamento · Message-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `message_driven/crew_lancamento`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "lancamento_inbound": {
+      "address": "lancamento.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Canal de entrada: comandos e respostas para o contexto."
+    },
+    "lancamento_outbound": {
+      "address": "lancamento.outbound",
+      "messages": {
+        "RespostaPlanoLancamento": {
+          "$ref": "#/components/messages/RespostaPlanoLancamento"
+        }
+      },
+      "description": "Canal de saída: o que o contexto publica."
+    }
+  },
+  "operations": {
+    "receive_lancamento_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/lancamento_inbound"
+      },
+      "summary": "Consome de lancamento.inbound",
+      "description": "Código: `message_driven/crew_lancamento/processador.py`, linha 9 (`consumir`).",
+      "messages": [
+        {
+          "$ref": "#/channels/lancamento_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_lancamento_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/lancamento_outbound"
+      },
+      "summary": "Publica em lancamento.outbound",
+      "description": "Código: `message_driven/crew_lancamento/processador.py`, linha 15 (`publicar`).",
+      "messages": [
+        {
+          "$ref": "#/channels/lancamento_outbound/messages/RespostaPlanoLancamento"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "RespostaPlanoLancamento": {
+        "name": "RespostaPlanoLancamento",
+        "title": "RespostaPlanoLancamento",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "RespostaPlanoLancamento"
+            },
+            "kind": {
+              "type": "string",
+              "const": "answer"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

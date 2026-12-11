@@ -1,0 +1,138 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Orchestration control · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/orchestration_control`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/callbacks/{id}/{etapa}": {
+      "post": {
+        "summary": "cada serviço devolve o resultado aqui",
+        "description": "Código: `request_driven/orchestration_control/fluxos.py`, linha 41 (`ao_concluir`).",
+        "operationId": "ao_concluir",
+        "tags": [
+          "orchestration_control/fluxos.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "etapa",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ok": {}
+                },
+                "required": [
+                  "ok"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fluxos/compra": {
+      "post": {
+        "summary": "o BFF inicia o fluxo",
+        "description": "Código: `request_driven/orchestration_control/fluxos.py`, linha 33 (`iniciar`).",
+        "operationId": "iniciar",
+        "tags": [
+          "orchestration_control/fluxos.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fluxo": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fluxos/{id}": {
+      "get": {
+        "summary": "em que ponto está a compra",
+        "description": "Código: `request_driven/orchestration_control/fluxos.py`, linha 58 (`onde_esta`).",
+        "operationId": "onde_esta",
+        "tags": [
+          "orchestration_control/fluxos.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

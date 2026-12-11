@@ -1,0 +1,951 @@
+{
+  "arquiteturas": [
+    {
+      "id": "monolithic",
+      "nome": "Monolithic",
+      "descricao": "Monólito modular: os módulos do Nosso Cinema num único processo, ligados por ACL.",
+      "infra": [],
+      "aplicacoes": {
+        "compra_ingressos": {
+          "nome": "Compra ingressos",
+          "openapi": "api/monolithic/compra_ingressos.openapi.json",
+          "rotas": 4,
+          "executavel": true
+        }
+      }
+    },
+    {
+      "id": "microservice",
+      "nome": "Microservice",
+      "descricao": "Um serviço por contexto, cada um com o seu banco (database per service), Redis para bloqueios.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "redis"
+      ],
+      "aplicacoes": {
+        "gestao_filmes": {
+          "nome": "Gestao filmes",
+          "openapi": "api/microservice/gestao_filmes.openapi.json",
+          "rotas": 2,
+          "executavel": false
+        },
+        "transacoes": {
+          "nome": "Transacoes",
+          "openapi": "api/microservice/transacoes.openapi.json",
+          "rotas": 10,
+          "executavel": false
+        }
+      }
+    },
+    {
+      "id": "micro_frontends",
+      "nome": "Micro Frontends",
+      "descricao": "Shell e microfrontends; o shell usa a mesma abstração HTTP, os microfrontends ficam em react/.",
+      "infra": [],
+      "aplicacoes": {
+        "shell": {
+          "nome": "Shell",
+          "openapi": "api/micro_frontends/shell.openapi.json",
+          "rotas": 1,
+          "executavel": false
+        }
+      }
+    },
+    {
+      "id": "request_driven",
+      "nome": "Request-Driven",
+      "descricao": "Chamadas síncronas: REST, gRPC, GraphQL, callbacks, API Gateway e BFF.",
+      "infra": [
+        "postgres"
+      ],
+      "aplicacoes": {
+        "app_bff": {
+          "nome": "App BFF",
+          "openapi": "api/request_driven/app_bff.openapi.json",
+          "rotas": 1,
+          "executavel": false
+        },
+        "bff": {
+          "nome": "BFF",
+          "openapi": "api/request_driven/bff.openapi.json",
+          "rotas": 8,
+          "executavel": false
+        },
+        "carrinho_compras": {
+          "nome": "Carrinho compras",
+          "openapi": "api/request_driven/carrinho_compras.openapi.json",
+          "rotas": 3,
+          "executavel": false
+        },
+        "compra_ingressos": {
+          "nome": "Compra ingressos",
+          "openapi": "api/request_driven/compra_ingressos.openapi.json",
+          "rotas": 4,
+          "executavel": false
+        },
+        "comunicacao": {
+          "nome": "Comunicacao",
+          "openapi": "api/request_driven/comunicacao.openapi.json",
+          "rotas": 5,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Comunicacao",
+              "arquivo": "api/request_driven/comunicacao.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "consultas": {
+          "nome": "Consultas",
+          "openapi": "api/request_driven/consultas.openapi.json",
+          "rotas": 3,
+          "executavel": false
+        },
+        "meus_ingressos_vas": {
+          "nome": "Meus ingressos VAS",
+          "openapi": "api/request_driven/meus_ingressos_vas.openapi.json",
+          "rotas": 1,
+          "executavel": false
+        },
+        "orchestration_control": {
+          "nome": "Orchestration control",
+          "openapi": "api/request_driven/orchestration_control.openapi.json",
+          "rotas": 3,
+          "executavel": false
+        },
+        "preparacao": {
+          "nome": "Preparacao",
+          "openapi": "api/request_driven/preparacao.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Preparacao",
+              "arquivo": "api/request_driven/preparacao.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "rest_grpc": {
+          "nome": "Rest gRPC",
+          "openapi": "api/request_driven/rest_grpc.openapi.json",
+          "rotas": 1,
+          "executavel": false
+        },
+        "sessao_vas": {
+          "nome": "Sessao VAS",
+          "openapi": "api/request_driven/sessao_vas.openapi.json",
+          "rotas": 1,
+          "executavel": false
+        }
+      }
+    },
+    {
+      "id": "event_driven",
+      "nome": "Event-Driven",
+      "descricao": "Eventos no Kafka, Outbox, CDC, Event Sourcing no EventStoreDB e projeções no MongoDB.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "kafka",
+        "eventstoredb",
+        "rabbitmq"
+      ],
+      "aplicacoes": {
+        "agente_atendimento": {
+          "nome": "Agente atendimento",
+          "openapi": "api/event_driven/agente_atendimento.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Agente atendimento",
+              "arquivo": "api/event_driven/agente_atendimento.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "agente_trocas": {
+          "nome": "Agente trocas",
+          "asyncapi": [
+            {
+              "titulo": "Agente trocas",
+              "arquivo": "api/event_driven/agente_trocas.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "analytics": {
+          "nome": "Analytics",
+          "asyncapi": [
+            {
+              "titulo": "Analytics",
+              "arquivo": "api/event_driven/analytics.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "antipadroes": {
+          "nome": "Antipadroes",
+          "asyncapi": [
+            {
+              "titulo": "Antipadroes",
+              "arquivo": "api/event_driven/antipadroes.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "bff": {
+          "nome": "BFF",
+          "openapi": "api/event_driven/bff.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "BFF",
+              "arquivo": "api/event_driven/bff.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "compositor_compras": {
+          "nome": "Compositor compras",
+          "asyncapi": [
+            {
+              "titulo": "Compositor compras",
+              "arquivo": "api/event_driven/compositor_compras.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "compra_ingressos": {
+          "nome": "Compra ingressos",
+          "asyncapi": [
+            {
+              "titulo": "Compra ingressos",
+              "arquivo": "api/event_driven/compra_ingressos.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        },
+        "emissao_ingressos": {
+          "nome": "Emissao ingressos",
+          "asyncapi": [
+            {
+              "titulo": "Emissao ingressos",
+              "arquivo": "api/event_driven/emissao_ingressos.asyncapi.json",
+              "canais": 7
+            }
+          ]
+        },
+        "meus_ingressos_vas": {
+          "nome": "Meus ingressos VAS",
+          "openapi": "api/event_driven/meus_ingressos_vas.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Meus ingressos VAS",
+              "arquivo": "api/event_driven/meus_ingressos_vas.asyncapi.json",
+              "canais": 4
+            }
+          ]
+        },
+        "notificacao": {
+          "nome": "Notificacao",
+          "asyncapi": [
+            {
+              "titulo": "Notificacao",
+              "arquivo": "api/event_driven/notificacao.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "ocupacao_sessoes": {
+          "nome": "Ocupacao sessoes",
+          "asyncapi": [
+            {
+              "titulo": "Ocupacao sessoes",
+              "arquivo": "api/event_driven/ocupacao_sessoes.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "re_executor_emissao": {
+          "nome": "Re executor emissao",
+          "asyncapi": [
+            {
+              "titulo": "Re executor emissao",
+              "arquivo": "api/event_driven/re_executor_emissao.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "servidor_a2a": {
+          "nome": "Servidor A2A",
+          "asyncapi": [
+            {
+              "titulo": "Servidor A2A",
+              "arquivo": "api/event_driven/servidor_a2a.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "servidor_mcp": {
+          "nome": "Servidor MCP",
+          "openapi": "api/event_driven/servidor_mcp.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Servidor MCP",
+              "arquivo": "api/event_driven/servidor_mcp.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "sink_de_ingressos": {
+          "nome": "Sink de ingressos",
+          "asyncapi": [
+            {
+              "titulo": "Sink de ingressos",
+              "arquivo": "api/event_driven/sink_de_ingressos.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "subscriber_emissao_ingressos": {
+          "nome": "Subscriber emissao ingressos",
+          "asyncapi": [
+            {
+              "titulo": "Subscriber emissao ingressos",
+              "arquivo": "api/event_driven/subscriber_emissao_ingressos.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "command_driven",
+      "nome": "Command-Driven",
+      "descricao": "Comandos endereçados a quem executa (Actor Model), com EventStoreDB e RabbitMQ.",
+      "infra": [
+        "postgres",
+        "eventstoredb",
+        "rabbitmq"
+      ],
+      "aplicacoes": {
+        "agente_atendimento": {
+          "nome": "Agente atendimento",
+          "asyncapi": [
+            {
+              "titulo": "Agente atendimento",
+              "arquivo": "api/command_driven/agente_atendimento.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "carrinho_compras": {
+          "nome": "Carrinho compras",
+          "asyncapi": [
+            {
+              "titulo": "Carrinho compras",
+              "arquivo": "api/command_driven/carrinho_compras.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "checkout_bff": {
+          "nome": "Checkout BFF",
+          "openapi": "api/command_driven/checkout_bff.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Checkout BFF",
+              "arquivo": "api/command_driven/checkout_bff.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "compra_ingressos": {
+          "nome": "Compra ingressos",
+          "asyncapi": [
+            {
+              "titulo": "Compra ingressos",
+              "arquivo": "api/command_driven/compra_ingressos.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "meus_ingressos_vas": {
+          "nome": "Meus ingressos VAS",
+          "openapi": "api/command_driven/meus_ingressos_vas.openapi.json",
+          "rotas": 5,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Meus ingressos VAS",
+              "arquivo": "api/command_driven/meus_ingressos_vas.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "re_executor_pagamentos": {
+          "nome": "Re executor pagamentos",
+          "asyncapi": [
+            {
+              "titulo": "Re executor pagamentos",
+              "arquivo": "api/command_driven/re_executor_pagamentos.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "roteador_comandos": {
+          "nome": "Roteador comandos",
+          "asyncapi": [
+            {
+              "titulo": "Roteador comandos",
+              "arquivo": "api/command_driven/roteador_comandos.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "servidor_a2a": {
+          "nome": "Servidor A2A",
+          "openapi": "api/command_driven/servidor_a2a.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Servidor A2A",
+              "arquivo": "api/command_driven/servidor_a2a.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "servidor_mcp": {
+          "nome": "Servidor MCP",
+          "openapi": "api/command_driven/servidor_mcp.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Servidor MCP",
+              "arquivo": "api/command_driven/servidor_mcp.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "subscriber_pagamentos": {
+          "nome": "Subscriber pagamentos",
+          "asyncapi": [
+            {
+              "titulo": "Subscriber pagamentos",
+              "arquivo": "api/command_driven/subscriber_pagamentos.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "message_driven",
+      "nome": "Message-Driven",
+      "descricao": "Fluxos reativos de mensagens no Kafka: router, splitter, enricher, translator, ksqlDB e Schema Registry.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "kafka",
+        "schema-registry"
+      ],
+      "aplicacoes": {
+        "agente_atendimento": {
+          "nome": "Agente atendimento",
+          "asyncapi": [
+            {
+              "titulo": "Agente atendimento",
+              "arquivo": "api/message_driven/agente_atendimento.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "compra_ingressos": {
+          "nome": "Compra ingressos",
+          "asyncapi": [
+            {
+              "titulo": "Compra ingressos",
+              "arquivo": "api/message_driven/compra_ingressos.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "crew_lancamento": {
+          "nome": "Crew lancamento",
+          "asyncapi": [
+            {
+              "titulo": "Crew lancamento",
+              "arquivo": "api/message_driven/crew_lancamento.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "emissao_ingressos": {
+          "nome": "Emissao ingressos",
+          "asyncapi": [
+            {
+              "titulo": "Emissao ingressos",
+              "arquivo": "api/message_driven/emissao_ingressos.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "router_compras": {
+          "nome": "Router compras",
+          "asyncapi": [
+            {
+              "titulo": "Router compras",
+              "arquivo": "api/message_driven/router_compras.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        },
+        "servidor_a2a": {
+          "nome": "Servidor A2A",
+          "asyncapi": [
+            {
+              "titulo": "Servidor A2A",
+              "arquivo": "api/message_driven/servidor_a2a.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "servidor_mcp": {
+          "nome": "Servidor MCP",
+          "asyncapi": [
+            {
+              "titulo": "Servidor MCP",
+              "arquivo": "api/message_driven/servidor_mcp.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "topologia": {
+          "nome": "Topologia",
+          "asyncapi": [
+            {
+              "titulo": "Topologia",
+              "arquivo": "api/message_driven/topologia.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "signal_driven",
+      "nome": "Signal-Driven",
+      "descricao": "Células que se comunicam por sinais no Signal Stream (Signal Registry, Subscribers e Supervisor).",
+      "infra": [
+        "nats",
+        "kafka",
+        "rabbitmq",
+        "mongo"
+      ],
+      "aplicacoes": {
+        "atendimento_cliente_agt": {
+          "nome": "Atendimento cliente AGT",
+          "asyncapi": [
+            {
+              "titulo": "atendimento-cliente",
+              "arquivo": "api/signal_driven/atendimento_cliente_agt.atendimento-cliente.asyncapi.json",
+              "sinais": 2
+            }
+          ]
+        },
+        "carrinho_compras": {
+          "nome": "Carrinho compras",
+          "asyncapi": [
+            {
+              "titulo": "carrinho-compras",
+              "arquivo": "api/signal_driven/carrinho_compras.carrinho-compras.asyncapi.json",
+              "sinais": 7
+            }
+          ]
+        },
+        "compra_ingressos": {
+          "nome": "Compra ingressos",
+          "asyncapi": [
+            {
+              "titulo": "compra-ingressos",
+              "arquivo": "api/signal_driven/compra_ingressos.compra-ingressos.asyncapi.json",
+              "sinais": 17
+            }
+          ]
+        },
+        "emissao_ingressos": {
+          "nome": "Emissao ingressos",
+          "asyncapi": [
+            {
+              "titulo": "emissao-ingressos",
+              "arquivo": "api/signal_driven/emissao_ingressos.emissao-ingressos.asyncapi.json",
+              "sinais": 6
+            }
+          ]
+        },
+        "gestao_filmes": {
+          "nome": "Gestao filmes",
+          "asyncapi": [
+            {
+              "titulo": "gestao-filmes",
+              "arquivo": "api/signal_driven/gestao_filmes.gestao-filmes.asyncapi.json",
+              "sinais": 5
+            }
+          ]
+        },
+        "meus_ingressos_vas": {
+          "nome": "Meus ingressos VAS",
+          "asyncapi": [
+            {
+              "titulo": "consulta-compras",
+              "arquivo": "api/signal_driven/meus_ingressos_vas.consulta-compras.asyncapi.json",
+              "sinais": 12
+            }
+          ]
+        },
+        "nats_jetstream": {
+          "nome": "Nats jetstream",
+          "asyncapi": [
+            {
+              "titulo": "Nats jetstream",
+              "arquivo": "api/signal_driven/nats_jetstream.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "ocupacao_sessoes_vas": {
+          "nome": "Ocupacao sessoes VAS",
+          "asyncapi": [
+            {
+              "titulo": "ocupacao-sessoes",
+              "arquivo": "api/signal_driven/ocupacao_sessoes_vas.ocupacao-sessoes.asyncapi.json",
+              "sinais": 5
+            }
+          ]
+        },
+        "servidor_a2a": {
+          "nome": "Servidor A2A",
+          "asyncapi": [
+            {
+              "titulo": "a2a-publico",
+              "arquivo": "api/signal_driven/servidor_a2a.a2a-publico.asyncapi.json",
+              "sinais": 2
+            }
+          ]
+        },
+        "servidor_mcp": {
+          "nome": "Servidor MCP",
+          "asyncapi": [
+            {
+              "titulo": "mcp-publico",
+              "arquivo": "api/signal_driven/servidor_mcp.mcp-publico.asyncapi.json",
+              "sinais": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cellular",
+      "nome": "Cellular",
+      "descricao": "Os tipos de célula (Domain, Delivery, Value Added, Agentic, Intelligence, Information) e os estilos de comunicação.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "kafka",
+        "eventstoredb",
+        "nats"
+      ],
+      "aplicacoes": {
+        "celula_de_abstracao": {
+          "nome": "Celula de abstracao",
+          "openapi": "api/cellular/celula_de_abstracao.openapi.json",
+          "rotas": 3,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de abstracao",
+              "arquivo": "api/cellular/celula_de_abstracao.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "celula_de_apresentacao": {
+          "nome": "Celula de apresentacao",
+          "openapi": "api/cellular/celula_de_apresentacao.openapi.json",
+          "rotas": 4,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de apresentacao",
+              "arquivo": "api/cellular/celula_de_apresentacao.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "celula_de_consulta": {
+          "nome": "Celula de consulta",
+          "openapi": "api/cellular/celula_de_consulta.openapi.json",
+          "rotas": 4,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de consulta",
+              "arquivo": "api/cellular/celula_de_consulta.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "celula_de_fachada": {
+          "nome": "Celula de fachada",
+          "openapi": "api/cellular/celula_de_fachada.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de fachada",
+              "arquivo": "api/cellular/celula_de_fachada.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        },
+        "celula_de_notificacao_parceiros": {
+          "nome": "Celula de notificacao parceiros",
+          "openapi": "api/cellular/celula_de_notificacao_parceiros.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de notificacao parceiros",
+              "arquivo": "api/cellular/celula_de_notificacao_parceiros.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "celula_de_notificacao_ui": {
+          "nome": "Celula de notificacao ui",
+          "openapi": "api/cellular/celula_de_notificacao_ui.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de notificacao ui",
+              "arquivo": "api/cellular/celula_de_notificacao_ui.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "celula_de_orquestracao": {
+          "nome": "Celula de orquestracao",
+          "openapi": "api/cellular/celula_de_orquestracao.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de orquestracao",
+              "arquivo": "api/cellular/celula_de_orquestracao.asyncapi.json",
+              "canais": 5
+            }
+          ]
+        },
+        "celula_de_processamento": {
+          "nome": "Celula de processamento",
+          "openapi": "api/cellular/celula_de_processamento.openapi.json",
+          "rotas": 3,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Celula de processamento",
+              "arquivo": "api/cellular/celula_de_processamento.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        },
+        "generative_cell": {
+          "nome": "Generative cell",
+          "openapi": "api/cellular/generative_cell.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Generative cell",
+              "arquivo": "api/cellular/generative_cell.asyncapi.json",
+              "canais": 4
+            }
+          ]
+        },
+        "inference_cell": {
+          "nome": "Inference cell",
+          "openapi": "api/cellular/inference_cell.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Inference cell",
+              "arquivo": "api/cellular/inference_cell.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        },
+        "information_cell": {
+          "nome": "Information cell",
+          "asyncapi": [
+            {
+              "titulo": "Information cell",
+              "arquivo": "api/cellular/information_cell.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        },
+        "interacoes": {
+          "nome": "Interacoes",
+          "openapi": "api/cellular/interacoes.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Interacoes",
+              "arquivo": "api/cellular/interacoes.asyncapi.json",
+              "canais": 10
+            }
+          ]
+        },
+        "knowledge_cell": {
+          "nome": "Knowledge cell",
+          "openapi": "api/cellular/knowledge_cell.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Knowledge cell",
+              "arquivo": "api/cellular/knowledge_cell.asyncapi.json",
+              "canais": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "agentic",
+      "nome": "Agentic",
+      "descricao": "Arquiteturas agênticas com LangChain, LangGraph, CrewAI, AutoGen e LlamaIndex: RAG, supervisor, handoff, crew, MCP e A2A.",
+      "infra": [
+        "postgres"
+      ],
+      "aplicacoes": {
+        "adaptacao": {
+          "nome": "Adaptacao",
+          "openapi": "api/agentic/adaptacao.openapi.json",
+          "rotas": 2,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Adaptacao",
+              "arquivo": "api/agentic/adaptacao.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "conhecimento": {
+          "nome": "Conhecimento",
+          "openapi": "api/agentic/conhecimento.openapi.json",
+          "rotas": 1,
+          "executavel": false,
+          "asyncapi": [
+            {
+              "titulo": "Conhecimento",
+              "arquivo": "api/agentic/conhecimento.asyncapi.json",
+              "canais": 2
+            }
+          ]
+        },
+        "multi": {
+          "nome": "Multi",
+          "openapi": "api/agentic/multi.openapi.json",
+          "rotas": 6,
+          "executavel": false
+        },
+        "protocolos": {
+          "nome": "Protocolos",
+          "openapi": "api/agentic/protocolos.openapi.json",
+          "rotas": 2,
+          "executavel": false
+        },
+        "single": {
+          "nome": "Single",
+          "asyncapi": [
+            {
+              "titulo": "Single",
+              "arquivo": "api/agentic/single.asyncapi.json",
+              "canais": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "nome": "Streaming",
+      "descricao": "Streaming para web e mobile: gRPC streaming, Socket.IO e MQTT.",
+      "infra": [
+        "mosquitto"
+      ],
+      "aplicacoes": {
+        "polling": {
+          "nome": "Polling",
+          "openapi": "api/streaming/polling.openapi.json",
+          "rotas": 1,
+          "executavel": false
+        },
+        "sse": {
+          "nome": "SSE",
+          "openapi": "api/streaming/sse.openapi.json",
+          "rotas": 1,
+          "executavel": false
+        }
+      }
+    },
+    {
+      "id": "legacy_modernization",
+      "nome": "Legacy Modernization",
+      "descricao": "LeMoM na bilheteria legada: rotas do BFF, sagas e VAS na modernização.",
+      "infra": [],
+      "aplicacoes": {}
+    }
+  ],
+  "grpc": [
+    {
+      "arquivo": "request_driven/proto/nosso_cinema.proto",
+      "json": "api/grpc/nosso_cinema.json",
+      "markdown": "api/grpc/nosso_cinema.md",
+      "servicos": [
+        "GestaoFilmes",
+        "Compras",
+        "Carrinho",
+        "Emissao",
+        "Sessoes"
+      ]
+    },
+    {
+      "arquivo": "streaming/proto/streaming.proto",
+      "json": "api/grpc/streaming.json",
+      "markdown": "api/grpc/streaming.md",
+      "servicos": [
+        "Sessoes"
+      ]
+    }
+  ]
+}

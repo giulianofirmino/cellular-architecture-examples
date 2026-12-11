@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nosso Cinema · APIs dos exemplos do Cellular Architecture</title>
+<link rel="stylesheet" href="/vendor/swagger/swagger-ui.css">
+<link rel="stylesheet" href="/vendor/asyncapi/default.min.css">
+<style>
+  :root { --fundo:#f6f7f9; --papel:#fff; --tinta:#17202a; --tinta2:#5b6673; --linha:#e3e7ec; --acento:#17695f; --acento2:#e1efec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fundo); }
+  header { display:flex; align-items:center; gap:14px; padding:12px 20px; background:var(--tinta); color:#fff; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header span { color:#b7c2cc; font-size:13px; }
+  .grade { display:grid; grid-template-columns:300px 1fr; min-height:calc(100vh - 48px); }
+  nav { background:var(--papel); border-right:1px solid var(--linha); padding:12px 0; overflow:auto; max-height:calc(100vh - 48px); position:sticky; top:48px; }
+  nav input { margin:0 12px 10px; width:calc(100% - 24px); padding:7px 10px; border:1px solid var(--linha); border-radius:6px; font:inherit; }
+  nav details { border-top:1px solid var(--linha); }
+  nav summary { cursor:pointer; padding:9px 16px; font-weight:600; list-style:none; display:flex; justify-content:space-between; }
+  nav summary small { color:var(--tinta2); font-weight:400; }
+  nav ul { list-style:none; margin:0 0 8px; padding:0; }
+  nav li { padding:4px 16px 4px 26px; }
+  nav li .app { font-size:14px; }
+  nav li a { display:inline-block; margin:2px 6px 0 0; font-size:12px; padding:1px 7px; border-radius:10px; text-decoration:none; border:1px solid var(--linha); color:var(--tinta2); }
+  nav li a:hover, nav li a.ativo { background:var(--acento2); border-color:var(--acento); color:var(--acento); }
+  .roda { font-size:11px; color:#fff; background:var(--acento); border-radius:8px; padding:0 6px; margin-left:4px; }
+  main { padding:0 0 40px; min-width:0; }
+  .boas-vindas { max-width:860px; padding:28px 32px; }
+  .boas-vindas h2 { margin-top:0; }
+  .boas-vindas code, .grpc code { background:#eef1f4; padding:1px 5px; border-radius:4px; font-size:13px; }
+  .boas-vindas table, .grpc table { border-collapse:collapse; width:100%; margin:10px 0 20px; font-size:14px; background:var(--papel); }
+  .boas-vindas th, .boas-vindas td, .grpc th, .grpc td { border:1px solid var(--linha); padding:6px 9px; text-align:left; vertical-align:top; }
+  .aviso { margin:16px 32px 0; padding:10px 14px; background:#fff8e6; border:1px solid #f0d58c; border-radius:6px; font-size:14px; }
+  .grpc { padding:24px 32px; max-width:1000px; }
+  #asyncapi { padding:0 12px; }
+</style>
+</head>
+<body>
+<header><h1>Nosso Cinema · APIs dos exemplos</h1><span>OpenAPI, AsyncAPI e gRPC de cada aplicação, gerados do código</span></header>
+<div class="grade">
+  <nav>
+    <input id="filtro" placeholder="Filtrar aplicações..." autocomplete="off">
+    <div id="menu"></div>
+  </nav>
+  <main>
+    <div id="aviso"></div>
+    <div id="conteudo"></div>
+  </main>
+</div>
+<script src="/vendor/swagger/swagger-ui-bundle.js"></script>
+<script src="/vendor/asyncapi/standalone.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let indice;
+
+async function iniciar() {
+  indice = await (await fetch('api/indice.json', {cache: 'no-store'})).json();
+  desenharMenu();
+  window.addEventListener('hashchange', abrir);
+  $('#filtro').addEventListener('input', desenharMenu);
+  abrir();
+}
+
+function desenharMenu() {
+  const termo = $('#filtro').value.toLowerCase();
+  const partes = indice.arquiteturas.map(arq => {
+    const apps = Object.entries(arq.aplicacoes).filter(([id, a]) =>
+      !termo || (arq.nome + ' ' + id + ' ' + a.nome).toLowerCase().includes(termo));
+    if (!apps.length) return '';
+    const itens = apps.map(([id, a]) => {
+      const links = [];
+      if (a.openapi) links.push(`<a href="#${arq.id}/${id}/openapi">HTTP · ${a.rotas}</a>`);
+      (a.asyncapi || []).forEach((d, i) => links.push(`<a href="#${arq.id}/${id}/asyncapi/${i}">${(a.asyncapi.length > 1 ? esc(d.titulo) + ' · ' : '')}${d.sinais !== undefined ? 'Sinais' : 'Mensagens'}</a>`));
+      return `<li><div class="app">${esc(a.nome)}${a.executavel ? '<span class="roda">roda</span>' : ''}</div>${links.join('')}</li>`;
+    }).join('');
+    return `<details ${termo || location.hash.startsWith('#' + arq.id) ? 'open' : ''}><summary>${esc(arq.nome)} <small>${apps.length}</small></summary><ul>${itens}</ul></details>`;
+  }).join('');
+  const grpc = indice.grpc.map((g, i) => `<li><div class="app">${esc(g.arquivo)}</div><a href="#grpc/${i}">gRPC · ${g.servicos.length} serviços</a></li>`).join('');
+  $('#menu').innerHTML = partes + `<details ${location.hash.startsWith('#grpc') ? 'open' : ''}><summary>gRPC <small>${indice.grpc.length}</small></summary><ul>${grpc}</ul></details>`;
+  marcarAtivo();
+}
+
+function marcarAtivo() {
+  document.querySelectorAll('nav li a').forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === location.hash));
+}
+
+function inicio(arqId) {
+  const arqs = arqId ? indice.arquiteturas.filter(a => a.id === arqId) : indice.arquiteturas;
+  const linhas = arqs.map(a => `<tr><td><b>${esc(a.nome)}</b><br><small>${esc(a.descricao)}</small></td>
+    <td>${a.infra.length ? a.infra.map(esc).join(', ') : 'em memória'}</td>
+    <td><code>python cinema.py subir ${a.id}</code></td><td>${Object.keys(a.aplicacoes).length}</td></tr>`).join('');
+  $('#conteudo').innerHTML = `<div class="boas-vindas">
+    <h2>${arqId ? esc(arqs[0].nome) : 'Escolha uma aplicação no menu'}</h2>
+    <p>Cada aplicação dos exemplos tem aqui o seu contrato: as rotas HTTP (OpenAPI, no Swagger UI), os canais de mensagens
+    e sinais (AsyncAPI) e os serviços gRPC. Cada operação aponta o arquivo e a linha de onde saiu, para você ir direto ao código.</p>
+    <p>As aplicações marcadas com <span class="roda">roda</span> já sobem no laboratório: no Swagger UI, o <b>Try it out</b> chama
+    a API de verdade em <code>http://localhost:8000</code>.</p>
+    <table><tr><th>Arquitetura</th><th>Infraestrutura</th><th>Subir</th><th>Aplicações</th></tr>${linhas}</table>
+    <p>Depois de mudar o código, regere as docs com <code>python cinema.py docs</code> e recarregue esta página.</p></div>`;
+}
+
+async function abrir() {
+  marcarAtivo();
+  $('#aviso').innerHTML = '';
+  const [alvo, app, tipo, n] = location.hash.slice(1).split('/');
+  if (!alvo) return inicio();
+  if (alvo === 'grpc') return grpc(indice.grpc[+app]);
+  const arq = indice.arquiteturas.find(a => a.id === alvo);
+  if (!arq) return inicio();
+  if (!app) return inicio(arq.id);
+  const a = arq.aplicacoes[app];
+  if (!a) return inicio(arq.id);
+  if (tipo === 'openapi') {
+    if (!a.executavel) $('#aviso').innerHTML = `<div class="aviso">Esta aplicação ainda não roda como serviço no laboratório: a página mostra o contrato e o arquivo de cada rota; o <b>Try it out</b> fica desligado.</div>`;
+    $('#conteudo').innerHTML = '<div id="swagger"></div>';
+    SwaggerUIBundle({ url: a.openapi, dom_id: '#swagger', deepLinking: false, docExpansion: 'list',
+      supportedSubmitMethods: a.executavel ? ['get','post','put','patch','delete'] : [] });
+  } else if (tipo === 'asyncapi') {
+    const doc = a.asyncapi[+n || 0];
+    $('#conteudo').innerHTML = '<div id="asyncapi"></div>';
+    const schema = await (await fetch(doc.arquivo, {cache: 'no-store'})).json();
+    AsyncApiStandalone.render({ schema, config: { show: { sidebar: true, errors: true }, sidebar: { showOperations: 'byOperationsTags' } } },
+      document.getElementById('asyncapi'));
+  } else {
+    inicio(arq.id);
+  }
+}
+
+async function grpc(g) {
+  if (!g) return inicio();
+  const p = await (await fetch(g.json, {cache: 'no-store'})).json();
+  const servicos = p.servicos.map(s => `<h3>Serviço ${esc(s.nome)}</h3>${s.descricao ? `<p>${esc(s.descricao)}</p>` : ''}
+    <table><tr><th>RPC</th><th>Entrada</th><th>Saída</th><th>Descrição</th></tr>${s.rpcs.map(r =>
+      `<tr><td><code>${esc(r.nome)}</code></td><td><code>${r.entrada_stream ? 'stream ' : ''}${esc(r.entrada)}</code></td>
+       <td><code>${r.saida_stream ? 'stream ' : ''}${esc(r.saida)}</code></td><td>${esc(r.descricao)}</td></tr>`).join('')}</table>`).join('');
+  const mensagens = p.mensagens.map(m => `<h4 id="msg-${esc(m.nome)}">${esc(m.nome)}</h4>${m.descricao ? `<p>${esc(m.descricao)}</p>` : ''}
+    <table><tr><th>Campo</th><th>Tipo</th><th>Nº</th><th>Descrição</th></tr>${m.campos.map(c =>
+      `<tr><td><code>${esc(c.nome)}</code></td><td><code>${esc(c.tipo)}</code></td><td>${c.numero}</td><td>${esc(c.descricao)}</td></tr>`).join('')}</table>`).join('');
+  $('#conteudo').innerHTML = `<div class="grpc"><h2>gRPC · <code>${esc(p.arquivo)}</code></h2>
+    <p>Pacote <code>${esc(p.pacote)}</code>. Para chamar um serviço que está no ar, use o grpcurl ou o Postman com este arquivo .proto.
+    No laboratório, os stubs Python são gerados em <code>.gerado/</code> ao subir.</p>${servicos}<h3>Mensagens</h3>${mensagens}</div>`;
+}
+
+iniciar().catch(e => { $('#conteudo').innerHTML = `<div class="aviso">Não consegui ler api/indice.json: ${esc(e)}. Rode <code>python cinema.py docs</code>.</div>`; });
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Atendimento cliente · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `atendimento-cliente` do grupo Atendimento: os sinais que emite e os que recebe, como declarados em `signal_driven/atendimento_cliente_agt/adaptadores/sinais.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "sinal_PerguntaRecomendacaoFilmes": {
+      "address": "sdf.signals.{prioridade}.{kind}.PerguntaRecomendacaoFilmes",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PerguntaRecomendacaoFilmes": {
+          "$ref": "#/components/messages/PerguntaRecomendacaoFilmes"
+        }
+      }
+    },
+    "sinal_RespostaRecomendacaoFilmes": {
+      "address": "sdf.signals.{prioridade}.{kind}.RespostaRecomendacaoFilmes",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "RespostaRecomendacaoFilmes": {
+          "$ref": "#/components/messages/RespostaRecomendacaoFilmes"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_PerguntaRecomendacaoFilmes": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_PerguntaRecomendacaoFilmes"
+      },
+      "summary": "Emite PerguntaRecomendacaoFilmes",
+      "description": "Declarado em `signal_driven/atendimento_cliente_agt/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_PerguntaRecomendacaoFilmes/messages/PerguntaRecomendacaoFilmes"
+        }
+      ]
+    },
+    "receive_RespostaRecomendacaoFilmes": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_RespostaRecomendacaoFilmes"
+      },
+      "summary": "Recebe RespostaRecomendacaoFilmes",
+      "description": "Versão lida: latest. Declarado em `signal_driven/atendimento_cliente_agt/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_RespostaRecomendacaoFilmes/messages/RespostaRecomendacaoFilmes"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "PerguntaRecomendacaoFilmes": {
+        "name": "PerguntaRecomendacaoFilmes",
+        "title": "PerguntaRecomendacaoFilmes",
+        "summary": "Pergunta a um especialista em filmes o que recomendar, em linguagem natural, com o contexto ao lado.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PerguntaRecomendacaoFilmes"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "pergunta"
+              ],
+              "properties": {
+                "pergunta": {
+                  "type": "string"
+                },
+                "contexto": {
+                  "type": "object"
+                }
+              },
+              "description": "versão V1 (de V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "RespostaRecomendacaoFilmes": {
+        "name": "RespostaRecomendacaoFilmes",
+        "title": "RespostaRecomendacaoFilmes",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "RespostaRecomendacaoFilmes"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

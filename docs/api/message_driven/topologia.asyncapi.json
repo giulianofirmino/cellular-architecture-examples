@@ -1,0 +1,720 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Topologia · Message-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `message_driven/topologia`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "compra_ingressos_outbound": {
+      "address": "compra-ingressos.outbound",
+      "messages": {
+        "AssentosReservados": {
+          "$ref": "#/components/messages/AssentosReservados"
+        },
+        "CompraCancelada": {
+          "$ref": "#/components/messages/CompraCancelada"
+        },
+        "CompraConcluida": {
+          "$ref": "#/components/messages/CompraConcluida"
+        },
+        "CompraConfirmada": {
+          "$ref": "#/components/messages/CompraConfirmada"
+        },
+        "CompraCriada": {
+          "$ref": "#/components/messages/CompraCriada"
+        },
+        "CompraExpirada": {
+          "$ref": "#/components/messages/CompraExpirada"
+        },
+        "CompraSuspensa": {
+          "$ref": "#/components/messages/CompraSuspensa"
+        },
+        "ReservaRecusada": {
+          "$ref": "#/components/messages/ReservaRecusada"
+        }
+      },
+      "description": "Canal de saída: o que o contexto publica."
+    },
+    "deteccao_fraudes_inbound": {
+      "address": "deteccao-fraudes.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Canal de entrada: comandos e respostas para o contexto."
+    },
+    "emissao_ingressos_inbound": {
+      "address": "emissao-ingressos.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Canal de entrada: comandos e respostas para o contexto."
+    }
+  },
+  "operations": {
+    "send_compra_ingressos_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/compra_ingressos_outbound"
+      },
+      "summary": "Publica em compra-ingressos.outbound",
+      "description": "Código: `message_driven/topologia/a_topologia_que_a_aplicacao_ainda_conhec.py`, linha 5 (`Router`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/AssentosReservados"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraCancelada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraConcluida"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraConfirmada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraCriada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraExpirada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraSuspensa"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/ReservaRecusada"
+        }
+      ]
+    },
+    "send_compra_ingressos_outbound_": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/compra_ingressos_outbound"
+      },
+      "summary": "Publica em compra-ingressos.outbound",
+      "description": "Código: `message_driven/topologia/o_caminho_espalhado_pelos_padroes.py`, linha 6 (`Translator`).",
+      "messages": [
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/AssentosReservados"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraCancelada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraConcluida"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraConfirmada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraCriada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraExpirada"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/CompraSuspensa"
+        },
+        {
+          "$ref": "#/channels/compra_ingressos_outbound/messages/ReservaRecusada"
+        }
+      ]
+    },
+    "send_deteccao_fraudes_inbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/deteccao_fraudes_inbound"
+      },
+      "summary": "Publica em deteccao-fraudes.inbound",
+      "description": "Código: `message_driven/topologia/a_topologia_que_a_aplicacao_ainda_conhec.py`, linha 6 (`Router`).",
+      "messages": [
+        {
+          "$ref": "#/channels/deteccao_fraudes_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_emissao_ingressos_inbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/emissao_ingressos_inbound"
+      },
+      "summary": "Publica em emissao-ingressos.inbound",
+      "description": "Código: `message_driven/topologia/o_caminho_espalhado_pelos_padroes.py`, linha 9 (`Router`).",
+      "messages": [
+        {
+          "$ref": "#/channels/emissao_ingressos_inbound/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "AssentosReservados": {
+        "name": "AssentosReservados",
+        "title": "AssentosReservados",
+        "summary": "AssentosReservados(compra_id: 'str', sessao_id: 'str', assentos: 'list[str]', valor: 'int', ingressos: 'list[dict]')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "AssentosReservados"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "valor": {
+                  "type": "integer"
+                },
+                "ingressos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraCancelada": {
+        "name": "CompraCancelada",
+        "title": "CompraCancelada",
+        "summary": "CompraCancelada(compra_id: 'str', sessao_id: 'str', assentos: 'list[str]', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraCancelada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraConcluida": {
+        "name": "CompraConcluida",
+        "title": "CompraConcluida",
+        "summary": "CompraConcluida(compra_id: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraConcluida"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraConfirmada": {
+        "name": "CompraConfirmada",
+        "title": "CompraConfirmada",
+        "summary": "CompraConfirmada(compra_id: 'str', cliente_id: 'str', sessao_id: 'str', assentos: 'list[str]', valor: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraConfirmada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "clienteId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "valor": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraCriada": {
+        "name": "CompraCriada",
+        "title": "CompraCriada",
+        "summary": "CompraCriada(compra_id: 'str', cliente_id: 'str', sessao_id: 'str', cpf: 'str | None' = None)",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraCriada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "clienteId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "cpf": {}
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraExpirada": {
+        "name": "CompraExpirada",
+        "title": "CompraExpirada",
+        "summary": "CompraExpirada(compra_id: 'str', sessao_id: 'str', assentos: 'list[str]', expirada_em: 'datetime')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraExpirada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "expiradaEm": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraSuspensa": {
+        "name": "CompraSuspensa",
+        "title": "CompraSuspensa",
+        "summary": "CompraSuspensa(compra_id: 'str', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraSuspensa"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "ReservaRecusada": {
+        "name": "ReservaRecusada",
+        "title": "ReservaRecusada",
+        "summary": "ReservaRecusada(compra_id: 'str', code: 'str', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ReservaRecusada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "error"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

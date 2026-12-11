@@ -1,0 +1,559 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Ocupacao sessoes · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `ocupacao-sessoes` do grupo Programação: os sinais que emite e os que recebe, como declarados em `signal_driven/ocupacao_sessoes_vas/adaptadores/sinais.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "sinal_OcupacaoCalculada": {
+      "address": "sdf.signals.{prioridade}.{kind}.OcupacaoCalculada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "OcupacaoCalculada": {
+          "$ref": "#/components/messages/OcupacaoCalculada"
+        }
+      }
+    },
+    "sinal_OcupacaoSessoes": {
+      "address": "sdf.signals.{prioridade}.{kind}.OcupacaoSessoes",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "OcupacaoSessoes": {
+          "$ref": "#/components/messages/OcupacaoSessoes"
+        }
+      }
+    },
+    "sinal_ConsultarOcupacaoSessoes": {
+      "address": "sdf.signals.{prioridade}.{kind}.ConsultarOcupacaoSessoes",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "ConsultarOcupacaoSessoes": {
+          "$ref": "#/components/messages/ConsultarOcupacaoSessoes"
+        }
+      }
+    },
+    "sinal_IngressoCancelado": {
+      "address": "sdf.signals.{prioridade}.{kind}.IngressoCancelado",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "IngressoCancelado": {
+          "$ref": "#/components/messages/IngressoCancelado"
+        }
+      }
+    },
+    "sinal_IngressosEmitidos": {
+      "address": "sdf.signals.{prioridade}.{kind}.IngressosEmitidos",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "IngressosEmitidos": {
+          "$ref": "#/components/messages/IngressosEmitidos"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_OcupacaoCalculada": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_OcupacaoCalculada"
+      },
+      "summary": "Emite OcupacaoCalculada",
+      "description": "Declarado em `signal_driven/ocupacao_sessoes_vas/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_OcupacaoCalculada/messages/OcupacaoCalculada"
+        }
+      ]
+    },
+    "send_OcupacaoSessoes": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_OcupacaoSessoes"
+      },
+      "summary": "Emite OcupacaoSessoes",
+      "description": "Declarado em `signal_driven/ocupacao_sessoes_vas/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_OcupacaoSessoes/messages/OcupacaoSessoes"
+        }
+      ]
+    },
+    "receive_ConsultarOcupacaoSessoes": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_ConsultarOcupacaoSessoes"
+      },
+      "summary": "Recebe ConsultarOcupacaoSessoes",
+      "description": "Versão lida: latest. Declarado em `signal_driven/ocupacao_sessoes_vas/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_ConsultarOcupacaoSessoes/messages/ConsultarOcupacaoSessoes"
+        }
+      ]
+    },
+    "receive_IngressoCancelado": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_IngressoCancelado"
+      },
+      "summary": "Recebe IngressoCancelado",
+      "description": "Versão lida: latest. Declarado em `signal_driven/ocupacao_sessoes_vas/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_IngressoCancelado/messages/IngressoCancelado"
+        }
+      ]
+    },
+    "receive_IngressosEmitidos": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_IngressosEmitidos"
+      },
+      "summary": "Recebe IngressosEmitidos",
+      "description": "Versão lida: latest. Declarado em `signal_driven/ocupacao_sessoes_vas/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_IngressosEmitidos/messages/IngressosEmitidos"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "OcupacaoCalculada": {
+        "name": "OcupacaoCalculada",
+        "title": "OcupacaoCalculada",
+        "summary": "A ocupação de uma sessão mudou: lugares ocupados e compras com ingressos emitidos.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "OcupacaoCalculada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "sessaoId",
+                "lugares",
+                "compras"
+              ],
+              "properties": {
+                "sessaoId": {
+                  "type": "string"
+                },
+                "lugares": {
+                  "type": "integer"
+                },
+                "compras": {
+                  "type": "integer"
+                }
+              },
+              "description": "versão V1 (de V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "OcupacaoSessoes": {
+        "name": "OcupacaoSessoes",
+        "title": "OcupacaoSessoes",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "OcupacaoSessoes"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "ConsultarOcupacaoSessoes": {
+        "name": "ConsultarOcupacaoSessoes",
+        "title": "ConsultarOcupacaoSessoes",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ConsultarOcupacaoSessoes"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "IngressoCancelado": {
+        "name": "IngressoCancelado",
+        "title": "IngressoCancelado",
+        "summary": "IngressoCancelado(compra_id: 'str', codigo: 'str', assento: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "IngressoCancelado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "codigo": {
+                  "type": "string"
+                },
+                "assento": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "IngressosEmitidos": {
+        "name": "IngressosEmitidos",
+        "title": "IngressosEmitidos",
+        "summary": "IngressosEmitidos(compra_id: 'str', sessao_id: 'str', ingressos: 'list[str]', assentos: 'list[str]')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "IngressosEmitidos"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "ingressos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

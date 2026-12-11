@@ -1,0 +1,224 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Comunicacao · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/comunicacao`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/v1/compras/{id}/confirmacao": {
+      "post": {
+        "summary": "no BFF: a tela espera a confirmação",
+        "description": "Código: `request_driven/comunicacao/reply.py`, linha 15 (`confirmar`).",
+        "operationId": "confirmar",
+        "tags": [
+          "comunicacao/reply.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "situacao": {
+                      "type": "string"
+                    },
+                    "correlationId": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pagamentos": {
+      "post": {
+        "summary": "no Carrinho de Compras",
+        "description": "Código: `request_driven/comunicacao/polling.py`, linha 17 (`pagar`).",
+        "operationId": "pagar",
+        "tags": [
+          "comunicacao/polling.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pagamentos/{id}/situacao": {
+      "get": {
+        "summary": "Situacao",
+        "description": "Código: `request_driven/comunicacao/polling.py`, linha 27 (`situacao`).",
+        "operationId": "situacao",
+        "tags": [
+          "comunicacao/polling.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "situacao": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "303": {
+            "description": "Resposta"
+          }
+        }
+      }
+    },
+    "/v1/reembolsos": {
+      "post": {
+        "summary": "no Carrinho de Compras",
+        "description": "Código: `request_driven/comunicacao/aceite.py`, linha 14 (`pedir_reembolso`).",
+        "operationId": "pedir_reembolso",
+        "tags": [
+          "comunicacao/aceite.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "situacao": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "compraId": {}
+                },
+                "required": [
+                  "compraId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessoes/{id}": {
+      "get": {
+        "summary": "no BFF: a tela espera a sessão",
+        "description": "Código: `request_driven/comunicacao/resposta.py`, linha 10 (`sessao`).",
+        "operationId": "sessao",
+        "tags": [
+          "comunicacao/resposta.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

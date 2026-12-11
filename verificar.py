@@ -156,7 +156,7 @@ def verificar(filtro=None) -> int:
     total = 0
     for p in sorted(RAIZ.rglob('*.py')):
         rel = p.relative_to(RAIZ)
-        if p.name in ('auxiliares.py', 'verificar.py', '__init__.py'):
+        if p.name in ('auxiliares.py', 'verificar.py', '__init__.py') or rel.parts[0].startswith('.'):
             continue
         if filtro and rel.parts[0] != filtro:
             continue
@@ -191,6 +191,8 @@ def importar(filtro=None) -> int:
         rel = p.relative_to(RAIZ)
         if p.name in ('verificar.py', '__main__.py') or 'testes' in rel.parts or 'analise' in rel.parts:
             continue                                     # testes e notebooks executam ao importar
+        if rel.parts[0].startswith('.'):
+            continue                                     # .gerado/: os stubs gRPC gerados pelo laboratório
         if filtro and rel.parts[0] != filtro:
             continue
         modulo = '.'.join(rel.with_suffix('').parts).removesuffix('.__init__')

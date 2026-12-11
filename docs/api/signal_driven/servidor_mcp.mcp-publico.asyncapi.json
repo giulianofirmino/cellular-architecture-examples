@@ -1,0 +1,47 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "MCP publico · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `mcp-publico`: os sinais que emite e os que recebe, como declarados em `signal_driven/servidor_mcp/servidor.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "curinga": {
+      "address": "sdf.signals.{prioridade}.{kind}.*",
+      "parameters": {
+        "prioridade": {},
+        "kind": {}
+      }
+    }
+  },
+  "operations": {
+    "receive_curinga_0": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/curinga"
+      },
+      "summary": "Recebe os sinais do grupo Publico (command)",
+      "description": "Interesse \"*\" declarado em `signal_driven/servidor_mcp/servidor.py`."
+    }
+  },
+  "components": {
+    "messages": {}
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Transacoes · Microservice",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `microservice/transacoes`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/compras": {
+      "post": {
+        "summary": "Criar compra",
+        "description": "Código: `microservice/transacoes/centralizacional_restauracao.py`, linha 15 (`criar_compra`).",
+        "operationId": "criar_compra__",
+        "tags": [
+          "transacoes/centralizacional_restauracao.py"
+        ],
+        "parameters": [
+          {
+            "name": "Transacao",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Criado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessaoId": {},
+                  "assentos": {},
+                  "id": {},
+                  "clienteId": {}
+                },
+                "required": [
+                  "assentos",
+                  "clienteId",
+                  "id",
+                  "sessaoId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transacoes": {
+      "post": {
+        "summary": "Iniciar",
+        "description": "Código: `microservice/transacoes/centralizacional.py`, linha 63 (`iniciar`).",
+        "operationId": "iniciar",
+        "tags": [
+          "transacoes/centralizacional.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transacoes/{gtrid}/confirmar": {
+      "post": {
+        "summary": "Confirmar",
+        "description": "Código: `microservice/transacoes/centralizacional.py`, linha 76 (`confirmar`).",
+        "operationId": "confirmar",
+        "tags": [
+          "transacoes/centralizacional.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transacoes/{gtrid}/desfazer": {
+      "post": {
+        "summary": "Desfazer",
+        "description": "Código: `microservice/transacoes/centralizacional.py`, linha 86 (`desfazer`).",
+        "operationId": "desfazer",
+        "tags": [
+          "transacoes/centralizacional.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transacoes/{gtrid}/partes": {
+      "post": {
+        "summary": "Registrar parte",
+        "description": "Código: `microservice/transacoes/centralizacional.py`, linha 70 (`registrar_parte`).",
+        "operationId": "registrar_parte",
+        "tags": [
+          "transacoes/centralizacional.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "servico": {}
+                },
+                "required": [
+                  "servico"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transacoes/{gtrid}/{decisao}": {
+      "post": {
+        "summary": "Encerrar parte",
+        "description": "Código: `microservice/transacoes/centralizacional_restauracao.py`, linha 34 (`encerrar_parte`).",
+        "operationId": "encerrar_parte__",
+        "tags": [
+          "transacoes/centralizacional_restauracao.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "decisao",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

@@ -1,0 +1,45 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Agente atendimento · Event-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `event_driven/agente_atendimento`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/conversas/perguntas": {
+      "post": {
+        "summary": "a pergunta chega por uma chamada, aceita na hora",
+        "description": "Código: `event_driven/agente_atendimento/agente.py`, linha 45 (`perguntar`).",
+        "operationId": "perguntar",
+        "tags": [
+          "agente_atendimento/agente.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversaId": {},
+                  "texto": {}
+                },
+                "required": [
+                  "conversaId",
+                  "texto"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

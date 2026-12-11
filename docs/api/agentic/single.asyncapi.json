@@ -1,0 +1,386 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Single · Agentic",
+    "version": "1.0.0",
+    "description": "Canais de `agentic/single`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "gestao_filmes_outbound": {
+      "address": "gestao-filmes.outbound",
+      "messages": {
+        "FilmeCadastrado": {
+          "$ref": "#/components/messages/FilmeCadastrado"
+        },
+        "SinopseAlterada": {
+          "$ref": "#/components/messages/SinopseAlterada"
+        },
+        "SessaoProgramada": {
+          "$ref": "#/components/messages/SessaoProgramada"
+        },
+        "SessaoAlterada": {
+          "$ref": "#/components/messages/SessaoAlterada"
+        },
+        "SessaoCancelada": {
+          "$ref": "#/components/messages/SessaoCancelada"
+        }
+      },
+      "description": "Canal de saída: o que o contexto publica."
+    }
+  },
+  "operations": {
+    "receive_gestao_filmes_outbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/gestao_filmes_outbound"
+      },
+      "summary": "Consome de gestao-filmes.outbound",
+      "description": "Código: `agentic/single/segundo_plano.py`, linha 10 (`consumir`).",
+      "messages": [
+        {
+          "$ref": "#/channels/gestao_filmes_outbound/messages/FilmeCadastrado"
+        },
+        {
+          "$ref": "#/channels/gestao_filmes_outbound/messages/SinopseAlterada"
+        },
+        {
+          "$ref": "#/channels/gestao_filmes_outbound/messages/SessaoProgramada"
+        },
+        {
+          "$ref": "#/channels/gestao_filmes_outbound/messages/SessaoAlterada"
+        },
+        {
+          "$ref": "#/channels/gestao_filmes_outbound/messages/SessaoCancelada"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "FilmeCadastrado": {
+        "name": "FilmeCadastrado",
+        "title": "FilmeCadastrado",
+        "summary": "FilmeCadastrado(filme_id: 'str', titulo: 'str', sinopse: 'str', duracao: 'int', classificacao: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "FilmeCadastrado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "filmeId": {
+                  "type": "string"
+                },
+                "titulo": {
+                  "type": "string"
+                },
+                "sinopse": {
+                  "type": "string"
+                },
+                "duracao": {
+                  "type": "integer"
+                },
+                "classificacao": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SinopseAlterada": {
+        "name": "SinopseAlterada",
+        "title": "SinopseAlterada",
+        "summary": "SinopseAlterada(filme_id: 'str', sinopse: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SinopseAlterada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "filmeId": {
+                  "type": "string"
+                },
+                "sinopse": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SessaoProgramada": {
+        "name": "SessaoProgramada",
+        "title": "SessaoProgramada",
+        "summary": "SessaoProgramada(sessao_id: 'str', filme_id: 'str', sala: 'str', inicio: 'datetime', preco: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SessaoProgramada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "sessaoId": {
+                  "type": "string"
+                },
+                "filmeId": {
+                  "type": "string"
+                },
+                "sala": {
+                  "type": "string"
+                },
+                "inicio": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "preco": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SessaoAlterada": {
+        "name": "SessaoAlterada",
+        "title": "SessaoAlterada",
+        "summary": "SessaoAlterada(sessao_id: 'str', filme_id: 'str', sala: 'str', inicio: 'datetime', preco: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SessaoAlterada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "sessaoId": {
+                  "type": "string"
+                },
+                "filmeId": {
+                  "type": "string"
+                },
+                "sala": {
+                  "type": "string"
+                },
+                "inicio": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "preco": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SessaoCancelada": {
+        "name": "SessaoCancelada",
+        "title": "SessaoCancelada",
+        "summary": "SessaoCancelada(sessao_id: 'str', filme_id: 'str', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SessaoCancelada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "sessaoId": {
+                  "type": "string"
+                },
+                "filmeId": {
+                  "type": "string"
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}
