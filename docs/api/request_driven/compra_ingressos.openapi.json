@@ -1,0 +1,220 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Compra ingressos · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/compra_ingressos`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/callbacks/pagamento": {
+      "post": {
+        "summary": "Callback pagamento",
+        "description": "Código: `request_driven/compra_ingressos/adaptadores/entrada/http.py`, linha 39 (`callback_pagamento`).",
+        "operationId": "callback_pagamento",
+        "tags": [
+          "compra_ingressos/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Resposta"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compras": {
+      "post": {
+        "summary": "Criar compra",
+        "description": "Código: `request_driven/compra_ingressos/adaptadores/entrada/http.py`, linha 25 (`criar_compra`).",
+        "operationId": "criar_compra",
+        "tags": [
+          "compra_ingressos/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "situacao": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Recusa de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "clienteId": {},
+                  "sessaoId": {},
+                  "idade": {},
+                  "assentos": {}
+                },
+                "required": [
+                  "assentos",
+                  "clienteId",
+                  "sessaoId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compras/{id}/sessao": {
+      "get": {
+        "summary": "Sessao da compra",
+        "description": "Código: `request_driven/compra_ingressos/adaptadores/entrada/http.py`, linha 70 (`sessao_da_compra`).",
+        "operationId": "sessao_da_compra",
+        "tags": [
+          "compra_ingressos/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Deadline",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Resposta"
+          }
+        }
+      }
+    },
+    "/webhooks/pagamento": {
+      "post": {
+        "summary": "Webhook pagamento",
+        "description": "Código: `request_driven/compra_ingressos/adaptadores/entrada/http.py`, linha 57 (`webhook_pagamento`).",
+        "operationId": "webhook_pagamento",
+        "tags": [
+          "compra_ingressos/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Resposta"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

@@ -1,0 +1,240 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Subscriber emissao ingressos · Event-Driven",
+    "version": "1.0.0",
+    "description": "Canais de `event_driven/subscriber_emissao_ingressos`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "carrinho_compras_outbound": {
+      "address": "carrinho-compras.outbound",
+      "messages": {
+        "PagamentoAprovado": {
+          "$ref": "#/components/messages/PagamentoAprovado"
+        },
+        "PagamentoRecusado": {
+          "$ref": "#/components/messages/PagamentoRecusado"
+        },
+        "PagamentoEstornado": {
+          "$ref": "#/components/messages/PagamentoEstornado"
+        }
+      },
+      "description": "Canal de saída: o que o contexto publica."
+    }
+  },
+  "operations": {
+    "receive_carrinho_compras_outbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/carrinho_compras_outbound"
+      },
+      "summary": "Consome de carrinho-compras.outbound",
+      "description": "Código: `event_driven/subscriber_emissao_ingressos/subscriber.py`, linha 16 (`consumidor`).",
+      "messages": [
+        {
+          "$ref": "#/channels/carrinho_compras_outbound/messages/PagamentoAprovado"
+        },
+        {
+          "$ref": "#/channels/carrinho_compras_outbound/messages/PagamentoRecusado"
+        },
+        {
+          "$ref": "#/channels/carrinho_compras_outbound/messages/PagamentoEstornado"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "PagamentoAprovado": {
+        "name": "PagamentoAprovado",
+        "title": "PagamentoAprovado",
+        "summary": "PagamentoAprovado(compra_id: 'str', pagamento_id: 'str', valor: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PagamentoAprovado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "pagamentoId": {
+                  "type": "string"
+                },
+                "valor": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PagamentoRecusado": {
+        "name": "PagamentoRecusado",
+        "title": "PagamentoRecusado",
+        "summary": "PagamentoRecusado(compra_id: 'str', pagamento_id: 'str', code: 'str', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PagamentoRecusado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "error"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "pagamentoId": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PagamentoEstornado": {
+        "name": "PagamentoEstornado",
+        "title": "PagamentoEstornado",
+        "summary": "PagamentoEstornado(compra_id: 'str', pagamento_id: 'str', valor: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PagamentoEstornado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "pagamentoId": {
+                  "type": "string"
+                },
+                "valor": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

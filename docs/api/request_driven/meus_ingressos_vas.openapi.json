@@ -1,0 +1,34 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Meus ingressos VAS · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/meus_ingressos_vas`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/compras": {
+      "get": {
+        "summary": "Compras do cliente",
+        "description": "Código: `request_driven/meus_ingressos_vas/adaptadores/entrada/http.py`, linha 11 (`compras_do_cliente`).",
+        "operationId": "compras_do_cliente",
+        "tags": [
+          "meus_ingressos_vas/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

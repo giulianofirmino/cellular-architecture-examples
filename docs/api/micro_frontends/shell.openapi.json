@@ -1,0 +1,43 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Shell · Micro Frontends",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `micro_frontends/shell`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/sessoes/{id}": {
+      "get": {
+        "summary": "Sessao",
+        "description": "Código: `micro_frontends/shell/adaptadores/entrada/http.py`, linha 10 (`sessao`).",
+        "operationId": "sessao",
+        "tags": [
+          "shell/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

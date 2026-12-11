@@ -1,0 +1,94 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Celula de notificacao parceiros · Cellular",
+    "version": "1.0.0",
+    "description": "Canais de `cellular/celula_de_notificacao_parceiros`, gerados do código por `laboratorio/gerar_docs.py`. Os eventos dos canais de saída vêm do modelo de domínio do nosso_cinema."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "no laboratório (rede do compose)"
+    }
+  },
+  "channels": {
+    "notificacoes_parceiros_inbound": {
+      "address": "notificacoes-parceiros.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Canal de entrada: comandos e respostas para o contexto."
+    }
+  },
+  "operations": {
+    "receive_notificacoes_parceiros_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/notificacoes_parceiros_inbound"
+      },
+      "summary": "Consome de notificacoes-parceiros.inbound",
+      "description": "Código: `cellular/celula_de_notificacao_parceiros/adaptadores/estilos.py`, linha 39 (`consumir`).",
+      "messages": [
+        {
+          "$ref": "#/channels/notificacoes_parceiros_inbound/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Mensagem do canal",
+        "summary": "O tipo da mensagem vai no campo type do envelope.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<tipo>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ from signal_driven.ocupacao_sessoes_vas.adaptadores import sinais as ocupacao_se
 from signal_driven.ocupacao_sessoes_vas.modelo.ocupacao import LUGARES, Ocupacao  # noqa: E402
 from signal_driven.gestao_filmes.adaptadores import sinais as gestao_filmes  # noqa: E402
 from datetime import datetime  # noqa: E402
-from signal_driven.meus_ingressos_mfe.adaptadores import sinais as meus_ingressos  # noqa: E402
+from signal_driven.meus_ingressos_mfe.adaptadores import sinais as meus_ingressos_mfe  # noqa: E402
 from signals import Cell, Signal  # noqa: E402
 from signals.cliente import SignalStreamConfig, StreamSignalClient  # noqa: E402
 from signals.signal import de_json, para_json  # noqa: E402
@@ -191,7 +191,7 @@ async def principal():
 
     print("Resultado, ações e ferramentas")
     tela = stream.conectar(Cell.named("meus-ingressos")
-                           .emits(meus_ingressos.CANCELAR_COMPRA, meus_ingressos.CONSULTAR_SITUACAO_COMPRA)
+                           .emits(meus_ingressos_mfe.CANCELAR_COMPRA, meus_ingressos_mfe.CONSULTAR_SITUACAO_COMPRA)
                            .interested_in("SituacaoCompra"))
     sinais_compra = stream.conectar(compra.CELULA)
     consultar = Registro(retorno=SimpleNamespace(situacao=SimpleNamespace(value="CONFIRMADA")))

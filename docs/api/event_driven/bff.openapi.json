@@ -1,0 +1,78 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BFF · Event-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `event_driven/bff`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/compras": {
+      "post": {
+        "summary": "Criar",
+        "description": "Código: `event_driven/bff/adaptadores/entrada/http.py`, linha 12 (`criar`).",
+        "operationId": "criar",
+        "tags": [
+          "bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `comprar.executar`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compras/{id}": {
+      "get": {
+        "summary": "Compra",
+        "description": "Código: `event_driven/bff/adaptadores/entrada/http.py`, linha 16 (`compra`).",
+        "operationId": "compra",
+        "tags": [
+          "bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

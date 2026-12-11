@@ -1,0 +1,567 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Gestao filmes · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `gestao-filmes` do grupo Programação: os sinais que emite e os que recebe, como declarados em `signal_driven/gestao_filmes/adaptadores/sinais.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "sinal_FilmeCadastrado": {
+      "address": "sdf.signals.{prioridade}.{kind}.FilmeCadastrado",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "FilmeCadastrado": {
+          "$ref": "#/components/messages/FilmeCadastrado"
+        }
+      }
+    },
+    "sinal_Sessao": {
+      "address": "sdf.signals.{prioridade}.{kind}.Sessao",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "Sessao": {
+          "$ref": "#/components/messages/Sessao"
+        }
+      }
+    },
+    "sinal_SessaoCancelada": {
+      "address": "sdf.signals.{prioridade}.{kind}.SessaoCancelada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "SessaoCancelada": {
+          "$ref": "#/components/messages/SessaoCancelada"
+        }
+      }
+    },
+    "sinal_SessaoProgramada": {
+      "address": "sdf.signals.{prioridade}.{kind}.SessaoProgramada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "SessaoProgramada": {
+          "$ref": "#/components/messages/SessaoProgramada"
+        }
+      }
+    },
+    "sinal_ConsultarSessao": {
+      "address": "sdf.signals.{prioridade}.{kind}.ConsultarSessao",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "ConsultarSessao": {
+          "$ref": "#/components/messages/ConsultarSessao"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_FilmeCadastrado": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_FilmeCadastrado"
+      },
+      "summary": "Emite FilmeCadastrado",
+      "description": "Declarado em `signal_driven/gestao_filmes/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_FilmeCadastrado/messages/FilmeCadastrado"
+        }
+      ]
+    },
+    "send_Sessao": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_Sessao"
+      },
+      "summary": "Emite Sessao",
+      "description": "Declarado em `signal_driven/gestao_filmes/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_Sessao/messages/Sessao"
+        }
+      ]
+    },
+    "send_SessaoCancelada": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_SessaoCancelada"
+      },
+      "summary": "Emite SessaoCancelada",
+      "description": "Declarado em `signal_driven/gestao_filmes/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_SessaoCancelada/messages/SessaoCancelada"
+        }
+      ]
+    },
+    "send_SessaoProgramada": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_SessaoProgramada"
+      },
+      "summary": "Emite SessaoProgramada",
+      "description": "Declarado em `signal_driven/gestao_filmes/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_SessaoProgramada/messages/SessaoProgramada"
+        }
+      ]
+    },
+    "receive_ConsultarSessao": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_ConsultarSessao"
+      },
+      "summary": "Recebe ConsultarSessao",
+      "description": "Versão lida: latest. Declarado em `signal_driven/gestao_filmes/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_ConsultarSessao/messages/ConsultarSessao"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "FilmeCadastrado": {
+        "name": "FilmeCadastrado",
+        "title": "FilmeCadastrado",
+        "summary": "FilmeCadastrado(filme_id: 'str', titulo: 'str', sinopse: 'str', duracao: 'int', classificacao: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "FilmeCadastrado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "filmeId": {
+                  "type": "string"
+                },
+                "titulo": {
+                  "type": "string"
+                },
+                "sinopse": {
+                  "type": "string"
+                },
+                "duracao": {
+                  "type": "integer"
+                },
+                "classificacao": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "Sessao": {
+        "name": "Sessao",
+        "title": "Sessao",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "Sessao"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SessaoCancelada": {
+        "name": "SessaoCancelada",
+        "title": "SessaoCancelada",
+        "summary": "SessaoCancelada(sessao_id: 'str', filme_id: 'str', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SessaoCancelada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "sessaoId": {
+                  "type": "string"
+                },
+                "filmeId": {
+                  "type": "string"
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SessaoProgramada": {
+        "name": "SessaoProgramada",
+        "title": "SessaoProgramada",
+        "summary": "SessaoProgramada(sessao_id: 'str', filme_id: 'str', sala: 'str', inicio: 'datetime', preco: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SessaoProgramada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "sessaoId": {
+                  "type": "string"
+                },
+                "filmeId": {
+                  "type": "string"
+                },
+                "sala": {
+                  "type": "string"
+                },
+                "inicio": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "preco": {
+                  "type": "integer"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "ConsultarSessao": {
+        "name": "ConsultarSessao",
+        "title": "ConsultarSessao",
+        "summary": "Consulta o filme, a sala e o horário de uma sessão.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ConsultarSessao"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "sessaoId"
+              ],
+              "properties": {
+                "sessaoId": {
+                  "type": "string"
+                }
+              },
+              "description": "versão V1 (de V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

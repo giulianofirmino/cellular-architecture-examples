@@ -1,0 +1,248 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Multi · Agentic",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `agentic/multi`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/.well-known/agent-card.json": {
+      "get": {
+        "summary": "Cartao",
+        "description": "Código: `agentic/multi/aplicacoes/vendas.py`, linha 40 (`cartao`).",
+        "operationId": "cartao",
+        "tags": [
+          "multi/aplicacoes/vendas.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agente/conversas": {
+      "post": {
+        "summary": "Receber conversa",
+        "description": "Código: `agentic/multi/aplicacoes/transferencia.py`, linha 31 (`receber_conversa`).",
+        "operationId": "receber_conversa",
+        "tags": [
+          "multi/aplicacoes/transferencia.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "recebida": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversa_id": {},
+                  "historico": {},
+                  "motivo": {}
+                },
+                "required": [
+                  "conversa_id",
+                  "historico",
+                  "motivo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agente/mensagens": {
+      "post": {
+        "summary": "Receber",
+        "description": "Código: `agentic/multi/aplicacoes/vendas.py`, linha 21 (`receber`).",
+        "operationId": "receber",
+        "tags": [
+          "multi/aplicacoes/vendas.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "texto": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "texto": {},
+                  "conversa_id": {}
+                },
+                "required": [
+                  "conversa_id",
+                  "texto"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/objetivos/{objetivo}/concluidas": {
+      "get": {
+        "summary": "Concluidas",
+        "description": "Código: `agentic/multi/aplicacoes/quadro.py`, linha 29 (`concluidas`).",
+        "operationId": "concluidas",
+        "tags": [
+          "multi/aplicacoes/quadro.py"
+        ],
+        "parameters": [
+          {
+            "name": "objetivo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tarefas/pegar": {
+      "post": {
+        "summary": "Pegar tarefa",
+        "description": "Código: `agentic/multi/aplicacoes/quadro.py`, linha 14 (`pegar_tarefa`).",
+        "operationId": "pegar_tarefa",
+        "tags": [
+          "multi/aplicacoes/quadro.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "competencia": {},
+                  "agente": {}
+                },
+                "required": [
+                  "agente",
+                  "competencia"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tarefas/{id}/resultado": {
+      "post": {
+        "summary": "Registrar resultado",
+        "description": "Código: `agentic/multi/aplicacoes/quadro.py`, linha 21 (`registrar_resultado`).",
+        "operationId": "registrar_resultado",
+        "tags": [
+          "multi/aplicacoes/quadro.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objetivo": {},
+                  "contribuicao": {},
+                  "agente": {}
+                },
+                "required": [
+                  "agente",
+                  "contribuicao",
+                  "objetivo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

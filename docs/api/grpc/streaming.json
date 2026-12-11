@@ -1,0 +1,81 @@
+{
+  "arquivo": "streaming/proto/streaming.proto",
+  "pacote": "nosso_cinema.streaming",
+  "servicos": [
+    {
+      "nome": "Sessoes",
+      "descricao": "",
+      "rpcs": [
+        {
+          "nome": "BuscarSessao",
+          "entrada": "SessaoId",
+          "entrada_stream": false,
+          "saida": "Sessao",
+          "saida_stream": false,
+          "descricao": "Unary: uma pergunta, uma resposta"
+        },
+        {
+          "nome": "AcompanharOcupacao",
+          "entrada": "SessaoId",
+          "entrada_stream": false,
+          "saida": "Ocupacao",
+          "saida_stream": true,
+          "descricao": "Server Streaming"
+        },
+        {
+          "nome": "EnviarLeituras",
+          "entrada": "LeituraCatraca",
+          "entrada_stream": true,
+          "saida": "Resumo",
+          "saida_stream": false,
+          "descricao": "Client Streaming"
+        },
+        {
+          "nome": "EscolherAssentos",
+          "entrada": "Escolha",
+          "entrada_stream": true,
+          "saida": "MapaAssentos",
+          "saida_stream": true,
+          "descricao": "Bidirectional Streaming"
+        }
+      ]
+    }
+  ],
+  "mensagens": [
+    {
+      "nome": "SessaoId",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "Sessao",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "Ocupacao",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "LeituraCatraca",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "Resumo",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "Escolha",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "MapaAssentos",
+      "descricao": "",
+      "campos": []
+    }
+  ]
+}

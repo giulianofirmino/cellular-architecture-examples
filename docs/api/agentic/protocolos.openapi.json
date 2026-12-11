@@ -1,0 +1,84 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Protocolos · Agentic",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `agentic/protocolos`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/": {
+      "post": {
+        "summary": "o endpoint JSON-RPC do cartão",
+        "description": "Código: `agentic/protocolos/a2a_servidor.py`, linha 131 (`jsonrpc`).",
+        "operationId": "jsonrpc",
+        "tags": [
+          "protocolos/a2a_servidor.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": {
+                      "type": "string"
+                    },
+                    "id": {},
+                    "result": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "method": {},
+                  "params": {},
+                  "id": {}
+                },
+                "required": [
+                  "id",
+                  "method",
+                  "params"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "summary": "a descoberta, como no MCP",
+        "description": "Código: `agentic/protocolos/a2a_servidor.py`, linha 43 (`cartao`).",
+        "operationId": "cartao",
+        "tags": [
+          "protocolos/a2a_servidor.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

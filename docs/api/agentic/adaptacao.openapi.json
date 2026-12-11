@@ -1,0 +1,75 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Adaptacao · Agentic",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `agentic/adaptacao`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/conversas/perguntas": {
+      "post": {
+        "summary": "a pergunta chega por uma chamada, aceita na hora",
+        "description": "Código: `agentic/adaptacao/arquiteturas.py`, linha 39 (`perguntar`).",
+        "operationId": "perguntar",
+        "tags": [
+          "adaptacao/arquiteturas.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Aceito: o trabalho continua depois da resposta"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "conversaId": {},
+                  "texto": {}
+                },
+                "required": [
+                  "conversaId",
+                  "id",
+                  "texto"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prazos": {
+      "post": {
+        "summary": "o agendador devolve o prazo esgotado",
+        "description": "Código: `agentic/adaptacao/arquiteturas.py`, linha 46 (`prazo`).",
+        "operationId": "prazo",
+        "tags": [
+          "adaptacao/arquiteturas.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `consumidor.receber`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

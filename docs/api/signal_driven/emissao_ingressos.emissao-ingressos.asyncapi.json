@@ -1,0 +1,666 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Emissao ingressos · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `emissao-ingressos` do grupo Vendas: os sinais que emite e os que recebe, como declarados em `signal_driven/emissao_ingressos/adaptadores/sinais.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "sinal_EmissaoRecusada": {
+      "address": "sdf.signals.{prioridade}.{kind}.EmissaoRecusada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "EmissaoRecusada": {
+          "$ref": "#/components/messages/EmissaoRecusada"
+        }
+      }
+    },
+    "sinal_IngressoCancelado": {
+      "address": "sdf.signals.{prioridade}.{kind}.IngressoCancelado",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "IngressoCancelado": {
+          "$ref": "#/components/messages/IngressoCancelado"
+        }
+      }
+    },
+    "sinal_IngressosEmitidos": {
+      "address": "sdf.signals.{prioridade}.{kind}.IngressosEmitidos",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "IngressosEmitidos": {
+          "$ref": "#/components/messages/IngressosEmitidos"
+        }
+      }
+    },
+    "sinal_CompraCancelada": {
+      "address": "sdf.signals.{prioridade}.{kind}.CompraCancelada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CompraCancelada": {
+          "$ref": "#/components/messages/CompraCancelada"
+        }
+      }
+    },
+    "sinal_EmitirIngressos": {
+      "address": "sdf.signals.{prioridade}.{kind}.EmitirIngressos",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "EmitirIngressos": {
+          "$ref": "#/components/messages/EmitirIngressos"
+        }
+      }
+    },
+    "sinal_FraudeDetectada": {
+      "address": "sdf.signals.{prioridade}.{kind}.FraudeDetectada",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "FraudeDetectada": {
+          "$ref": "#/components/messages/FraudeDetectada"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_EmissaoRecusada": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_EmissaoRecusada"
+      },
+      "summary": "Emite EmissaoRecusada",
+      "description": "Declarado em `signal_driven/emissao_ingressos/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_EmissaoRecusada/messages/EmissaoRecusada"
+        }
+      ]
+    },
+    "send_IngressoCancelado": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_IngressoCancelado"
+      },
+      "summary": "Emite IngressoCancelado",
+      "description": "Declarado em `signal_driven/emissao_ingressos/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_IngressoCancelado/messages/IngressoCancelado"
+        }
+      ]
+    },
+    "send_IngressosEmitidos": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_IngressosEmitidos"
+      },
+      "summary": "Emite IngressosEmitidos",
+      "description": "Declarado em `signal_driven/emissao_ingressos/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_IngressosEmitidos/messages/IngressosEmitidos"
+        }
+      ]
+    },
+    "receive_CompraCancelada": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_CompraCancelada"
+      },
+      "summary": "Recebe CompraCancelada",
+      "description": "Versão lida: latest. Declarado em `signal_driven/emissao_ingressos/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_CompraCancelada/messages/CompraCancelada"
+        }
+      ]
+    },
+    "receive_EmitirIngressos": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_EmitirIngressos"
+      },
+      "summary": "Recebe EmitirIngressos",
+      "description": "Versão lida: latest. Declarado em `signal_driven/emissao_ingressos/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_EmitirIngressos/messages/EmitirIngressos"
+        }
+      ]
+    },
+    "receive_FraudeDetectada": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_FraudeDetectada"
+      },
+      "summary": "Recebe FraudeDetectada",
+      "description": "Versão lida: latest. Declarado em `signal_driven/emissao_ingressos/adaptadores/sinais.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_FraudeDetectada/messages/FraudeDetectada"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "EmissaoRecusada": {
+        "name": "EmissaoRecusada",
+        "title": "EmissaoRecusada",
+        "summary": "EmissaoRecusada(compra_id: 'str', code: 'str', message: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "EmissaoRecusada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "error"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "IngressoCancelado": {
+        "name": "IngressoCancelado",
+        "title": "IngressoCancelado",
+        "summary": "IngressoCancelado(compra_id: 'str', codigo: 'str', assento: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "IngressoCancelado"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "codigo": {
+                  "type": "string"
+                },
+                "assento": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "IngressosEmitidos": {
+        "name": "IngressosEmitidos",
+        "title": "IngressosEmitidos",
+        "summary": "IngressosEmitidos(compra_id: 'str', sessao_id: 'str', ingressos: 'list[str]', assentos: 'list[str]')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "IngressosEmitidos"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "ingressos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CompraCancelada": {
+        "name": "CompraCancelada",
+        "title": "CompraCancelada",
+        "summary": "CompraCancelada(compra_id: 'str', sessao_id: 'str', assentos: 'list[str]', motivo: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CompraCancelada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "compraId": {
+                  "type": "string"
+                },
+                "sessaoId": {
+                  "type": "string"
+                },
+                "assentos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "EmitirIngressos": {
+        "name": "EmitirIngressos",
+        "title": "EmitirIngressos",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "EmitirIngressos"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "FraudeDetectada": {
+        "name": "FraudeDetectada",
+        "title": "FraudeDetectada",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "FraudeDetectada"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

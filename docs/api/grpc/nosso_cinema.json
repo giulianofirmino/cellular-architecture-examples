@@ -1,0 +1,128 @@
+{
+  "arquivo": "request_driven/proto/nosso_cinema.proto",
+  "pacote": "nosso_cinema",
+  "servicos": [
+    {
+      "nome": "GestaoFilmes",
+      "descricao": "",
+      "rpcs": [
+        {
+          "nome": "ListarSessoes",
+          "entrada": "ListarSessoesRequest",
+          "entrada_stream": false,
+          "saida": "ListarSessoesReply",
+          "saida_stream": false,
+          "descricao": ""
+        }
+      ]
+    },
+    {
+      "nome": "Compras",
+      "descricao": "",
+      "rpcs": [
+        {
+          "nome": "Criar",
+          "entrada": "CriarCompraRequest",
+          "entrada_stream": false,
+          "saida": "CompraReply",
+          "saida_stream": false,
+          "descricao": ""
+        }
+      ]
+    },
+    {
+      "nome": "Carrinho",
+      "descricao": "",
+      "rpcs": [
+        {
+          "nome": "AprovarPagamento",
+          "entrada": "AprovarPagamentoRequest",
+          "entrada_stream": false,
+          "saida": "PagamentoReply",
+          "saida_stream": false,
+          "descricao": ""
+        }
+      ]
+    },
+    {
+      "nome": "Emissao",
+      "descricao": "",
+      "rpcs": [
+        {
+          "nome": "EmitirIngressos",
+          "entrada": "EmitirIngressosRequest",
+          "entrada_stream": false,
+          "saida": "EmitirIngressosReply",
+          "saida_stream": false,
+          "descricao": ""
+        }
+      ]
+    },
+    {
+      "nome": "Sessoes",
+      "descricao": "",
+      "rpcs": [
+        {
+          "nome": "Buscar",
+          "entrada": "BuscarSessaoRequest",
+          "entrada_stream": false,
+          "saida": "Sessao",
+          "saida_stream": false,
+          "descricao": ""
+        }
+      ]
+    }
+  ],
+  "mensagens": [
+    {
+      "nome": "ListarSessoesRequest",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "Sessao",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "ListarSessoesReply",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "CriarCompraRequest",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "CompraReply",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "AprovarPagamentoRequest",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "PagamentoReply",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "EmitirIngressosRequest",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "EmitirIngressosReply",
+      "descricao": "",
+      "campos": []
+    },
+    {
+      "nome": "BuscarSessaoRequest",
+      "descricao": "",
+      "campos": []
+    }
+  ]
+}

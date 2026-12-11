@@ -1,0 +1,230 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BFF · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/bff`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/compras": {
+      "post": {
+        "summary": "Criar compra",
+        "description": "Código: `request_driven/bff/adaptadores/entrada/http.py`, linha 31 (`criar_compra`).",
+        "operationId": "criar_compra",
+        "tags": [
+          "bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "O corpo vai inteiro para `comprar.executar`: veja os campos no caso de uso."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/em-cartaz": {
+      "get": {
+        "summary": "Filmes em cartaz",
+        "description": "Código: `request_driven/bff/adaptadores/entrada/http.py`, linha 21 (`filmes_em_cartaz`).",
+        "operationId": "filmes_em_cartaz",
+        "tags": [
+          "bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inicio": {
+      "get": {
+        "summary": "Tela inicio",
+        "description": "Código: `request_driven/bff/adaptadores/entrada/http.py`, linha 26 (`tela_inicio`).",
+        "operationId": "tela_inicio",
+        "tags": [
+          "bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/minhas-compras": {
+      "get": {
+        "summary": "Minhas compras",
+        "description": "Código: `request_driven/bff/adaptadores/entrada/http.py`, linha 12 (`minhas_compras`).",
+        "operationId": "minhas_compras",
+        "tags": [
+          "bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/relatorios/compras": {
+      "get": {
+        "summary": "Relatorio do dia",
+        "description": "Código: `request_driven/bff/adaptadores/entrada/http.py`, linha 17 (`relatorio_do_dia`).",
+        "operationId": "relatorio_do_dia",
+        "tags": [
+          "bff/adaptadores/entrada/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cinemas": {
+      "get": {
+        "summary": "cada componente da tela pede o seu",
+        "description": "Código: `request_driven/bff/telas.py`, linha 23 (`cinemas`).",
+        "operationId": "cinemas",
+        "tags": [
+          "bff/telas.py"
+        ],
+        "parameters": [
+          {
+            "name": "cidade",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/sessoes": {
+      "get": {
+        "summary": "Sessoes",
+        "description": "Código: `request_driven/bff/telas.py`, linha 29 (`sessoes`).",
+        "operationId": "sessoes",
+        "tags": [
+          "bff/telas.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/telas/sessoes": {
+      "get": {
+        "summary": "uma requisição devolve a tela inteira",
+        "description": "Código: `request_driven/bff/telas.py`, linha 12 (`tela_de_sessoes`).",
+        "operationId": "tela_de_sessoes",
+        "tags": [
+          "bff/telas.py"
+        ],
+        "parameters": [
+          {
+            "name": "cidade",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "combos": {
+                      "type": "object",
+                      "properties": {
+                        "cinemas": {},
+                        "formatos": {}
+                      }
+                    },
+                    "sessoes": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

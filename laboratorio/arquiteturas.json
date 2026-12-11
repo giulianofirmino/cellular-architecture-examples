@@ -1,0 +1,166 @@
+{
+  "monolithic": {
+    "nome": "Monolithic",
+    "descricao": "Monólito modular: os módulos do Nosso Cinema num único processo, ligados por ACL.",
+    "perfil": null,
+    "infra": [],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": "laboratorio.apps.monolithic",
+    "notas": "Roda inteiro em memória: a API de compras responde em http://localhost:8000."
+  },
+  "microservice": {
+    "nome": "Microservice",
+    "descricao": "Um serviço por contexto, cada um com o seu banco (database per service), Redis para bloqueios.",
+    "perfil": "microservice",
+    "infra": [
+      "postgres",
+      "mongo",
+      "redis"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": null
+  },
+  "micro_frontends": {
+    "nome": "Micro Frontends",
+    "descricao": "Shell e microfrontends; o shell usa a mesma abstração HTTP, os microfrontends ficam em react/.",
+    "perfil": null,
+    "infra": [],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": null,
+    "notas": "A parte em React (micro_frontends/react) roda com Node, fora do laboratório."
+  },
+  "request_driven": {
+    "nome": "Request-Driven",
+    "descricao": "Chamadas síncronas: REST, gRPC, GraphQL, callbacks, API Gateway e BFF.",
+    "perfil": "request-driven",
+    "infra": [
+      "postgres"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": null
+  },
+  "event_driven": {
+    "nome": "Event-Driven",
+    "descricao": "Eventos no Kafka, Outbox, CDC, Event Sourcing no EventStoreDB e projeções no MongoDB.",
+    "perfil": "event-driven",
+    "infra": [
+      "postgres",
+      "mongo",
+      "kafka",
+      "eventstoredb",
+      "rabbitmq"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": null
+  },
+  "command_driven": {
+    "nome": "Command-Driven",
+    "descricao": "Comandos endereçados a quem executa (Actor Model), com EventStoreDB e RabbitMQ.",
+    "perfil": "command-driven",
+    "infra": [
+      "postgres",
+      "eventstoredb",
+      "rabbitmq"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": null
+  },
+  "message_driven": {
+    "nome": "Message-Driven",
+    "descricao": "Fluxos reativos de mensagens no Kafka: router, splitter, enricher, translator, ksqlDB e Schema Registry.",
+    "perfil": "message-driven",
+    "infra": [
+      "postgres",
+      "mongo",
+      "kafka",
+      "schema-registry"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": null
+  },
+  "signal_driven": {
+    "nome": "Signal-Driven",
+    "descricao": "Células que se comunicam por sinais no Signal Stream (Signal Registry, Subscribers e Supervisor).",
+    "perfil": "signal-driven",
+    "infra": [
+      "nats",
+      "kafka",
+      "rabbitmq",
+      "mongo"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py",
+      "signal_driven/testes/test_signals.py",
+      "signal_driven/nats_jetstream/exemplo.py"
+    ],
+    "aplicacao": null,
+    "notas": "O Signal Stream é o do repositório signal-driven-fabric: suba-o e aponte SIGNAL_REGISTRY para o registry. Os agentes precisam de ANTHROPIC_API_KEY."
+  },
+  "cellular": {
+    "nome": "Cellular",
+    "descricao": "Os tipos de célula (Domain, Delivery, Value Added, Agentic, Intelligence, Information) e os estilos de comunicação.",
+    "perfil": "cellular",
+    "infra": [
+      "postgres",
+      "mongo",
+      "kafka",
+      "eventstoredb",
+      "nats"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py",
+      "cellular/testes/test_inteligencia.py"
+    ],
+    "aplicacao": null,
+    "notas": "O Apache Airflow (DAGs da Information Cell) fica fora da imagem por ser muito pesado. Os agentes precisam de ANTHROPIC_API_KEY."
+  },
+  "agentic": {
+    "nome": "Agentic",
+    "descricao": "Arquiteturas agênticas com LangChain, LangGraph, CrewAI, AutoGen e LlamaIndex: RAG, supervisor, handoff, crew, MCP e A2A.",
+    "perfil": "agentic",
+    "infra": [
+      "postgres"
+    ],
+    "testes": [
+      "agentic/testes/test_mensageria.py"
+    ],
+    "aplicacao": null,
+    "notas": "Precisa de ANTHROPIC_API_KEY (e VOYAGE_API_KEY para os embeddings do RAG). O PostgreSQL já vem com pgvector."
+  },
+  "streaming": {
+    "nome": "Streaming",
+    "descricao": "Streaming para web e mobile: gRPC streaming, Socket.IO e MQTT.",
+    "perfil": "streaming",
+    "infra": [
+      "mosquitto"
+    ],
+    "testes": [
+      "nosso_cinema/testes/test_nucleo.py"
+    ],
+    "aplicacao": null
+  },
+  "legacy_modernization": {
+    "nome": "Legacy Modernization",
+    "descricao": "LeMoM na bilheteria legada: rotas do BFF, sagas e VAS na modernização.",
+    "perfil": null,
+    "infra": [],
+    "testes": [
+      "legacy_modernization/bilheteria/testes.py"
+    ],
+    "aplicacao": null
+  }
+}

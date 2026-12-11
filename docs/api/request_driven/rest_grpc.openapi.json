@@ -1,0 +1,71 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Rest gRPC · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/rest_grpc`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/filmes/{filme_id}/sessoes": {
+      "get": {
+        "summary": "Listar sessoes",
+        "description": "Código: `request_driven/rest_grpc/via_rest.py`, linha 13 (`listar_sessoes`).",
+        "operationId": "listar_sessoes",
+        "tags": [
+          "rest_grpc/via_rest.py"
+        ],
+        "parameters": [
+          {
+            "name": "filme_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Deadline",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Resposta"
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

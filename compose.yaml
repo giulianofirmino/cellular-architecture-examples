@@ -1,0 +1,38 @@
+# Laboratório do Nosso Cinema: a infraestrutura de cada arquitetura, o contêiner que roda os exemplos
+# e o portal com a documentação das APIs. Use pela CLI:
+#   python cinema.py subir event_driven
+# ou direto (a CLI monta estes mesmos comandos):
+#   ARQUITETURA=event_driven docker compose -p cinema-event_driven --profile event-driven up -d --build
+include:
+  - infra/compose.yaml
+
+services:
+  laboratorio:
+    build:
+      context: .
+      dockerfile: laboratorio/Dockerfile
+      args: { ARQUITETURA: "${ARQUITETURA:-monolithic}" }
+    image: nosso-cinema/laboratorio:${ARQUITETURA:-monolithic}
+    environment:
+      ARQUITETURA: "${ARQUITETURA:-monolithic}"
+      KAFKA: kafka:9092
+      MONGO: mongodb://mongo:27017
+      DATABASE_URL_POSTGRES: postgresql://cinema:cinema@postgres:5432/cinema
+      ESDB_URI: esdb://eventstore:2113?tls=false
+      NATS_URL: nats://nats:4222
+      SIGNAL_INBOX: "${SIGNAL_INBOX:-nats}"          # nats | kafka | rabbit-stream: o broker do Signal Stream
+      SIGNAL_REGISTRY: "${SIGNAL_REGISTRY:-http://registry:8000}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      VOYAGE_API_KEY: "${VOYAGE_API_KEY:-}"
+    volumes:
+      - .:/exemplos                                  # o que você edita vale na hora no laboratório
+    ports: ["8000:8000"]
+
+  docs:
+    build:
+      context: .
+      dockerfile: docs/Dockerfile
+    image: nosso-cinema/docs
+    volumes:
+      - ./docs:/srv/docs:ro                          # `python cinema.py docs` regera; é só recarregar a página
+    ports: ["8080:8080"]

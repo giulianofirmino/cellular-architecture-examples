@@ -1,0 +1,58 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Celula de orquestracao · Cellular",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `cellular/celula_de_orquestracao`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/webhooks/etapas": {
+      "post": {
+        "summary": "Etapa concluida",
+        "description": "Código: `cellular/celula_de_orquestracao/adaptadores/estilos.py`, linha 54 (`etapa_concluida`).",
+        "operationId": "etapa_concluida",
+        "tags": [
+          "celula_de_orquestracao/adaptadores/estilos.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {},
+                  "kind": {},
+                  "data": {},
+                  "id": {}
+                },
+                "required": [
+                  "data",
+                  "id",
+                  "kind",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

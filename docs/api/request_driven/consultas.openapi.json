@@ -1,0 +1,114 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Consultas · Request-Driven",
+    "version": "1.0.0",
+    "description": "Rotas HTTP de `request_driven/consultas`, geradas do código por `laboratorio/gerar_docs.py`.\n\nEsta aplicação ainda não roda como serviço no laboratório: a documentação mostra o contrato e o arquivo de cada rota."
+  },
+  "paths": {
+    "/v1/sessoes": {
+      "get": {
+        "summary": "GET /v1/sessoes?filme_id=42&data=2026-06-20&campos=inicio,sala&ordem=inicio&limite=20",
+        "description": "Código: `request_driven/consultas/sessoes.py`, linha 47 (`consultar_pela_url`).",
+        "operationId": "consultar_pela_url",
+        "tags": [
+          "consultas/sessoes.py"
+        ],
+        "parameters": [
+          {
+            "name": "campos",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ordem",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "x-query": {
+        "summary": "QUERY /v1/sessoes, com a consulta em JSON no corpo",
+        "description": "Método **QUERY** (RFC 10008): seguro e idempotente, com a consulta no corpo. O Swagger UI ainda não envia QUERY; use curl ou a rota POST equivalente, quando houver.\n\nCódigo: `request_driven/consultas/sessoes.py`, linha 56 (`consultar_pelo_corpo`).",
+        "operationId": "consultar_pelo_corpo",
+        "tags": [
+          "consultas/sessoes.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "415": {
+            "description": "Formato não aceito"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filtros": {},
+                  "campos": {},
+                  "ordem": {},
+                  "limite": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessoes/consultas": {
+      "post": {
+        "summary": "para clientes e proxies que ainda não aceitam QUERY",
+        "description": "Código: `request_driven/consultas/sessoes.py`, linha 64 (`consultar_pelo_corpo`).",
+        "operationId": "consultar_pelo_corpo_",
+        "tags": [
+          "consultas/sessoes.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "415": {
+            "description": "Formato não aceito"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filtros": {},
+                  "campos": {},
+                  "ordem": {},
+                  "limite": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executavel": false
+}

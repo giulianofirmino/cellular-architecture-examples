@@ -1,0 +1,223 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "A2A publico · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Célula `a2a-publico`: os sinais que emite e os que recebe, como declarados em `signal_driven/servidor_a2a/servidor.py` e registrados no Signal Registry. O endereço segue o ingress do Signal Stream (sdf.signals.{prioridade}.{kind}.{tipo}), o mesmo do exemplo signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "sinal_PerguntaAtendimentoCliente": {
+      "address": "sdf.signals.{prioridade}.{kind}.PerguntaAtendimentoCliente",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PerguntaAtendimentoCliente": {
+          "$ref": "#/components/messages/PerguntaAtendimentoCliente"
+        }
+      }
+    },
+    "sinal_RespostaAtendimentoCliente": {
+      "address": "sdf.signals.{prioridade}.{kind}.RespostaAtendimentoCliente",
+      "parameters": {
+        "prioridade": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "prioridade do sinal"
+        },
+        "kind": {
+          "description": "natureza do sinal: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "RespostaAtendimentoCliente": {
+          "$ref": "#/components/messages/RespostaAtendimentoCliente"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_PerguntaAtendimentoCliente": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/sinal_PerguntaAtendimentoCliente"
+      },
+      "summary": "Emite PerguntaAtendimentoCliente",
+      "description": "Declarado em `signal_driven/servidor_a2a/servidor.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_PerguntaAtendimentoCliente/messages/PerguntaAtendimentoCliente"
+        }
+      ]
+    },
+    "receive_RespostaAtendimentoCliente": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/sinal_RespostaAtendimentoCliente"
+      },
+      "summary": "Recebe RespostaAtendimentoCliente",
+      "description": "Versão lida: latest. Declarado em `signal_driven/servidor_a2a/servidor.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/sinal_RespostaAtendimentoCliente/messages/RespostaAtendimentoCliente"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "PerguntaAtendimentoCliente": {
+        "name": "PerguntaAtendimentoCliente",
+        "title": "PerguntaAtendimentoCliente",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PerguntaAtendimentoCliente"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "RespostaAtendimentoCliente": {
+        "name": "RespostaAtendimentoCliente",
+        "title": "RespostaAtendimentoCliente",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "RespostaAtendimentoCliente"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}
