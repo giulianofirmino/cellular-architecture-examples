@@ -1,10 +1,9 @@
-"""Database Scalability nos exemplos do Nosso Cinema: réplicas de leitura, sharding, multi-primary e cache."""
+"""Database Scalability nos exemplos do Nosso Cinema: réplicas de leitura, sharding e multi-primary."""
 from __future__ import annotations
 
 import asyncio
 import bisect
 import hashlib
-import json
 import time
 
 
@@ -55,18 +54,6 @@ class MultiPrimario:
     def para_leitura(self):
         return self.primarios[self.regiao_local]             # a leitura usa o primário mais próximo
 # [/livro:db_multi_primario]
-
-
-# [livro:db_cache]
-async def programacao_do_dia(cache, banco, cidade: str, data: str) -> list[dict]:
-    """Cache-Aside: procura no cache; se não encontra, lê do banco e guarda por cinco minutos."""
-    chave = f"programacao:{cidade}:{data}"
-    if (em_cache := await cache.get(chave)) is not None:
-        return json.loads(em_cache)
-    sessoes = await banco.sessoes_do_dia(cidade, data)
-    await cache.set(chave, json.dumps(sessoes), ex=300)
-    return sessoes
-# [/livro:db_cache]
 
 
 class QuorumNaoAtingido(Exception):

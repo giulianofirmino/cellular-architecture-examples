@@ -193,11 +193,30 @@ células: `python cinema.py subir signal_driven --broker kafka` (ou `rabbit-stre
 | Teste | O que cobre |
 |---|---|
 | `nosso_cinema/testes/test_nucleo.py` | o fluxo da compra conduzido pela orquestração, com compensações, em memória |
+| `microservice/testes/test_escala.py` | os padrões de Scalability de Microservice: stateless, availability-based, load-based, weighted round robin, consistent hashing, geolocation routing e rate limiting |
 | `signal_driven/testes/test_signals.py` | os sinais do capítulo (evento, comando, resultado, erro, falha, pergunta, resposta, alerta) |
 | `signal_driven/nats_jetstream/exemplo.py` | os sinais no NATS JetStream: prioridade, ack/nak e deduplicação |
 | `cellular/testes/test_inteligencia.py` | as células de inteligência |
 | `agentic/testes/test_mensageria.py` | a mensageria entre agentes |
 | `legacy_modernization/bilheteria/testes.py` | a bilheteria na modernização (LeMoM) |
+
+### Scalability em Microservice
+
+Os padrões de escala da seção Scalability de Microservice Architecture ficam como exemplos, fora
+dos contêineres do laboratório:
+
+| Padrão | Arquivo |
+|---|---|
+| Horizontal Scaling (stateless) | `microservice/compra_ingressos/adaptadores/saida/escolhas.py` |
+| Autoscaling | `microservice/compra_ingressos/deploy/autoscaling.yaml` |
+| Availability-Based, Load-Based, Weighted Round Robin, Consistent Hashing | `microservice/escala/balanceador.py` |
+| Geolocation Routing | `microservice/escala/regioes.py` |
+| Liveness e Readiness | `microservice/compra_ingressos/adaptadores/entrada/saude.py` e `deploy/deployment.yaml` |
+| Rate Limiting e Throttling | `microservice/escala/limites.py` |
+
+```
+python microservice/testes/test_escala.py
+```
 
 ## Documentação das APIs
 

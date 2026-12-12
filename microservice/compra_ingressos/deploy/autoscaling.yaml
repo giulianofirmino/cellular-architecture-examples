@@ -1,0 +1,21 @@
+# Autoscaling da Compra de Ingressos: CPU com alvo de 60%, entre 4 e 30 instâncias.
+# Sobe rápido e desce devagar. Na abertura das vendas de uma estreia, o mínimo sobe para 10
+# antes da hora marcada (kubectl patch hpa compra-ingressos -p '{"spec":{"minReplicas":10}}').
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: compra-ingressos
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: compra-ingressos}
+  minReplicas: 4            # na abertura de uma estreia, sobe para 10 antes das vendas
+  maxReplicas: 30
+  metrics:
+    - type: Resource
+      resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}
+  behavior:
+    scaleUp:                # sobe rápido: pode dobrar a cada 30 segundos
+      stabilizationWindowSeconds: 0
+      policies: [{type: Percent, value: 100, periodSeconds: 30}]
+    scaleDown:              # desce devagar: 2 por minuto, depois de 5 minutos de carga menor
+      stabilizationWindowSeconds: 300
+      policies: [{type: Pods, value: 2, periodSeconds: 60}]

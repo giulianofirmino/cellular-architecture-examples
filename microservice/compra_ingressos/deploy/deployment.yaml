@@ -1,0 +1,24 @@
+# Deployment da Compra de Ingressos: instâncias stateless, com as três probes.
+# A startup dá até um minuto para iniciar; a readiness tira a instância do load balancer;
+# a liveness a reinicia. O autoscaling.yaml ajusta o número de réplicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compra-ingressos
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: compra-ingressos}}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}   # a nova só entra na escolha quando fica pronta
+  template:
+    metadata: {labels: {app: compra-ingressos}}
+    spec:
+      terminationGracePeriodSeconds: 30               # tempo para terminar as requisições em andamento
+      containers:
+        - name: compra-ingressos
+          image: nosso-cinema/microservice-compra-ingressos
+          ports: [{containerPort: 8080}]
+          resources: {requests: {cpu: 500m, memory: 256Mi}}
+          startupProbe:   {httpGet: {path: /saude/viva, port: 8080}, periodSeconds: 5, failureThreshold: 12}
+          readinessProbe: {httpGet: {path: /saude/pronta, port: 8080}, periodSeconds: 5, failureThreshold: 2}
+          livenessProbe:  {httpGet: {path: /saude/viva, port: 8080}, periodSeconds: 10, failureThreshold: 3}

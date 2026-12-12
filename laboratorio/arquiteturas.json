@@ -26,7 +26,8 @@
       "redis"
     ],
     "testes": [
-      "nosso_cinema/testes/test_nucleo.py"
+      "nosso_cinema/testes/test_nucleo.py",
+      "microservice/testes/test_escala.py"
     ],
     "servicos": {
       "compra-ingressos": {
