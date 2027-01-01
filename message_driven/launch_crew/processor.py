@@ -10,7 +10,7 @@ async def prepare(msg):
     if msg["type"] != "LaunchPlanQuestion":
         return
     result = await launch.akickoff(inputs={"movie": msg["data"]["movie"]})
-    await publish("launch.outbound", {"kind": "answer", "type": "LaunchPlanResponse",
+    await publish("launch.outbound", {"kind": "answer", "type": "LaunchPlanAnswer",
                                            "correlationid": msg["correlationid"], "inreplyto": msg["id"],
                                            "data": {"movie": msg["data"]["movie"], "response": result.raw}})
 # [/book:md_crew]

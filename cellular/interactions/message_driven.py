@@ -60,6 +60,6 @@ class IntelligenceIntelligence:
 def knowledge_found(context):
     @consume("service.inbound")
     async def on_receive(e):
-        if e["type"] == "KnowledgeResponse":
+        if e["type"] == "KnowledgeAnswer":
             await context.add(e["correlationid"], e["data"]["passages"])
 # [/book:302]

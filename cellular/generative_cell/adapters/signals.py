@@ -33,9 +33,9 @@ def receive(signals, serve: Serve, context: Context, policies: Policies):
                                          data={"text": text}))
 
     signals.on("CustomerServiceQuestion", on_receive_message)
-    signals.on("KnowledgeResponse", lambda r: context.add(r.correlationid, r.get("passages")))
+    signals.on("KnowledgeAnswer", lambda r: context.add(r.correlationid, r.get("passages")))
     signals.on("MovieRecommendationAnswer", on_receive_recommendation)
-    signals.on("FraudDetectionResponse", lambda r: policies.adjust(r.correlationid, r.get("score")))
+    signals.on("FraudDetectionAnswer", lambda r: policies.adjust(r.correlationid, r.get("score")))
     signals.on("FraudDetected", lambda a: policies.restrict(a.get("cpf")))
     # [/book:253]
 

@@ -8,7 +8,7 @@ from common.events import EventsInChannel, EventsInKafka
 from common.kafka import producer
 from common.signals import EventsAsSignals
 from common.web import app, http, json, response
-from our_cinema.shopping_cart.application import ApprovePayment, RecordResult, GatewayResponse
+from our_cinema.shopping_cart.application import ApprovePayment, RecordResult, GatewayAnswer
 from our_cinema.memory import EventsInMemory
 
 URL = os.environ.get("URL", "https://shopping-cart.ourcinema.internal")
@@ -19,7 +19,7 @@ def gateway_webhook(record: RecordResult):
     @app.post("/webhooks/gateway")
     async def gateway_result(req):
         r = req.json()
-        await record.execute(r["paymentId"], GatewayResponse(r["status"] == "AUTHORIZED", r.get("authorization")))
+        await record.execute(r["paymentId"], GatewayAnswer(r["status"] == "AUTHORIZED", r.get("authorization")))
         return response(200)
 
 

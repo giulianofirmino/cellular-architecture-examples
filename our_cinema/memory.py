@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from our_cinema.shopping_cart.application import GatewayResponse
+from our_cinema.shopping_cart.application import GatewayAnswer
 from our_cinema.common.memory import CommandsInMemory, EventsInMemory, RepositoryInMemory  # noqa: F401
 from our_cinema.ticket_purchase.application import ShowtimeForPurchase
 
@@ -64,7 +64,7 @@ class FakeGateway:
             self.keys.add(idempotency_key)
             self.charges.append(payment.id)
         approved = payment.amount.cents not in self.reject
-        return GatewayResponse(approved, "AUT-" + payment.id[:6] if approved else None)
+        return GatewayAnswer(approved, "AUT-" + payment.id[:6] if approved else None)
 
     async def charge(self, payment, callback, idempotency_key):
         self.keys.add(idempotency_key)

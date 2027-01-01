@@ -19,7 +19,7 @@ class DocumentIndexed(DomainEvent):
 
 
 @dataclass(frozen=True)
-class KnowledgeResponse(DomainEvent):
+class KnowledgeAnswer(DomainEvent):
     kind = "answer"
     conversation_id: str
     passages: list
@@ -64,7 +64,7 @@ def command_driven(index: Index, fetch: Fetch, channel):
             await index.execute(d["id"], d["text"])
             await results.publish(DocumentIndexed(d["id"]), c)
         elif cmd["kind"] == "question":
-            await results.publish(KnowledgeResponse(c, await fetch.execute(d["question"])), c)
+            await results.publish(KnowledgeAnswer(c, await fetch.execute(d["question"])), c)
     # [/book:262]
 
 
@@ -84,7 +84,7 @@ def signal_driven(index: Index, fetch: Fetch, signals):
     signals.on("SynopsisChanged", lambda e: index.execute(e.get("movieId"), e.get("synopsis")))
 
     async def answer(p):
-        await signals.emit(Signal.answer("KnowledgeResponse", correlationid=p.correlationid,
+        await signals.emit(Signal.answer("KnowledgeAnswer", correlationid=p.correlationid,
                                          data={"passages": await fetch.execute(p.get("question"))}))
     signals.on("KnowledgeQuestion", answer)
     # [/book:264]

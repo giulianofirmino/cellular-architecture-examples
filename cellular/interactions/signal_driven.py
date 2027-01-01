@@ -71,5 +71,5 @@ class IntelligenceIntelligence:
 
 
 def agent_receives_knowledge(signals, context):
-    signals.on("KnowledgeResponse", lambda r: context.add(r.correlationid, r.get("passages")))
+    signals.on("KnowledgeAnswer", lambda r: context.add(r.correlationid, r.get("passages")))
 # [/book:308]

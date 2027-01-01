@@ -4,7 +4,7 @@ import os
 from secrets import token_hex
 
 from common.web import app, json, response
-from our_cinema.shopping_cart.application import ApprovePayment, RecordResult, GatewayResponse
+from our_cinema.shopping_cart.application import ApprovePayment, RecordResult, GatewayAnswer
 
 URL = os.environ.get("URL", "https://shopping-cart.ourcinema.internal")
 
@@ -24,7 +24,7 @@ def routes(approve: ApprovePayment, record_result: RecordResult, webhooks):
     async def gateway_result(req):
         r = req.json()
         await record_result.execute(r["paymentId"],
-                                           GatewayResponse(r["status"] == "AUTHORIZED", r.get("authorization")))
+                                           GatewayAnswer(r["status"] == "AUTHORIZED", r.get("authorization")))
         return response(200)
 
     # [book:22]

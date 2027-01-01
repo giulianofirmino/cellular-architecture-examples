@@ -11,7 +11,7 @@ from ..model import Payment
 
 
 @dataclass(frozen=True)
-class GatewayResponse:
+class GatewayAnswer:
     authorized: bool
     authorization_code: str | None = None
     reason: str = "REJECTED_BY_EMITTER"
@@ -21,7 +21,7 @@ class GatewayUnavailable(Exception):
     ...
 
 class PaymentGateway(Protocol):
-    async def charge_now(self, payment: Payment, idempotency_key: str) -> GatewayResponse: ...
+    async def charge_now(self, payment: Payment, idempotency_key: str) -> GatewayAnswer: ...
     async def charge(self, payment: Payment, callback: str, idempotency_key: str) -> None: ...
     async def refund(self, payment: Payment) -> None: ...
 
@@ -68,10 +68,10 @@ class RecordResult:
     def __init__(self, payments: Payments, events: Events):
         self.payments, self.events = payments, events
 
-    async def execute(self, payment_id: str, response: GatewayResponse) -> Payment:
+    async def execute(self, payment_id: str, response: GatewayAnswer) -> Payment:
         return await self.apply(await self.payments.por_id(payment_id), response)
 
-    async def apply(self, payment: Payment, response: GatewayResponse) -> Payment:
+    async def apply(self, payment: Payment, response: GatewayAnswer) -> Payment:
         event = payment.record_result(response.authorized, response.authorization_code, response.reason)
         await self.payments.save(payment)
         payment.withdraw_events()
@@ -109,4 +109,4 @@ class HoldCpfPayments:
 
 
 __all__ = ["ApprovePayment", "RefundPayment", "PaymentGateway", "GatewayUnavailable", "Payments", "Processed",
-           "RecordResult", "BusinessRule", "HoldCpfPayments", "GatewayResponse"]
+           "RecordResult", "BusinessRule", "HoldCpfPayments", "GatewayAnswer"]

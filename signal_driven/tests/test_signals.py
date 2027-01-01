@@ -146,7 +146,7 @@ async def main():
 
     print("Event and command")
     issuance = stream.connect(Cell.named("ticket-issuance").in_group("Sales").emits("TicketsIssued"))
-    sending = stream.connect(Cell.named("ticket-sending")
+    sending = stream.connect(Cell.named("ticket-delivery")
                             .interested_in("TicketsIssued", where={"channel": "app"}, version="V1"))
     received = []
     sending.on("TicketsIssued", received.append)

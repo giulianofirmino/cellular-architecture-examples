@@ -25,8 +25,8 @@
     "launch_outbound": {
       "address": "launch.outbound",
       "messages": {
-        "LaunchPlanResponse": {
-          "$ref": "#/components/messages/LaunchPlanResponse"
+        "LaunchPlanAnswer": {
+          "$ref": "#/components/messages/LaunchPlanAnswer"
         }
       },
       "description": "Output channel: what the context publishes."
@@ -55,7 +55,7 @@
       "description": "Code: `message_driven/launch_crew/processor.py`, line 13 (`publish`).",
       "messages": [
         {
-          "$ref": "#/channels/launch_outbound/messages/LaunchPlanResponse"
+          "$ref": "#/channels/launch_outbound/messages/LaunchPlanAnswer"
         }
       ]
     }
@@ -111,9 +111,9 @@
           ]
         }
       },
-      "LaunchPlanResponse": {
-        "name": "LaunchPlanResponse",
-        "title": "LaunchPlanResponse",
+      "LaunchPlanAnswer": {
+        "name": "LaunchPlanAnswer",
+        "title": "LaunchPlanAnswer",
         "payload": {
           "type": "object",
           "description": "Envelope CloudEvents",
@@ -130,7 +130,7 @@
             },
             "type": {
               "type": "string",
-              "const": "LaunchPlanResponse"
+              "const": "LaunchPlanAnswer"
             },
             "kind": {
               "type": "string",

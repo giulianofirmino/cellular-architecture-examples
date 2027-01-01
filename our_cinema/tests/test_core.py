@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from our_cinema.shopping_cart.application import (ApprovePayment, RefundPayment,  # noqa: E402
-                                                        RecordResult, GatewayResponse)
+                                                        RecordResult, GatewayAnswer)
 from our_cinema.common.ports import VersionConflict  # noqa: E402
 from our_cinema.ticket_purchase.application import (CancelPurchase, CancelShowtimePurchases,  # noqa: E402
                                                         CompletePurchase, DrivePurchase, ConfirmPurchase,
@@ -144,7 +144,7 @@ async def main():
     print("Asynchronous payment and webhook")
     p = await e.approve.execute("purchase-x", 1000, key="k-x", correlation="c-x", gateway_callback="http://cart/webhooks/gateway")
     check(p.status.value == "PENDING", "with a callback, the payment stays pending")
-    await RecordResult(e.payments, e.events).execute(p.id, GatewayResponse(True, "AUT-1"))
+    await RecordResult(e.payments, e.events).execute(p.id, GatewayAnswer(True, "AUT-1"))
     check(e.events.published[-1][0].type == "PaymentApproved", "the webhook records the result and publishes")
 
     print("Showtime canceled")
