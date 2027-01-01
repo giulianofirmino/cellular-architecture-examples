@@ -1,0 +1,4 @@
+aio-pika
+esdbclient
+grpcio
+protobuf

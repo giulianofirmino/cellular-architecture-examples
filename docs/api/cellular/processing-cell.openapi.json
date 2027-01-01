@@ -1,0 +1,101 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Processing cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `processing-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8104) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/purchases/{id}/seats": {
+      "post": {
+        "summary": "Reserve seats",
+        "description": "Code: `cellular/processing_cell/adapters/styles.py`, line 43 (`reserve_seats`).",
+        "operationId": "reserve_seats_",
+        "tags": [
+          "processing_cell/adapters/styles.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "seats": {}
+                },
+                "required": [
+                  "seats"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/seats/requests": {
+      "post": {
+        "summary": "Request reservation",
+        "description": "Code: `cellular/processing_cell/adapters/styles.py`, line 26 (`request_reservation`).",
+        "operationId": "request_reservation",
+        "tags": [
+          "processing_cell/adapters/styles.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "seats": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "seats"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8104",
+      "description": "container processing-cell (answers 501 until the application runs)"
+    }
+  ]
+}

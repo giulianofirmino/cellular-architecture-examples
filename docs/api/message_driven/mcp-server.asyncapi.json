@@ -1,0 +1,116 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "MCP server · Message-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `message_driven/mcp-server`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "mcp_inbound": {
+      "address": "mcp.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    },
+    "mcp_outbound": {
+      "address": "mcp.outbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    }
+  },
+  "operations": {
+    "receive_mcp_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/mcp_inbound"
+      },
+      "summary": "Consumes from mcp.inbound",
+      "description": "Code: `message_driven/mcp_server/server.py`, line 25 (`consume`).",
+      "messages": [
+        {
+          "$ref": "#/channels/mcp_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_mcp_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mcp_outbound"
+      },
+      "summary": "Publishes to mcp.outbound",
+      "description": "Code: `message_driven/mcp_server/server.py`, line 18 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/mcp_outbound/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

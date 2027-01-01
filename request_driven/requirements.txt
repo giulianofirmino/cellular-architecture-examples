@@ -1,0 +1,4 @@
+httpx
+grpcio
+grpcio-tools
+protobuf

@@ -1,0 +1,7 @@
+aiokafka
+esdbclient
+asyncpg
+motor
+pymongo
+aio-pika
+httpx

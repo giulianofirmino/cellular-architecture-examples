@@ -1,0 +1,71 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Rest gRPC · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · example `rest_grpc`, generated from the code by `lab/generate_docs.py`.\n\nA pattern snippet from the book, not a deployable service: the page shows the contract and each route's file."
+  },
+  "paths": {
+    "/movies/{movie_id}/showtimes": {
+      "get": {
+        "summary": "List showtimes",
+        "description": "Code: `request_driven/rest_grpc/via_rest.py`, line 12 (`list_showtimes`).",
+        "operationId": "list_showtimes",
+        "tags": [
+          "rest_grpc/via_rest.py"
+        ],
+        "parameters": [
+          {
+            "name": "movie_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Deadline",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Response"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false
+}

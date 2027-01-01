@@ -1,0 +1,19 @@
+// [book:st_grpc_proto]
+syntax = "proto3";
+package our_cinema.streaming;
+
+service Showtimes {
+  rpc FetchShowtime (ShowtimeId) returns (Showtime);
+  rpc FollowOccupancy (ShowtimeId) returns (stream Occupancy);
+  rpc SendReads (stream TurnstileRead) returns (Summary);
+  rpc ChooseSeats (stream Choice) returns (stream SeatMap);
+}
+
+message ShowtimeId       { string id = 1; }
+message Showtime         { string id = 1; string movie = 2; string start = 3; }
+message Occupancy       { string showtime_id = 1; int32 available = 2; int32 occupied = 3; }
+message TurnstileRead { string ticket = 1; string turnstile = 2; int64 moment = 3; }
+message Summary         { int32 valid = 1; int32 rejected = 2; }
+message Choice        { string showtime_id = 1; string seat = 2; bool hold = 3; }
+message SeatMap   { string showtime_id = 1; repeated string occupied = 2; }
+// [/book:st_grpc_proto]

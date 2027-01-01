@@ -1,0 +1,76 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ticket purchase · Microservice",
+    "version": "1.0.0",
+    "description": "HTTP routes of `microservice` · service `ticket-purchase`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8101) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "summary": "Live",
+        "description": "Code: `microservice/ticket_purchase/adapters/input/health.py`, line 28 (`live`).",
+        "operationId": "live",
+        "tags": [
+          "ticket_purchase/adapters/input/health.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "live": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Ready",
+        "description": "Code: `microservice/ticket_purchase/adapters/input/health.py`, line 17 (`ready`).",
+        "operationId": "ready",
+        "tags": [
+          "ticket_purchase/adapters/input/health.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ready": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container ticket-purchase (answers 501 until the application runs)"
+    }
+  ]
+}

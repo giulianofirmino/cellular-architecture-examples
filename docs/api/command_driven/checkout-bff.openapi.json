@@ -1,0 +1,89 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Checkout BFF · Command-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `command_driven` · service `checkout-bff`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8101) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/callbacks/responses": {
+      "post": {
+        "summary": "On answer",
+        "description": "Code: `command_driven/checkout_bff/adapters/input/http.py`, line 15 (`on_answer`).",
+        "operationId": "on_answer",
+        "tags": [
+          "checkout_bff/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `reserve.on_receive`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/seats": {
+      "post": {
+        "summary": "Reserve seats",
+        "description": "Code: `command_driven/checkout_bff/adapters/input/http.py`, line 10 (`reserve_seats`).",
+        "operationId": "reserve_seats",
+        "tags": [
+          "checkout_bff/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `reserve.execute`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container checkout-bff (answers 501 until the application runs)"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Presentation cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `presentation-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8101) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/callbacks/responses": {
+      "post": {
+        "summary": "On answer",
+        "description": "Code: `cellular/presentation_cell/adapters/styles.py`, line 91 (`on_answer`).",
+        "operationId": "on_answer",
+        "tags": [
+          "presentation_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {},
+                  "type": {},
+                  "correlationid": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/checkout": {
+      "post": {
+        "summary": "Create purchase",
+        "description": "Code: `cellular/presentation_cell/adapters/styles.py`, line 19 (`create_purchase`).",
+        "operationId": "create_purchase",
+        "tags": [
+          "presentation_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `buy.execute`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/checkout/{id}": {
+      "get": {
+        "summary": "Get purchase",
+        "description": "Code: `cellular/presentation_cell/adapters/styles.py`, line 23 (`get_purchase`).",
+        "operationId": "get_purchase",
+        "tags": [
+          "presentation_cell/adapters/styles.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/purchases": {
+      "post": {
+        "summary": "Purchase return",
+        "description": "Code: `cellular/presentation_cell/adapters/styles.py`, line 47 (`purchase_return`).",
+        "operationId": "purchase_return",
+        "tags": [
+          "presentation_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purchaseId": {},
+                  "status": {}
+                },
+                "required": [
+                  "purchaseId",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container presentation-cell (answers 501 until the application runs)"
+    }
+  ]
+}

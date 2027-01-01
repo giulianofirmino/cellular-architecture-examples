@@ -1,0 +1,47 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "MCP public · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Cell `mcp-public`: the signals it emits and those it receives, as declared in `signal_driven/mcp_server/server.py` and registered in the Signal Registry. The address follows the Signal Stream ingress (sdf.signals.{priority}.{kind}.{type}), the same as the example signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "wildcard": {
+      "address": "sdf.signals.{priority}.{kind}.*",
+      "parameters": {
+        "priority": {},
+        "kind": {}
+      }
+    }
+  },
+  "operations": {
+    "receive_wildcard_0": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/wildcard"
+      },
+      "summary": "Receives the signals of the Public group (command)",
+      "description": "Interest \\\"*\\\" declared in `signal_driven/mcp_server/server.py`."
+    }
+  },
+  "components": {
+    "messages": {}
+  }
+}

@@ -1,0 +1,34 @@
+syntax = "proto3";
+package our_cinema;
+
+// [book:17]
+service MovieManagement {
+  rpc ListShowtimes (ListShowtimesRequest) returns (ListShowtimesReply);
+}
+message ListShowtimesRequest { string movie_id = 1; string data = 2; }
+// [/book:17]
+message Showtime { string id = 1; string movie_id = 2; string screen = 3; string start = 4; int64 price = 5; }
+message ListShowtimesReply { repeated Showtime showtimes = 1; }
+
+service Purchases {
+  rpc Create (CreatePurchaseRequest) returns (PurchaseReply);
+}
+message CreatePurchaseRequest { string customer_id = 1; string showtime_id = 2; repeated string seats = 3; }
+message PurchaseReply { string id = 1; string status = 2; int64 amount = 3; }
+
+service Cart {
+  rpc ApprovePayment (ApprovePaymentRequest) returns (PaymentReply);
+}
+message ApprovePaymentRequest { string purchase_id = 1; int64 amount = 2; string currency = 3; }
+message PaymentReply { string id = 1; string status = 2; }
+
+service Issuance {
+  rpc IssueTickets (IssueTicketsRequest) returns (IssueTicketsReply);
+}
+message IssueTicketsRequest { string purchase_id = 1; string showtime_id = 2; repeated string seats = 3; }
+message IssueTicketsReply { repeated string tickets = 1; }
+
+service Showtimes {
+  rpc Fetch (FetchShowtimeRequest) returns (Showtime);
+}
+message FetchShowtimeRequest { string id = 1; }

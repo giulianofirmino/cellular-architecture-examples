@@ -1,0 +1,115 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Presentation cell · Cellular",
+    "version": "1.0.0",
+    "description": "Channels of `cellular/presentation-cell`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "ticket_checkout_outbound": {
+      "address": "ticket-checkout.outbound",
+      "messages": {
+        "PurchaseUpdated": {
+          "$ref": "#/components/messages/PurchaseUpdated"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    },
+    "ui_notifications_inbound": {
+      "address": "ui-notifications.inbound",
+      "messages": {
+        "PurchaseUpdated": {
+          "$ref": "#/components/messages/PurchaseUpdated"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    }
+  },
+  "operations": {
+    "send_ticket_checkout_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/ticket_checkout_outbound"
+      },
+      "summary": "Publishes to ticket-checkout.outbound",
+      "description": "Code: `cellular/presentation_cell/adapters/styles.py`, line 76 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_checkout_outbound/messages/PurchaseUpdated"
+        }
+      ]
+    },
+    "send_ui_notifications_inbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/ui_notifications_inbound"
+      },
+      "summary": "Publishes to ui-notifications.inbound",
+      "description": "Code: `cellular/presentation_cell/adapters/styles.py`, line 58 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ui_notifications_inbound/messages/PurchaseUpdated"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "PurchaseUpdated": {
+        "name": "PurchaseUpdated",
+        "title": "PurchaseUpdated",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseUpdated"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

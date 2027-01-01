@@ -1,0 +1,737 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Shopping cart · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Cell `shopping-cart` of the Sales group: the signals it emits and those it receives, as declared in `signal_driven/shopping_cart/adapters/signals.py` and registered in the Signal Registry. The address follows the Signal Stream ingress (sdf.signals.{priority}.{kind}.{type}), the same as the example signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "signal_PaymentApproved": {
+      "address": "sdf.signals.{priority}.{kind}.PaymentApproved",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PaymentApproved": {
+          "$ref": "#/components/messages/PaymentApproved"
+        }
+      }
+    },
+    "signal_PaymentDeclined": {
+      "address": "sdf.signals.{priority}.{kind}.PaymentDeclined",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PaymentDeclined": {
+          "$ref": "#/components/messages/PaymentDeclined"
+        }
+      }
+    },
+    "signal_PaymentRefunded": {
+      "address": "sdf.signals.{priority}.{kind}.PaymentRefunded",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PaymentRefunded": {
+          "$ref": "#/components/messages/PaymentRefunded"
+        }
+      }
+    },
+    "signal_PaymentUnavailable": {
+      "address": "sdf.signals.{priority}.{kind}.PaymentUnavailable",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PaymentUnavailable": {
+          "$ref": "#/components/messages/PaymentUnavailable"
+        }
+      }
+    },
+    "signal_ApprovePayment": {
+      "address": "sdf.signals.{priority}.{kind}.ApprovePayment",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "ApprovePayment": {
+          "$ref": "#/components/messages/ApprovePayment"
+        }
+      }
+    },
+    "signal_FraudDetected": {
+      "address": "sdf.signals.{priority}.{kind}.FraudDetected",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "FraudDetected": {
+          "$ref": "#/components/messages/FraudDetected"
+        }
+      }
+    },
+    "signal_RefundPayment": {
+      "address": "sdf.signals.{priority}.{kind}.RefundPayment",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "RefundPayment": {
+          "$ref": "#/components/messages/RefundPayment"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_PaymentApproved": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_PaymentApproved"
+      },
+      "summary": "Emits PaymentApproved",
+      "description": "Declared in `signal_driven/shopping_cart/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_PaymentApproved/messages/PaymentApproved"
+        }
+      ]
+    },
+    "send_PaymentDeclined": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_PaymentDeclined"
+      },
+      "summary": "Emits PaymentDeclined",
+      "description": "Declared in `signal_driven/shopping_cart/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_PaymentDeclined/messages/PaymentDeclined"
+        }
+      ]
+    },
+    "send_PaymentRefunded": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_PaymentRefunded"
+      },
+      "summary": "Emits PaymentRefunded",
+      "description": "Declared in `signal_driven/shopping_cart/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_PaymentRefunded/messages/PaymentRefunded"
+        }
+      ]
+    },
+    "send_PaymentUnavailable": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_PaymentUnavailable"
+      },
+      "summary": "Emits PaymentUnavailable",
+      "description": "Declared in `signal_driven/shopping_cart/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_PaymentUnavailable/messages/PaymentUnavailable"
+        }
+      ]
+    },
+    "receive_ApprovePayment": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_ApprovePayment"
+      },
+      "summary": "Receives ApprovePayment",
+      "description": "Version read: latest. Declared in `signal_driven/shopping_cart/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_ApprovePayment/messages/ApprovePayment"
+        }
+      ]
+    },
+    "receive_FraudDetected": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_FraudDetected"
+      },
+      "summary": "Receives FraudDetected",
+      "description": "Version read: latest. Declared in `signal_driven/shopping_cart/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_FraudDetected/messages/FraudDetected"
+        }
+      ]
+    },
+    "receive_RefundPayment": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_RefundPayment"
+      },
+      "summary": "Receives RefundPayment",
+      "description": "Version read: latest. Declared in `signal_driven/shopping_cart/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_RefundPayment/messages/RefundPayment"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "PaymentApproved": {
+        "name": "PaymentApproved",
+        "title": "PaymentApproved",
+        "summary": "PaymentApproved(purchase_id: 'str', payment_id: 'str', amount: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PaymentApproved"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "paymentId": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PaymentDeclined": {
+        "name": "PaymentDeclined",
+        "title": "PaymentDeclined",
+        "summary": "PaymentDeclined(purchase_id: 'str', payment_id: 'str', code: 'str', reason: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PaymentDeclined"
+            },
+            "kind": {
+              "type": "string",
+              "const": "error"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "paymentId": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PaymentRefunded": {
+        "name": "PaymentRefunded",
+        "title": "PaymentRefunded",
+        "summary": "PaymentRefunded(purchase_id: 'str', payment_id: 'str', amount: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PaymentRefunded"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "paymentId": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PaymentUnavailable": {
+        "name": "PaymentUnavailable",
+        "title": "PaymentUnavailable",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PaymentUnavailable"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "ApprovePayment": {
+        "name": "ApprovePayment",
+        "title": "ApprovePayment",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ApprovePayment"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "FraudDetected": {
+        "name": "FraudDetected",
+        "title": "FraudDetected",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "FraudDetected"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "RefundPayment": {
+        "name": "RefundPayment",
+        "title": "RefundPayment",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "RefundPayment"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,663 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Service agent · Event-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `event_driven/service-agent`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "service_outbound": {
+      "address": "service.outbound",
+      "messages": {
+        "CustomerServiceAnswer": {
+          "$ref": "#/components/messages/CustomerServiceAnswer"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    },
+    "ticket_purchase_outbound": {
+      "address": "ticket-purchase.outbound",
+      "messages": {
+        "SeatsReserved": {
+          "$ref": "#/components/messages/SeatsReserved"
+        },
+        "PurchaseCanceled": {
+          "$ref": "#/components/messages/PurchaseCanceled"
+        },
+        "PurchaseCompleted": {
+          "$ref": "#/components/messages/PurchaseCompleted"
+        },
+        "PurchaseConfirmed": {
+          "$ref": "#/components/messages/PurchaseConfirmed"
+        },
+        "PurchaseCreated": {
+          "$ref": "#/components/messages/PurchaseCreated"
+        },
+        "PurchaseExpired": {
+          "$ref": "#/components/messages/PurchaseExpired"
+        },
+        "PurchaseSuspended": {
+          "$ref": "#/components/messages/PurchaseSuspended"
+        },
+        "ReservationRejected": {
+          "$ref": "#/components/messages/ReservationRejected"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    }
+  },
+  "operations": {
+    "send_service_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/service_outbound"
+      },
+      "summary": "Publishes to service.outbound",
+      "description": "Code: `event_driven/service_agent/agent.py`, line 40 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/service_outbound/messages/CustomerServiceAnswer"
+        }
+      ]
+    },
+    "receive_ticket_purchase_outbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/ticket_purchase_outbound"
+      },
+      "summary": "Consumes from ticket-purchase.outbound",
+      "description": "Code: `event_driven/service_agent/agent.py`, line 51 (`consume`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/SeatsReserved"
+        },
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/PurchaseCanceled"
+        },
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/PurchaseCompleted"
+        },
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/PurchaseConfirmed"
+        },
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/PurchaseCreated"
+        },
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/PurchaseExpired"
+        },
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/PurchaseSuspended"
+        },
+        {
+          "$ref": "#/channels/ticket_purchase_outbound/messages/ReservationRejected"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "CustomerServiceAnswer": {
+        "name": "CustomerServiceAnswer",
+        "title": "CustomerServiceAnswer",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CustomerServiceAnswer"
+            },
+            "kind": {
+              "type": "string",
+              "const": "answer"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "SeatsReserved": {
+        "name": "SeatsReserved",
+        "title": "SeatsReserved",
+        "summary": "SeatsReserved(purchase_id: 'str', showtime_id: 'str', seats: 'list[str]', amount: 'int', tickets: 'list[dict]')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "SeatsReserved"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "showtimeId": {
+                  "type": "string"
+                },
+                "seats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "amount": {
+                  "type": "integer"
+                },
+                "tickets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseCanceled": {
+        "name": "PurchaseCanceled",
+        "title": "PurchaseCanceled",
+        "summary": "PurchaseCanceled(purchase_id: 'str', showtime_id: 'str', seats: 'list[str]', reason: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseCanceled"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "showtimeId": {
+                  "type": "string"
+                },
+                "seats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseCompleted": {
+        "name": "PurchaseCompleted",
+        "title": "PurchaseCompleted",
+        "summary": "PurchaseCompleted(purchase_id: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseCompleted"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseConfirmed": {
+        "name": "PurchaseConfirmed",
+        "title": "PurchaseConfirmed",
+        "summary": "PurchaseConfirmed(purchase_id: 'str', customer_id: 'str', showtime_id: 'str', seats: 'list[str]', amount: 'int')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseConfirmed"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "customerId": {
+                  "type": "string"
+                },
+                "showtimeId": {
+                  "type": "string"
+                },
+                "seats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseCreated": {
+        "name": "PurchaseCreated",
+        "title": "PurchaseCreated",
+        "summary": "PurchaseCreated(purchase_id: 'str', customer_id: 'str', showtime_id: 'str', cpf: 'str | None' = None)",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseCreated"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "customerId": {
+                  "type": "string"
+                },
+                "showtimeId": {
+                  "type": "string"
+                },
+                "cpf": {}
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseExpired": {
+        "name": "PurchaseExpired",
+        "title": "PurchaseExpired",
+        "summary": "PurchaseExpired(purchase_id: 'str', showtime_id: 'str', seats: 'list[str]', expired_at: 'datetime')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseExpired"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "showtimeId": {
+                  "type": "string"
+                },
+                "seats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "expiredAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseSuspended": {
+        "name": "PurchaseSuspended",
+        "title": "PurchaseSuspended",
+        "summary": "PurchaseSuspended(purchase_id: 'str', reason: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseSuspended"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "ReservationRejected": {
+        "name": "ReservationRejected",
+        "title": "ReservationRejected",
+        "summary": "ReservationRejected(purchase_id: 'str', code: 'str', reason: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ReservationRejected"
+            },
+            "kind": {
+              "type": "string",
+              "const": "error"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

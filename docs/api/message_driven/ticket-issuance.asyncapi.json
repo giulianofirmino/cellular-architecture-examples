@@ -1,0 +1,116 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Ticket issuance · Message-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `message_driven/ticket-issuance`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "ticket_issuance_inbound": {
+      "address": "ticket-issuance.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    },
+    "ticket_issuance_inbound_dls": {
+      "address": "ticket-issuance.inbound.dls",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    }
+  },
+  "operations": {
+    "receive_ticket_issuance_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/ticket_issuance_inbound"
+      },
+      "summary": "Consumes from ticket-issuance.inbound",
+      "description": "Code: `message_driven/ticket_issuance/adapters/input/command_handler.py`, line 22 (`consume`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_issuance_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_ticket_issuance_inbound_dls": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/ticket_issuance_inbound_dls"
+      },
+      "summary": "Publishes to ticket-issuance.inbound.dls",
+      "description": "Code: `message_driven/ticket_issuance/adapters/input/command_handler.py`, line 28 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_issuance_inbound_dls/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

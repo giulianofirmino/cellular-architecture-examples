@@ -1,0 +1,11 @@
+{
+  "hostApi": "3.2",
+  "microApps": [
+    { "id": "checkout", "version": "7.4.0", "package": "https://cdn.ourcinema.com.br/microapps/checkout-7.4.0.zip",
+      "hostApiMin": "3.0", "sha256": "9f2c...e1" },
+    { "id": "concession_stand", "version": "2.3.0", "package": "https://cdn.ourcinema.com.br/microapps/concession-stand-2.3.0.zip",
+      "hostApiMin": "3.2", "sha256": "41ab...07", "releasedFor": 0.10 },
+    { "id": "my-tickets", "version": "1.9.2", "package": "https://cdn.ourcinema.com.br/microapps/my-tickets-1.9.2.zip",
+      "hostApiMin": "2.8", "sha256": "c3d0...5a" }
+  ]
+}

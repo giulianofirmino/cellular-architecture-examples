@@ -1,0 +1,84 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BFF · Event-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `event_driven` · service `bff`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8101) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/purchases": {
+      "post": {
+        "summary": "Create",
+        "description": "Code: `event_driven/bff/adapters/input/http.py`, line 11 (`create`).",
+        "operationId": "create",
+        "tags": [
+          "bff/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `buy.execute`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}": {
+      "get": {
+        "summary": "Purchase",
+        "description": "Code: `event_driven/bff/adapters/input/http.py`, line 15 (`purchase`).",
+        "operationId": "purchase",
+        "tags": [
+          "bff/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container bff (answers 501 until the application runs)"
+    }
+  ]
+}

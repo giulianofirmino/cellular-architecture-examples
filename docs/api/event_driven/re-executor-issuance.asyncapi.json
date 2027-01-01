@@ -1,0 +1,94 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Re executor issuance · Event-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `event_driven/re-executor-issuance`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "ticket_issuance_outbound_dls": {
+      "address": "ticket-issuance.outbound.dls",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    }
+  },
+  "operations": {
+    "receive_ticket_issuance_outbound_dls": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/ticket_issuance_outbound_dls"
+      },
+      "summary": "Consumes from ticket-issuance.outbound.dls",
+      "description": "Code: `event_driven/re_executor_issuance/re_executor.py`, line 14 (`consumer`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_issuance_outbound_dls/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2111 @@
+{
+  "architectures": [
+    {
+      "id": "monolithic",
+      "name": "Monolithic",
+      "description": "Modular monolith: Our Cinema's modules in a single process, connected through ACLs.",
+      "infra": [],
+      "applications": {
+        "monolith": {
+          "name": "Monolith",
+          "type": "service",
+          "port": 8101,
+          "folder": "monolithic",
+          "executable": true,
+          "openapi": "api/monolithic/monolith.openapi.json",
+          "routes": 4
+        }
+      }
+    },
+    {
+      "id": "microservice",
+      "name": "Microservice",
+      "description": "One service per context, each with its own database (database per service), Redis for locks.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "redis"
+      ],
+      "applications": {
+        "ticket-purchase": {
+          "name": "Ticket purchase",
+          "type": "service",
+          "port": 8101,
+          "folder": "microservice/ticket_purchase",
+          "executable": false,
+          "openapi": "api/microservice/ticket-purchase.openapi.json",
+          "routes": 2,
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/showtimes/{showtime_id}",
+              "code": "microservice/ticket_purchase/adapters/output/movie_management.py:19"
+            }
+          ]
+        },
+        "movie-management": {
+          "name": "Movie management",
+          "type": "service",
+          "port": 8102,
+          "folder": "microservice/movie_management",
+          "executable": false,
+          "openapi": "api/microservice/movie-management.openapi.json",
+          "routes": 2
+        },
+        "scale": {
+          "name": "Scale",
+          "type": "example",
+          "openapi": "api/microservice/scale.openapi.json",
+          "routes": 1
+        },
+        "transactions": {
+          "name": "Transactions",
+          "type": "example",
+          "openapi": "api/microservice/transactions.openapi.json",
+          "routes": 10,
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{TM}/transactions/{gtrid}/confirm",
+              "code": "microservice/transactions/centralizacional.py:25"
+            },
+            {
+              "method": "POST",
+              "url": "{TM}/transactions/{gtrid}/parts",
+              "code": "microservice/transactions/centralizacional.py:41"
+            },
+            {
+              "method": "POST",
+              "url": "{service}/transactions/{t['id']}/confirm",
+              "code": "microservice/transactions/centralizacional.py:72"
+            },
+            {
+              "method": "POST",
+              "url": "{service}/transactions/{t['id']}/undo",
+              "code": "microservice/transactions/centralizacional.py:82"
+            },
+            {
+              "method": "POST",
+              "url": "{TM}/transactions/{gtrid}/undo",
+              "code": "microservice/transactions/centralizacional.py:23"
+            },
+            {
+              "method": "POST",
+              "url": "{TM}/transactions",
+              "code": "microservice/transactions/centralizacional.py:17"
+            },
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases",
+              "code": "microservice/transactions/centralizacional.py:20"
+            },
+            {
+              "method": "POST",
+              "url": "{CART}/payments",
+              "code": "microservice/transactions/centralizacional.py:21"
+            },
+            {
+              "method": "POST",
+              "url": "{TM}/transactions/{gtrid}/parts",
+              "code": "microservice/transactions/centralizacional_open.py:22"
+            },
+            {
+              "method": "POST",
+              "url": "{TM}/transactions/{gtrid}/locks",
+              "code": "microservice/transactions/centralizacional_restore.py:17"
+            },
+            {
+              "method": "POST",
+              "url": "{TM}/transactions/{gtrid}/parts",
+              "code": "microservice/transactions/centralizacional_restore.py:28"
+            },
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases",
+              "code": "microservice/transactions/compensacional.py:11"
+            },
+            {
+              "method": "POST",
+              "url": "{CART}/payments",
+              "code": "microservice/transactions/compensacional.py:14"
+            },
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases/{purchase['id']}/cancellation",
+              "code": "microservice/transactions/compensacional.py:17"
+            },
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/seat-reservations",
+              "code": "microservice/transactions/confirmacional.py:13"
+            },
+            {
+              "method": "POST",
+              "url": "{CART}/pre-authorizations",
+              "code": "microservice/transactions/confirmacional.py:15"
+            },
+            {
+              "method": "PUT",
+              "url": "reservation",
+              "code": "microservice/transactions/confirmacional.py:22"
+            },
+            {
+              "method": "DELETE",
+              "url": "reservation",
+              "code": "microservice/transactions/confirmacional.py:19"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "micro_frontends",
+      "name": "Micro Frontends",
+      "description": "Shell and micro frontends; the shell uses the same HTTP abstraction, the micro frontends are in react/.",
+      "infra": [],
+      "applications": {
+        "shell": {
+          "name": "Shell",
+          "type": "service",
+          "port": 8101,
+          "folder": "micro_frontends/shell",
+          "executable": false,
+          "openapi": "api/micro_frontends/shell.openapi.json",
+          "routes": 1,
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{TEAMS[team]}/fragments/{name}",
+              "code": "micro_frontends/shell/adapters/output/fragments.py:14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "request_driven",
+      "name": "Request-Driven",
+      "description": "Synchronous calls: REST, gRPC, GraphQL, callbacks, API Gateway and BFF.",
+      "infra": [
+        "postgres"
+      ],
+      "applications": {
+        "bff": {
+          "name": "BFF",
+          "type": "service",
+          "port": 8101,
+          "folder": "request_driven/bff",
+          "executable": false,
+          "openapi": "api/request_driven/bff.openapi.json",
+          "routes": 8,
+          "grpc": {
+            "offers": [],
+            "consumes": [
+              {
+                "service": "MovieManagement",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/bff/adapters/output/services.py:49"
+              },
+              {
+                "service": "Purchases",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/bff/adapters/output/services.py:16"
+              }
+            ]
+          },
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{PURCHASES}/purchases",
+              "code": "request_driven/bff/adapters/output/services.py:27"
+            },
+            {
+              "method": "GET",
+              "url": "{PURCHASES}/purchases",
+              "code": "request_driven/bff/adapters/output/services.py:30"
+            },
+            {
+              "method": "POST",
+              "url": "{CART}/payments",
+              "code": "request_driven/bff/adapters/output/services.py:35"
+            },
+            {
+              "method": "GET",
+              "url": "{CART}/payments",
+              "code": "request_driven/bff/adapters/output/services.py:39"
+            },
+            {
+              "method": "GET",
+              "url": "{ISSUANCE}/tickets",
+              "code": "request_driven/bff/adapters/output/services.py:44"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIES}/movies",
+              "code": "request_driven/bff/adapters/output/services.py:61"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIES}/showtimes",
+              "code": "request_driven/bff/adapters/output/services.py:64"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIES}/movies",
+              "code": "request_driven/bff/adapters/output/services.py:67"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/v1/cinemas",
+              "code": "request_driven/bff/screens.py:24"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/v1/showtimes",
+              "code": "request_driven/bff/screens.py:30"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/v1/cinemas",
+              "code": "request_driven/bff/screens.py:14"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/v1/formats",
+              "code": "request_driven/bff/screens.py:15"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/v1/showtimes",
+              "code": "request_driven/bff/screens.py:16"
+            }
+          ]
+        },
+        "app-bff": {
+          "name": "App BFF",
+          "type": "service",
+          "port": 8102,
+          "folder": "request_driven/app_bff",
+          "executable": false,
+          "openapi": "api/request_driven/app-bff.openapi.json",
+          "routes": 1,
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{ISSUANCE}/tickets",
+              "code": "request_driven/app_bff/adapters/input/http.py:15"
+            }
+          ]
+        },
+        "orchestration-control": {
+          "name": "Orchestration control",
+          "type": "service",
+          "port": 8103,
+          "folder": "request_driven/orchestration_control",
+          "executable": false,
+          "openapi": "api/request_driven/orchestration-control.openapi.json",
+          "routes": 3,
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "url.format(**flow['payload'])",
+              "code": "request_driven/orchestration_control/flows.py:25"
+            },
+            {
+              "method": "POST",
+              "url": "BFF",
+              "code": "request_driven/orchestration_control/flows.py:51"
+            },
+            {
+              "method": "POST",
+              "url": "BFF",
+              "code": "request_driven/orchestration_control/flows.py:67"
+            }
+          ]
+        },
+        "ticket-purchase": {
+          "name": "Ticket purchase",
+          "type": "service",
+          "port": 8104,
+          "folder": "request_driven/ticket_purchase",
+          "executable": false,
+          "openapi": "api/request_driven/ticket-purchase.openapi.json",
+          "routes": 4,
+          "grpc": {
+            "offers": [
+              {
+                "service": "Purchases",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/ticket_purchase/adapters/input/grpc.py:11"
+              }
+            ],
+            "consumes": [
+              {
+                "service": "Cart",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/ticket_purchase/adapters/output/cart.py:20"
+              },
+              {
+                "service": "Issuance",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/ticket_purchase/adapters/output/issuance.py:9"
+              },
+              {
+                "service": "Showtimes",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/ticket_purchase/adapters/output/movie_management.py:14"
+              }
+            ]
+          },
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{SHOWTIMES}/showtimes/{req.params['id']}",
+              "code": "request_driven/ticket_purchase/adapters/input/http.py:69"
+            },
+            {
+              "method": "POST",
+              "url": "{SHOPPING_CART}/webhooks",
+              "code": "request_driven/ticket_purchase/adapters/output/cart.py:86"
+            },
+            {
+              "method": "POST",
+              "url": "{SHOPPING_CART}/payments",
+              "code": "request_driven/ticket_purchase/adapters/output/cart.py:73"
+            },
+            {
+              "method": "POST",
+              "url": "{SHOPPING_CART}/payments/{payload['purchaseId']}/refund",
+              "code": "request_driven/ticket_purchase/adapters/output/cart.py:69"
+            },
+            {
+              "method": "POST",
+              "url": "{FRAUD_DETECTION}/analyses",
+              "code": "request_driven/ticket_purchase/adapters/output/fraud_detection.py:24"
+            }
+          ]
+        },
+        "shopping-cart": {
+          "name": "Shopping cart",
+          "type": "service",
+          "port": 8105,
+          "folder": "request_driven/shopping_cart",
+          "executable": false,
+          "openapi": "api/request_driven/shopping-cart.openapi.json",
+          "routes": 3
+        },
+        "ticket-issuance": {
+          "name": "Ticket issuance",
+          "type": "service",
+          "port": 8106,
+          "folder": "request_driven/ticket_issuance",
+          "executable": false,
+          "grpc": {
+            "offers": [
+              {
+                "service": "Issuance",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/ticket_issuance/adapters/input/grpc.py:34"
+              }
+            ],
+            "consumes": []
+          }
+        },
+        "movie-management": {
+          "name": "Movie management",
+          "type": "service",
+          "port": 8107,
+          "folder": "request_driven/movie_management",
+          "executable": false,
+          "grpc": {
+            "offers": [
+              {
+                "service": "MovieManagement",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/movie_management/adapters/input/grpc.py:7"
+              }
+            ],
+            "consumes": []
+          }
+        },
+        "my-tickets-vas": {
+          "name": "My tickets VAS",
+          "type": "service",
+          "port": 8108,
+          "folder": "request_driven/my_tickets_vas",
+          "executable": false,
+          "openapi": "api/request_driven/my-tickets-vas.openapi.json",
+          "routes": 1
+        },
+        "showtime-vas": {
+          "name": "Showtime VAS",
+          "type": "service",
+          "port": 8109,
+          "folder": "request_driven/showtime_vas",
+          "executable": false,
+          "openapi": "api/request_driven/showtime-vas.openapi.json",
+          "routes": 1,
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{MOVIES}/showtimes/{showtime_id}",
+              "code": "request_driven/showtime_vas/adapters/output/services.py:14"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIES}/movies/{movie_id}",
+              "code": "request_driven/showtime_vas/adapters/output/services.py:18"
+            },
+            {
+              "method": "GET",
+              "url": "{SCREENS}/showtimes/{showtime_id}/seats",
+              "code": "request_driven/showtime_vas/adapters/output/services.py:21"
+            },
+            {
+              "method": "GET",
+              "url": "{PRICES}/showtimes/{showtime_id}",
+              "code": "request_driven/showtime_vas/adapters/output/services.py:25"
+            }
+          ]
+        },
+        "antipatterns": {
+          "name": "Antipatterns",
+          "type": "example",
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{SHOPPING_CART}/payments/{payment_id}",
+              "code": "request_driven/antipatterns/polling_payment.py:11"
+            }
+          ]
+        },
+        "communication": {
+          "name": "Communication",
+          "type": "example",
+          "openapi": "api/request_driven/communication.openapi.json",
+          "routes": 5,
+          "asyncapi": [
+            {
+              "title": "Communication",
+              "file": "api/request_driven/communication.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{CART}/v1/payments",
+              "code": "request_driven/communication/polling.py:37"
+            },
+            {
+              "method": "GET",
+              "url": "{CART}{status}",
+              "code": "request_driven/communication/polling.py:41"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/v1/showtimes/{req.params['id']}",
+              "code": "request_driven/communication/response.py:11"
+            }
+          ]
+        },
+        "preparation": {
+          "name": "Preparation",
+          "type": "example",
+          "openapi": "api/request_driven/preparation.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "Preparation",
+              "file": "api/request_driven/preparation.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{ISSUANCE}/tickets",
+              "code": "request_driven/preparation/inbound_outbound.py:37"
+            }
+          ]
+        },
+        "queries": {
+          "name": "Queries",
+          "type": "example",
+          "openapi": "api/request_driven/queries.openapi.json",
+          "routes": 3
+        },
+        "rest_grpc": {
+          "name": "Rest gRPC",
+          "type": "example",
+          "openapi": "api/request_driven/rest_grpc.openapi.json",
+          "routes": 1,
+          "grpc": {
+            "offers": [
+              {
+                "service": "MovieManagement",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/rest_grpc/via_grpc.py:7"
+              }
+            ],
+            "consumes": [
+              {
+                "service": "MovieManagement",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "request_driven/rest_grpc/via_grpc.py:32"
+              }
+            ]
+          },
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{MOVIE_MANAGEMENT}/movies/{movie_id}/showtimes",
+              "code": "request_driven/rest_grpc/via_rest.py:26"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "event_driven",
+      "name": "Event-Driven",
+      "description": "Events on Kafka, Outbox, CDC, Event Sourcing on EventStoreDB and projections on MongoDB.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "kafka",
+        "eventstoredb",
+        "rabbitmq"
+      ],
+      "applications": {
+        "bff": {
+          "name": "BFF",
+          "type": "service",
+          "port": 8101,
+          "folder": "event_driven/bff",
+          "executable": false,
+          "openapi": "api/event_driven/bff.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "BFF",
+              "file": "api/event_driven/bff.asyncapi.json",
+              "channels": 1
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{TICKET_PURCHASE}/purchases",
+              "code": "event_driven/bff/adapters/output/read.py:24"
+            }
+          ]
+        },
+        "ticket-purchase": {
+          "name": "Ticket purchase",
+          "type": "service",
+          "port": 8102,
+          "folder": "event_driven/ticket_purchase",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Ticket purchase",
+              "file": "api/event_driven/ticket-purchase.asyncapi.json",
+              "channels": 3
+            }
+          ]
+        },
+        "ticket-issuance": {
+          "name": "Ticket issuance",
+          "type": "service",
+          "port": 8103,
+          "folder": "event_driven/ticket_issuance",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Ticket issuance",
+              "file": "api/event_driven/ticket-issuance.asyncapi.json",
+              "channels": 8
+            }
+          ]
+        },
+        "my-tickets-vas": {
+          "name": "My tickets VAS",
+          "type": "service",
+          "port": 8104,
+          "folder": "event_driven/my_tickets_vas",
+          "executable": false,
+          "openapi": "api/event_driven/my-tickets-vas.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "My tickets VAS",
+              "file": "api/event_driven/my-tickets-vas.asyncapi.json",
+              "channels": 4
+            }
+          ]
+        },
+        "showtime-occupancy": {
+          "name": "Showtime occupancy",
+          "type": "service",
+          "port": 8105,
+          "folder": "event_driven/showtime_occupancy",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Showtime occupancy",
+              "file": "api/event_driven/showtime-occupancy.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "purchase-composer": {
+          "name": "Purchase composer",
+          "type": "service",
+          "port": 8106,
+          "folder": "event_driven/purchase_composer",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Purchase composer",
+              "file": "api/event_driven/purchase-composer.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "merge-showcase": {
+          "name": "Merge showcase",
+          "type": "service",
+          "port": 8107,
+          "folder": "event_driven/merge_showcase",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Merge showcase",
+              "file": "api/event_driven/merge-showcase.asyncapi.json",
+              "channels": 3
+            }
+          ]
+        },
+        "notification": {
+          "name": "Notification",
+          "type": "service",
+          "port": 8108,
+          "folder": "event_driven/notification",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Notification",
+              "file": "api/event_driven/notification.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "analytics": {
+          "name": "Analytics",
+          "type": "service",
+          "port": 8109,
+          "folder": "event_driven/analytics",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Analytics",
+              "file": "api/event_driven/analytics.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "ticket-issuance-subscriber": {
+          "name": "Ticket issuance subscriber",
+          "type": "service",
+          "port": 8110,
+          "folder": "event_driven/ticket_issuance_subscriber",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Ticket issuance subscriber",
+              "file": "api/event_driven/ticket-issuance-subscriber.asyncapi.json",
+              "channels": 1
+            }
+          ],
+          "grpc": {
+            "offers": [],
+            "consumes": [
+              {
+                "service": "Issuance",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "event_driven/ticket_issuance_subscriber/subscriber.py:9"
+              }
+            ]
+          }
+        },
+        "re-executor-issuance": {
+          "name": "Re executor issuance",
+          "type": "service",
+          "port": 8111,
+          "folder": "event_driven/re_executor_issuance",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Re executor issuance",
+              "file": "api/event_driven/re-executor-issuance.asyncapi.json",
+              "channels": 1
+            }
+          ],
+          "grpc": {
+            "offers": [],
+            "consumes": [
+              {
+                "service": "Issuance",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "event_driven/re_executor_issuance/re_executor.py:13"
+              }
+            ]
+          }
+        },
+        "ticket-sink": {
+          "name": "Ticket sink",
+          "type": "service",
+          "port": 8112,
+          "folder": "event_driven/ticket_sink",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Ticket sink",
+              "file": "api/event_driven/ticket-sink.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "service-agent": {
+          "name": "Service agent",
+          "type": "service",
+          "port": 8113,
+          "folder": "event_driven/service_agent",
+          "executable": false,
+          "openapi": "api/event_driven/service-agent.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "Service agent",
+              "file": "api/event_driven/service-agent.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases/{input['purchaseId']}/exchange",
+              "code": "event_driven/service_agent/agent.py:30"
+            }
+          ]
+        },
+        "exchange-agent": {
+          "name": "Exchange agent",
+          "type": "service",
+          "port": 8114,
+          "folder": "event_driven/exchange_agent",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Exchange agent",
+              "file": "api/event_driven/exchange-agent.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{CINEMA}/movies/{movie_id}/showtimes",
+              "code": "event_driven/exchange_agent/agent.py:24"
+            },
+            {
+              "method": "GET",
+              "url": "{CINEMA}/customers/{customer_id}/preferences",
+              "code": "event_driven/exchange_agent/agent.py:28"
+            }
+          ]
+        },
+        "a2a-server": {
+          "name": "A2A server",
+          "type": "service",
+          "port": 8115,
+          "folder": "event_driven/a2a_server",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "A2A server",
+              "file": "api/event_driven/a2a-server.asyncapi.json",
+              "channels": 1
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{AGENT}/conversations/questions",
+              "code": "event_driven/a2a_server/server.py:15"
+            }
+          ]
+        },
+        "mcp-server": {
+          "name": "MCP server",
+          "type": "service",
+          "port": 8116,
+          "folder": "event_driven/mcp_server",
+          "executable": false,
+          "openapi": "api/event_driven/mcp-server.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "MCP server",
+              "file": "api/event_driven/mcp-server.asyncapi.json",
+              "channels": 1
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases/{args['purchaseId']}/exchange",
+              "code": "event_driven/mcp_server/server.py:46"
+            },
+            {
+              "method": "DELETE",
+              "url": "{PURCHASES}/purchases/{t['purchaseId']}/exchange",
+              "code": "event_driven/mcp_server/server.py:73"
+            },
+            {
+              "method": "GET",
+              "url": "{READ}/purchases/{args['purchaseId']}",
+              "code": "event_driven/mcp_server/server.py:40"
+            }
+          ]
+        },
+        "antipatterns": {
+          "name": "Antipatterns",
+          "type": "example",
+          "asyncapi": [
+            {
+              "title": "Antipatterns",
+              "file": "api/event_driven/antipatterns.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "command_driven",
+      "name": "Command-Driven",
+      "description": "Commands addressed to the executor (Actor Model), with EventStoreDB and RabbitMQ.",
+      "infra": [
+        "postgres",
+        "eventstoredb",
+        "rabbitmq"
+      ],
+      "applications": {
+        "checkout-bff": {
+          "name": "Checkout BFF",
+          "type": "service",
+          "port": 8101,
+          "folder": "command_driven/checkout_bff",
+          "executable": false,
+          "openapi": "api/command_driven/checkout-bff.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Checkout BFF",
+              "file": "api/command_driven/checkout-bff.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "ticket-purchase": {
+          "name": "Ticket purchase",
+          "type": "service",
+          "port": 8102,
+          "folder": "command_driven/ticket_purchase",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Ticket purchase",
+              "file": "api/command_driven/ticket-purchase.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "shopping-cart": {
+          "name": "Shopping cart",
+          "type": "service",
+          "port": 8103,
+          "folder": "command_driven/shopping_cart",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Shopping cart",
+              "file": "api/command_driven/shopping-cart.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "my-tickets-vas": {
+          "name": "My tickets VAS",
+          "type": "service",
+          "port": 8104,
+          "folder": "command_driven/my_tickets_vas",
+          "executable": false,
+          "openapi": "api/command_driven/my-tickets-vas.openapi.json",
+          "routes": 5,
+          "asyncapi": [
+            {
+              "title": "My tickets VAS",
+              "file": "api/command_driven/my-tickets-vas.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "command-router": {
+          "name": "Command router",
+          "type": "service",
+          "port": 8105,
+          "folder": "command_driven/command_router",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Command router",
+              "file": "api/command_driven/command-router.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "payment-subscriber": {
+          "name": "Payment subscriber",
+          "type": "service",
+          "port": 8106,
+          "folder": "command_driven/payment_subscriber",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Payment subscriber",
+              "file": "api/command_driven/payment-subscriber.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "re-executor-payments": {
+          "name": "Re executor payments",
+          "type": "service",
+          "port": 8107,
+          "folder": "command_driven/re_executor_payments",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Re executor payments",
+              "file": "api/command_driven/re-executor-payments.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "service-agent": {
+          "name": "Service agent",
+          "type": "service",
+          "port": 8108,
+          "folder": "command_driven/service_agent",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Service agent",
+              "file": "api/command_driven/service-agent.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "a2a-server": {
+          "name": "A2A server",
+          "type": "service",
+          "port": 8109,
+          "folder": "command_driven/a2a_server",
+          "executable": false,
+          "openapi": "api/command_driven/a2a-server.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "A2A server",
+              "file": "api/command_driven/a2a-server.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "mcp-server": {
+          "name": "MCP server",
+          "type": "service",
+          "port": 8110,
+          "folder": "command_driven/mcp_server",
+          "executable": false,
+          "openapi": "api/command_driven/mcp-server.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "MCP server",
+              "file": "api/command_driven/mcp-server.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "message_driven",
+      "name": "Message-Driven",
+      "description": "Reactive message flows on Kafka: router, splitter, enricher, translator, ksqlDB and Schema Registry.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "kafka",
+        "schema-registry"
+      ],
+      "applications": {
+        "ticket-purchase": {
+          "name": "Ticket purchase",
+          "type": "service",
+          "port": 8101,
+          "folder": "message_driven/ticket_purchase",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Ticket purchase",
+              "file": "api/message_driven/ticket-purchase.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "ticket-issuance": {
+          "name": "Ticket issuance",
+          "type": "service",
+          "port": 8102,
+          "folder": "message_driven/ticket_issuance",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Ticket issuance",
+              "file": "api/message_driven/ticket-issuance.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "purchase-router": {
+          "name": "Purchase router",
+          "type": "service",
+          "port": 8103,
+          "folder": "message_driven/purchase_router",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Purchase router",
+              "file": "api/message_driven/purchase-router.asyncapi.json",
+              "channels": 3
+            }
+          ]
+        },
+        "item-splitter": {
+          "name": "Item splitter",
+          "type": "service",
+          "port": 8104,
+          "folder": "message_driven/item_splitter",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Item splitter",
+              "file": "api/message_driven/item-splitter.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "purchase-enricher": {
+          "name": "Purchase enricher",
+          "type": "service",
+          "port": 8105,
+          "folder": "message_driven/purchase_enricher",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Purchase enricher",
+              "file": "api/message_driven/purchase-enricher.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "approved-purchases-filter": {
+          "name": "Approved purchases filter",
+          "type": "service",
+          "port": 8106,
+          "folder": "message_driven/approved_purchases_filter",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Approved purchases filter",
+              "file": "api/message_driven/approved-purchases-filter.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "charge-translator": {
+          "name": "Charge translator",
+          "type": "service",
+          "port": 8107,
+          "folder": "message_driven/charge_translator",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Charge translator",
+              "file": "api/message_driven/charge-translator.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "launch-crew": {
+          "name": "Launch crew",
+          "type": "service",
+          "port": 8108,
+          "folder": "message_driven/launch_crew",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Launch crew",
+              "file": "api/message_driven/launch-crew.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "service-agent": {
+          "name": "Service agent",
+          "type": "service",
+          "port": 8109,
+          "folder": "message_driven/service_agent",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Service agent",
+              "file": "api/message_driven/service-agent.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "a2a-server": {
+          "name": "A2A server",
+          "type": "service",
+          "port": 8110,
+          "folder": "message_driven/a2a_server",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "A2A server",
+              "file": "api/message_driven/a2a-server.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "mcp-server": {
+          "name": "MCP server",
+          "type": "service",
+          "port": 8111,
+          "folder": "message_driven/mcp_server",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "MCP server",
+              "file": "api/message_driven/mcp-server.asyncapi.json",
+              "channels": 2
+            }
+          ]
+        },
+        "topology": {
+          "name": "Topology",
+          "type": "example",
+          "asyncapi": [
+            {
+              "title": "Topology",
+              "file": "api/message_driven/topology.asyncapi.json",
+              "channels": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "signal_driven",
+      "name": "Signal-Driven",
+      "description": "Cells that communicate through signals on the Signal Stream (Signal Registry, Subscribers and Supervisor).",
+      "infra": [
+        "nats",
+        "kafka",
+        "rabbitmq",
+        "mongo"
+      ],
+      "applications": {
+        "ticket-purchase": {
+          "name": "Ticket purchase",
+          "type": "service",
+          "port": 8101,
+          "folder": "signal_driven/ticket_purchase",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "ticket-purchase",
+              "file": "api/signal_driven/ticket-purchase.ticket-purchase.asyncapi.json",
+              "signals": 17
+            }
+          ]
+        },
+        "shopping-cart": {
+          "name": "Shopping cart",
+          "type": "service",
+          "port": 8102,
+          "folder": "signal_driven/shopping_cart",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "shopping-cart",
+              "file": "api/signal_driven/shopping-cart.shopping-cart.asyncapi.json",
+              "signals": 7
+            }
+          ]
+        },
+        "ticket-issuance": {
+          "name": "Ticket issuance",
+          "type": "service",
+          "port": 8103,
+          "folder": "signal_driven/ticket_issuance",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "ticket-issuance",
+              "file": "api/signal_driven/ticket-issuance.ticket-issuance.asyncapi.json",
+              "signals": 6
+            }
+          ]
+        },
+        "movie-management": {
+          "name": "Movie management",
+          "type": "service",
+          "port": 8104,
+          "folder": "signal_driven/movie_management",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "movie-management",
+              "file": "api/signal_driven/movie-management.movie-management.asyncapi.json",
+              "signals": 5
+            }
+          ]
+        },
+        "my-tickets-vas": {
+          "name": "My tickets VAS",
+          "type": "service",
+          "port": 8105,
+          "folder": "signal_driven/my_tickets_vas",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "purchase-query",
+              "file": "api/signal_driven/my-tickets-vas.purchase-query.asyncapi.json",
+              "signals": 12
+            }
+          ]
+        },
+        "my-tickets-mfe": {
+          "name": "My tickets MFE",
+          "type": "service",
+          "port": 8106,
+          "folder": "signal_driven/my_tickets_mfe",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "my-tickets",
+              "file": "api/signal_driven/my-tickets-mfe.my-tickets.asyncapi.json",
+              "signals": 5
+            }
+          ]
+        },
+        "showtime-occupancy-vas": {
+          "name": "Showtime occupancy VAS",
+          "type": "service",
+          "port": 8107,
+          "folder": "signal_driven/showtime_occupancy_vas",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "showtime-occupancy",
+              "file": "api/signal_driven/showtime-occupancy-vas.showtime-occupancy.asyncapi.json",
+              "signals": 5
+            }
+          ]
+        },
+        "fraud-detection-inf": {
+          "name": "Fraud detection INF",
+          "type": "service",
+          "port": 8108,
+          "folder": "signal_driven/fraud_detection_inf",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "fraud-detection",
+              "file": "api/signal_driven/fraud-detection-inf.fraud-detection.asyncapi.json",
+              "signals": 1
+            }
+          ]
+        },
+        "customer-service-agt": {
+          "name": "Customer service AGT",
+          "type": "service",
+          "port": 8109,
+          "folder": "signal_driven/customer_service_agt",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "customer-service",
+              "file": "api/signal_driven/customer-service-agt.customer-service.asyncapi.json",
+              "signals": 2
+            }
+          ]
+        },
+        "movie-recommendation-agt": {
+          "name": "Movie recommendation AGT",
+          "type": "service",
+          "port": 8110,
+          "folder": "signal_driven/movie_recommendation_agt",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "movie-recommendation",
+              "file": "api/signal_driven/movie-recommendation-agt.movie-recommendation.asyncapi.json",
+              "signals": 2
+            }
+          ]
+        },
+        "a2a-server": {
+          "name": "A2A server",
+          "type": "service",
+          "port": 8111,
+          "folder": "signal_driven/a2a_server",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "a2a-public",
+              "file": "api/signal_driven/a2a-server.a2a-public.asyncapi.json",
+              "signals": 2
+            }
+          ]
+        },
+        "mcp-server": {
+          "name": "MCP server",
+          "type": "service",
+          "port": 8112,
+          "folder": "signal_driven/mcp_server",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "mcp-public",
+              "file": "api/signal_driven/mcp-server.mcp-public.asyncapi.json",
+              "signals": 0
+            }
+          ]
+        },
+        "nats_jetstream": {
+          "name": "Nats jetstream",
+          "type": "example",
+          "asyncapi": [
+            {
+              "title": "Nats jetstream",
+              "file": "api/signal_driven/nats_jetstream.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cellular",
+      "name": "Cellular",
+      "description": "The cell types (Domain, Delivery, Value Added, Agentic, Intelligence, Information) and the communication styles.",
+      "infra": [
+        "postgres",
+        "mongo",
+        "kafka",
+        "eventstoredb",
+        "nats"
+      ],
+      "applications": {
+        "presentation-cell": {
+          "name": "Presentation cell",
+          "type": "service",
+          "port": 8101,
+          "folder": "cellular/presentation_cell",
+          "executable": false,
+          "openapi": "api/cellular/presentation-cell.openapi.json",
+          "routes": 4,
+          "asyncapi": [
+            {
+              "title": "Presentation cell",
+              "file": "api/cellular/presentation-cell.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{UI_NOTIFICATIONS}/notifications",
+              "code": "cellular/presentation_cell/adapters/styles.py:41"
+            },
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases",
+              "code": "cellular/presentation_cell/adapters/styles.py:31"
+            },
+            {
+              "method": "GET",
+              "url": "{PURCHASES}/purchases/{purchase_id}",
+              "code": "cellular/presentation_cell/adapters/styles.py:34"
+            }
+          ]
+        },
+        "facade-cell": {
+          "name": "Facade cell",
+          "type": "service",
+          "port": 8102,
+          "folder": "cellular/facade_cell",
+          "executable": false,
+          "openapi": "api/cellular/facade-cell.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Facade cell",
+              "file": "api/cellular/facade-cell.asyncapi.json",
+              "channels": 3
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases",
+              "code": "cellular/facade_cell/adapters/styles.py:37"
+            }
+          ]
+        },
+        "orchestration-cell": {
+          "name": "Orchestration cell",
+          "type": "service",
+          "port": 8103,
+          "folder": "cellular/orchestration_cell",
+          "executable": false,
+          "openapi": "api/cellular/orchestration-cell.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "Orchestration cell",
+              "file": "api/cellular/orchestration-cell.asyncapi.json",
+              "channels": 5
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "ENDPOINTS[destination]",
+              "code": "cellular/orchestration_cell/adapters/styles.py:24"
+            },
+            {
+              "method": "POST",
+              "url": "ENDPOINTS[destination]",
+              "code": "cellular/orchestration_cell/adapters/styles.py:36"
+            }
+          ]
+        },
+        "processing-cell": {
+          "name": "Processing cell",
+          "type": "service",
+          "port": 8104,
+          "folder": "cellular/processing_cell",
+          "executable": false,
+          "openapi": "api/cellular/processing-cell.openapi.json",
+          "routes": 3,
+          "asyncapi": [
+            {
+              "title": "Processing cell",
+              "file": "api/cellular/processing-cell.asyncapi.json",
+              "channels": 3
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "request['callbackUrl']",
+              "code": "cellular/processing_cell/adapters/styles.py:31"
+            }
+          ]
+        },
+        "abstraction-cell": {
+          "name": "Abstraction cell",
+          "type": "service",
+          "port": 8105,
+          "folder": "cellular/abstraction_cell",
+          "executable": false,
+          "openapi": "api/cellular/abstraction-cell.openapi.json",
+          "routes": 3,
+          "asyncapi": [
+            {
+              "title": "Abstraction cell",
+              "file": "api/cellular/abstraction-cell.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "p.callback",
+              "code": "cellular/abstraction_cell/adapters/styles.py:32"
+            }
+          ]
+        },
+        "query-cell": {
+          "name": "Query cell",
+          "type": "service",
+          "port": 8106,
+          "folder": "cellular/query_cell",
+          "executable": false,
+          "openapi": "api/cellular/query-cell.openapi.json",
+          "routes": 4,
+          "asyncapi": [
+            {
+              "title": "Query cell",
+              "file": "api/cellular/query-cell.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{MOVIES}/movies/{movie_id}",
+              "code": "cellular/query_cell/adapters/styles.py:19"
+            },
+            {
+              "method": "GET",
+              "url": "{MOVIES}/showtimes",
+              "code": "cellular/query_cell/adapters/styles.py:22"
+            },
+            {
+              "method": "POST",
+              "url": "request['replyto']",
+              "code": "cellular/query_cell/adapters/styles.py:71"
+            }
+          ]
+        },
+        "ui-notification-cell": {
+          "name": "Ui notification cell",
+          "type": "service",
+          "port": 8107,
+          "folder": "cellular/ui_notification_cell",
+          "executable": false,
+          "openapi": "api/cellular/ui-notification-cell.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Ui notification cell",
+              "file": "api/cellular/ui-notification-cell.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "partner-notification-cell": {
+          "name": "Partner notification cell",
+          "type": "service",
+          "port": 8108,
+          "folder": "cellular/partner_notification_cell",
+          "executable": false,
+          "openapi": "api/cellular/partner-notification-cell.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Partner notification cell",
+              "file": "api/cellular/partner-notification-cell.asyncapi.json",
+              "channels": 1
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "subscription.url",
+              "code": "cellular/partner_notification_cell/adapters/styles.py:12"
+            }
+          ]
+        },
+        "generative-cell": {
+          "name": "Generative cell",
+          "type": "service",
+          "port": 8109,
+          "folder": "cellular/generative_cell",
+          "executable": false,
+          "openapi": "api/cellular/generative-cell.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Generative cell",
+              "file": "api/cellular/generative-cell.asyncapi.json",
+              "channels": 4
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "http://ui-notification/messages",
+              "code": "cellular/generative_cell/adapters/styles.py:38"
+            },
+            {
+              "method": "POST",
+              "url": "m['callbackUrl']",
+              "code": "cellular/generative_cell/adapters/styles.py:25"
+            }
+          ]
+        },
+        "inference-cell": {
+          "name": "Inference cell",
+          "type": "service",
+          "port": 8110,
+          "folder": "cellular/inference_cell",
+          "executable": false,
+          "openapi": "api/cellular/inference-cell.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Inference cell",
+              "file": "api/cellular/inference-cell.asyncapi.json",
+              "channels": 3
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "request['callbackUrl']",
+              "code": "cellular/inference_cell/adapters/styles.py:35"
+            }
+          ]
+        },
+        "knowledge-cell": {
+          "name": "Knowledge cell",
+          "type": "service",
+          "port": 8111,
+          "folder": "cellular/knowledge_cell",
+          "executable": false,
+          "openapi": "api/cellular/knowledge-cell.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Knowledge cell",
+              "file": "api/cellular/knowledge-cell.asyncapi.json",
+              "channels": 3
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "doc['callbackUrl']",
+              "code": "cellular/knowledge_cell/adapters/styles.py:35"
+            }
+          ]
+        },
+        "information-cell": {
+          "name": "Information cell",
+          "type": "service",
+          "port": 8112,
+          "folder": "cellular/information_cell",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Information cell",
+              "file": "api/cellular/information-cell.asyncapi.json",
+              "channels": 1
+            }
+          ]
+        },
+        "amount_cell": {
+          "name": "Amount cell",
+          "type": "example",
+          "openapi": "api/cellular/amount_cell.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Amount cell",
+              "file": "api/cellular/amount_cell.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases/{purchase_id}/confirmation",
+              "code": "cellular/amount_cell/adapters/styles.py:19"
+            }
+          ]
+        },
+        "interactions": {
+          "name": "Interactions",
+          "type": "example",
+          "openapi": "api/cellular/interactions.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "Interactions",
+              "file": "api/cellular/interactions.asyncapi.json",
+              "channels": 10
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{PURCHASES}/purchases/{purchase_id}/seats",
+              "code": "cellular/interactions/event_driven.py:22"
+            },
+            {
+              "method": "POST",
+              "url": "{SERVICE}/conversations/{conversation_id}/questions",
+              "code": "cellular/interactions/event_driven.py:33"
+            },
+            {
+              "method": "POST",
+              "url": "{URL['UI_NOTIFICATIONS']}/notifications",
+              "code": "cellular/interactions/request_driven.py:16"
+            },
+            {
+              "method": "POST",
+              "url": "{URL['PURCHASES']}/purchases/{purchase_id}/seats",
+              "code": "cellular/interactions/request_driven.py:23"
+            },
+            {
+              "method": "POST",
+              "url": "{URL['PURCHASES']}/purchases/{purchase_id}/seats",
+              "code": "cellular/interactions/request_driven.py:39"
+            },
+            {
+              "method": "POST",
+              "url": "{URL['PURCHASES']}/purchases/{purchase_id}/seats",
+              "code": "cellular/interactions/request_driven.py:56"
+            },
+            {
+              "method": "POST",
+              "url": "{URL['PURCHASES']}/purchases",
+              "code": "cellular/interactions/request_driven.py:49"
+            },
+            {
+              "method": "GET",
+              "url": "{URL['MOVIE_BROWSING']}/schedule/{movie_id}",
+              "code": "cellular/interactions/request_driven.py:13"
+            },
+            {
+              "method": "GET",
+              "url": "{URL['KNOWLEDGE']}/knowledge",
+              "code": "cellular/interactions/request_driven.py:63"
+            },
+            {
+              "method": "POST",
+              "url": "{URL['SERVICE']}/service",
+              "code": "cellular/interactions/request_driven.py:31"
+            },
+            {
+              "method": "POST",
+              "url": "{URL['FRAUD_DETECTION']}/risk",
+              "code": "cellular/interactions/request_driven.py:47"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "agentic",
+      "name": "Agentic",
+      "description": "Agentic architectures with LangChain, LangGraph, CrewAI, AutoGen and LlamaIndex: RAG, supervisor, handoff, crew, MCP and A2A.",
+      "infra": [
+        "postgres"
+      ],
+      "applications": {
+        "single": {
+          "name": "Single",
+          "type": "service",
+          "port": 8101,
+          "folder": "agentic/single",
+          "executable": false,
+          "asyncapi": [
+            {
+              "title": "Single",
+              "file": "api/agentic/single.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{CINEMA}/purchases/{purchase_id}/exchange",
+              "code": "agentic/single/tasks.py:33"
+            },
+            {
+              "method": "GET",
+              "url": "{CINEMA}/policies/exchange",
+              "code": "agentic/single/tasks.py:25"
+            },
+            {
+              "method": "GET",
+              "url": "{CINEMA}/purchases/{purchase_id}",
+              "code": "agentic/single/tasks.py:21"
+            },
+            {
+              "method": "GET",
+              "url": "{CINEMA}/showtimes/{showtime_id}/available-seats",
+              "code": "agentic/single/tasks.py:29"
+            }
+          ]
+        },
+        "multi": {
+          "name": "Multi",
+          "type": "service",
+          "port": 8102,
+          "folder": "agentic/multi",
+          "executable": false,
+          "openapi": "api/agentic/multi.openapi.json",
+          "routes": 6,
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{BOARD}/tasks/{task['id']}/result",
+              "code": "agentic/multi/applications/board.py:42"
+            },
+            {
+              "method": "POST",
+              "url": "{BOARD}/tasks/take",
+              "code": "agentic/multi/applications/board.py:37"
+            },
+            {
+              "method": "GET",
+              "url": "{BOARD}/goals/{task['goal']}/completed",
+              "code": "agentic/multi/applications/board.py:39"
+            },
+            {
+              "method": "POST",
+              "url": "{OPERATION}/agent/messages",
+              "code": "agentic/multi/applications/conversation.py:31"
+            },
+            {
+              "method": "POST",
+              "url": "card['url']",
+              "code": "agentic/multi/applications/service.py:24"
+            },
+            {
+              "method": "GET",
+              "url": "{url}/.well-known/agent-card.json",
+              "code": "agentic/multi/applications/service.py:18"
+            },
+            {
+              "method": "POST",
+              "url": "{SALES}/agent/conversations",
+              "code": "agentic/multi/applications/transfer.py:20"
+            },
+            {
+              "method": "PUT",
+              "url": "{CHANNEL}/conversations/{conversation}",
+              "code": "agentic/multi/applications/transfer.py:22"
+            },
+            {
+              "method": "POST",
+              "url": "{CHANNEL}/conversations/{m['conversation_id']}/messages",
+              "code": "agentic/multi/applications/transfer.py:36"
+            }
+          ]
+        },
+        "protocols": {
+          "name": "Protocols",
+          "type": "service",
+          "port": 8103,
+          "folder": "agentic/protocols",
+          "executable": false,
+          "openapi": "api/agentic/protocols.openapi.json",
+          "routes": 2,
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "push['url']",
+              "code": "agentic/protocols/a2a_server.py:89"
+            }
+          ]
+        },
+        "adaptation": {
+          "name": "Adaptation",
+          "type": "example",
+          "openapi": "api/agentic/adaptation.openapi.json",
+          "routes": 2,
+          "asyncapi": [
+            {
+              "title": "Adaptation",
+              "file": "api/agentic/adaptation.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "self.endpoints[name]",
+              "code": "agentic/adaptation/architectures.py:26"
+            },
+            {
+              "method": "POST",
+              "url": "http://scheduler/reminders",
+              "code": "agentic/adaptation/architectures.py:33"
+            }
+          ]
+        },
+        "knowledge": {
+          "name": "Knowledge",
+          "type": "example",
+          "openapi": "api/agentic/knowledge.openapi.json",
+          "routes": 1,
+          "asyncapi": [
+            {
+              "title": "Knowledge",
+              "file": "api/agentic/knowledge.asyncapi.json",
+              "channels": 2
+            }
+          ],
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{KNOWLEDGE}/queries",
+              "code": "agentic/knowledge/rag.py:22"
+            },
+            {
+              "method": "POST",
+              "url": "{BASES[c]}/queries",
+              "code": "agentic/knowledge/where/federated.py:21"
+            }
+          ]
+        },
+        "patterns": {
+          "name": "Patterns",
+          "type": "example",
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{CINEMA}/showtimes",
+              "code": "agentic/patterns/react.py:18"
+            },
+            {
+              "method": "GET",
+              "url": "{CINEMA}/showtimes/{showtime_id}/available-seats",
+              "code": "agentic/patterns/react.py:22"
+            },
+            {
+              "method": "POST",
+              "url": "{PAYLOAD}/sales-per-showtime/queries",
+              "code": "agentic/patterns/research.py:23"
+            }
+          ]
+        },
+        "workflows": {
+          "name": "Workflows",
+          "type": "example",
+          "http_outputs": [
+            {
+              "method": "POST",
+              "url": "{CINEMA}/purchases/{e['purchase_id']}/reimbursements",
+              "code": "agentic/workflows/graph.py:51"
+            },
+            {
+              "method": "POST",
+              "url": "{CINEMA}/purchases/{e['purchase_id']}/messages",
+              "code": "agentic/workflows/graph.py:56"
+            },
+            {
+              "method": "GET",
+              "url": "{CINEMA}/purchases/{e['purchase_id']}",
+              "code": "agentic/workflows/graph.py:40"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "streaming",
+      "name": "Streaming",
+      "description": "Streaming for web and mobile: gRPC streaming, Socket.IO and MQTT.",
+      "infra": [
+        "mosquitto"
+      ],
+      "applications": {
+        "streaming": {
+          "name": "Streaming",
+          "type": "service",
+          "port": 8101,
+          "folder": "streaming",
+          "executable": false,
+          "openapi": "api/streaming/streaming.openapi.json",
+          "routes": 2,
+          "grpc": {
+            "offers": [
+              {
+                "service": "Showtimes",
+                "proto": "api/grpc/our_cinema.json",
+                "code": "streaming/grpc_streaming.py:20"
+              }
+            ],
+            "consumes": []
+          },
+          "http_outputs": [
+            {
+              "method": "GET",
+              "url": "{BFF}/v1/purchases/{purchase_id}/changes",
+              "code": "streaming/polling.py:36"
+            },
+            {
+              "method": "GET",
+              "url": "{BFF}/v1/purchases/{purchase_id}",
+              "code": "streaming/polling.py:15"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "legacy_modernization",
+      "name": "Legacy Modernization",
+      "description": "LeMoM in the legacy box office: BFF routes, sagas and VASs in the modernization.",
+      "infra": [],
+      "applications": {
+        "box_office": {
+          "name": "Box office",
+          "type": "service",
+          "port": 8101,
+          "folder": "legacy_modernization/box_office",
+          "executable": false,
+          "openapi": "api/legacy_modernization/box_office.openapi.json",
+          "routes": 7
+        }
+      }
+    }
+  ],
+  "grpc": [
+    {
+      "file": "request_driven/proto/our_cinema.proto",
+      "json": "api/grpc/our_cinema.json",
+      "markdown": "api/grpc/our_cinema.md",
+      "services": [
+        "MovieManagement",
+        "Purchases",
+        "Cart",
+        "Issuance",
+        "Showtimes"
+      ]
+    },
+    {
+      "file": "streaming/proto/streaming.proto",
+      "json": "api/grpc/streaming.json",
+      "markdown": "api/grpc/streaming.md",
+      "services": [
+        "Showtimes"
+      ]
+    }
+  ]
+}

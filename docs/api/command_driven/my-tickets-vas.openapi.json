@@ -1,0 +1,192 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "My tickets VAS · Command-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `command_driven` · service `my-tickets-vas`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8104) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/callbacks/purchases": {
+      "post": {
+        "summary": "Project",
+        "description": "Code: `command_driven/my_tickets_vas/consolidacao.py`, line 39 (`project`).",
+        "operationId": "project",
+        "tags": [
+          "my_tickets_vas/consolidacao.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {},
+                  "type": {},
+                  "correlationid": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/callbacks/responses": {
+      "post": {
+        "summary": "On answer",
+        "description": "Code: `command_driven/my_tickets_vas/composition.py`, line 62 (`on_answer`).",
+        "operationId": "on_answer",
+        "tags": [
+          "my_tickets_vas/composition.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `pending.arrived`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customers/{id}/purchases": {
+      "get": {
+        "summary": "Purchases",
+        "description": "Code: `command_driven/my_tickets_vas/composition.py`, line 56 (`purchases`).",
+        "operationId": "purchases",
+        "tags": [
+          "my_tickets_vas/composition.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases": {
+      "post": {
+        "summary": "Create purchase",
+        "description": "Code: `command_driven/my_tickets_vas/consolidacao.py`, line 26 (`create_purchase`).",
+        "operationId": "create_purchase",
+        "tags": [
+          "my_tickets_vas/consolidacao.py"
+        ],
+        "parameters": [
+          {
+            "name": "x-correlation-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "correlationid": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `command`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}": {
+      "get": {
+        "summary": "Purchase",
+        "description": "Code: `command_driven/my_tickets_vas/consolidacao.py`, line 48 (`purchase`).",
+        "operationId": "purchase",
+        "tags": [
+          "my_tickets_vas/consolidacao.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8104",
+      "description": "container my-tickets-vas (answers 501 until the application runs)"
+    }
+  ]
+}

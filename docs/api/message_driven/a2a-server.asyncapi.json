@@ -1,0 +1,164 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "A2A server · Message-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `message_driven/a2a-server`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "a2a_inbound": {
+      "address": "a2a.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    },
+    "a2a_outbound": {
+      "address": "a2a.outbound",
+      "messages": {
+        "CustomerServiceQuestion": {
+          "$ref": "#/components/messages/CustomerServiceQuestion"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    }
+  },
+  "operations": {
+    "receive_a2a_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/a2a_inbound"
+      },
+      "summary": "Consumes from a2a.inbound",
+      "description": "Code: `message_driven/a2a_server/server.py`, line 18 (`consume`).",
+      "messages": [
+        {
+          "$ref": "#/channels/a2a_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_a2a_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/a2a_outbound"
+      },
+      "summary": "Publishes to a2a.outbound",
+      "description": "Code: `message_driven/a2a_server/server.py`, line 10 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/a2a_outbound/messages/CustomerServiceQuestion"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CustomerServiceQuestion": {
+        "name": "CustomerServiceQuestion",
+        "title": "CustomerServiceQuestion",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CustomerServiceQuestion"
+            },
+            "kind": {
+              "type": "string",
+              "const": "question"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

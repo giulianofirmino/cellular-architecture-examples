@@ -1,0 +1,236 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BFF · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · service `bff`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8101) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/my-purchases": {
+      "get": {
+        "summary": "My purchases",
+        "description": "Code: `request_driven/bff/adapters/input/http.py`, line 11 (`my_purchases`).",
+        "operationId": "my_purchases",
+        "tags": [
+          "bff/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/now-showing": {
+      "get": {
+        "summary": "Movies now showing",
+        "description": "Code: `request_driven/bff/adapters/input/http.py`, line 20 (`movies_now_showing`).",
+        "operationId": "movies_now_showing",
+        "tags": [
+          "bff/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases": {
+      "post": {
+        "summary": "Create purchase",
+        "description": "Code: `request_driven/bff/adapters/input/http.py`, line 30 (`create_purchase`).",
+        "operationId": "create_purchase",
+        "tags": [
+          "bff/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `buy.execute`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/purchases": {
+      "get": {
+        "summary": "Day report",
+        "description": "Code: `request_driven/bff/adapters/input/http.py`, line 16 (`day_report`).",
+        "operationId": "day_report",
+        "tags": [
+          "bff/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/start": {
+      "get": {
+        "summary": "Start screen",
+        "description": "Code: `request_driven/bff/adapters/input/http.py`, line 25 (`start_screen`).",
+        "operationId": "start_screen",
+        "tags": [
+          "bff/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cinemas": {
+      "get": {
+        "summary": "Cinemas",
+        "description": "Code: `request_driven/bff/screens.py`, line 22 (`cinemas`).",
+        "operationId": "cinemas",
+        "tags": [
+          "bff/screens.py"
+        ],
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/screens/showtimes": {
+      "get": {
+        "summary": "Showtime screen",
+        "description": "Code: `request_driven/bff/screens.py`, line 11 (`showtime_screen`).",
+        "operationId": "showtime_screen",
+        "tags": [
+          "bff/screens.py"
+        ],
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "combos": {
+                      "type": "object",
+                      "properties": {
+                        "cinemas": {},
+                        "formats": {}
+                      }
+                    },
+                    "showtimes": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/showtimes": {
+      "get": {
+        "summary": "Showtimes",
+        "description": "Code: `request_driven/bff/screens.py`, line 28 (`showtimes`).",
+        "operationId": "showtimes",
+        "tags": [
+          "bff/screens.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container bff (answers 501 until the application runs)"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Checkout BFF · Command-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `command_driven/checkout-bff`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "ticket_checkout_outbound": {
+      "address": "ticket-checkout.outbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    }
+  },
+  "operations": {
+    "send_ticket_checkout_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/ticket_checkout_outbound"
+      },
+      "summary": "Publishes to ticket-checkout.outbound",
+      "description": "Code: `command_driven/checkout_bff/application/wait_limited.py`, line 23 (`send`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_checkout_outbound/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

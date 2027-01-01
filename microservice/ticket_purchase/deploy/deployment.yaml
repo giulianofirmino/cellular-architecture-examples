@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: purchase-tickets
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: purchase-tickets}}
+  strategy:
+    rollingUpdate: {maxEmerges: 1, maxUnavailable: 0}
+  template:
+    metadata: {labels: {app: purchase-tickets}}
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: purchase-tickets
+          image: our-cinema/microservice-purchase-tickets
+          ports: [{containerPort: 8080}]
+          resources: {requests: {cpu: 500m, memory: 256Mi}}
+          startupProbe:   {httpGet: {path: /health/live, port: 8080}, periodSeconds: 5, failureThreshold: 12}
+          readinessProbe: {httpGet: {path: /health/ready, port: 8080}, periodSeconds: 5, failureThreshold: 2}
+          livenessProbe:  {httpGet: {path: /health/live, port: 8080}, periodSeconds: 10, failureThreshold: 3}

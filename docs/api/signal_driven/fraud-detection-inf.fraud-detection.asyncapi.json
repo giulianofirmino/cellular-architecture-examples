@@ -1,0 +1,128 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Fraud detection · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Cell `fraud-detection` of the Sales group: the signals it emits and those it receives, as declared in `signal_driven/fraud_detection_inf/adapters/signals.py` and registered in the Signal Registry. The address follows the Signal Stream ingress (sdf.signals.{priority}.{kind}.{type}), the same as the example signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "signal_FraudDetected": {
+      "address": "sdf.signals.{priority}.{kind}.FraudDetected",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "FraudDetected": {
+          "$ref": "#/components/messages/FraudDetected"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_FraudDetected": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_FraudDetected"
+      },
+      "summary": "Emits FraudDetected",
+      "description": "Declared in `signal_driven/fraud_detection_inf/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_FraudDetected/messages/FraudDetected"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "FraudDetected": {
+        "name": "FraudDetected",
+        "title": "FraudDetected",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "FraudDetected"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

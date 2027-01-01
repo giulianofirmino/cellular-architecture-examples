@@ -1,0 +1,15 @@
+POST /graphql HTTP/1.1
+Host: bff-query-movies
+Authorization: Bearer eyJhbGciOi...
+Content-Type: application/json
+Accept: application/graphql-response+json
+X-Source: query-movies-mfe
+X-Correlation-Id: c8f42b19
+X-Request-Deadline: 1783006203000
+
+{
+  "operationName": "MovieShowtimes",
+  "query": "query MovieShowtimes($movie: ID!, $data: Date!) { movie(id: $movie) { title showtimes(data: $data) { id start screen price } } }",
+  "variables": { "movie": "42", "data": "2026-06-20" },
+  "extensions": { "persistedQuery": { "version": 1, "sha256Hash": "9f1c2a..." } }
+}

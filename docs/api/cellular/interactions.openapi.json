@@ -1,0 +1,47 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Interactions · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · example `interactions`, generated from the code by `lab/generate_docs.py`.\n\nA pattern snippet from the book, not a deployable service: the page shows the contract and each route's file."
+  },
+  "paths": {
+    "/callbacks/responses": {
+      "post": {
+        "summary": "On answer",
+        "description": "Code: `cellular/interactions/command_driven.py`, line 12 (`on_answer`).",
+        "operationId": "on_answer",
+        "tags": [
+          "interactions/command_driven.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {},
+                  "type": {},
+                  "correlationid": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false
+}

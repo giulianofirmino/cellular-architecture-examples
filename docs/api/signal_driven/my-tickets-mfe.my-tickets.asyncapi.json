@@ -1,0 +1,550 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "My tickets · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Cell `my-tickets`: the signals it emits and those it receives, as declared in `signal_driven/my_tickets_mfe/adapters/signals.py` and registered in the Signal Registry. The address follows the Signal Stream ingress (sdf.signals.{priority}.{kind}.{type}), the same as the example signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "signal_CancelPurchase": {
+      "address": "sdf.signals.{priority}.{kind}.CancelPurchase",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CancelPurchase": {
+          "$ref": "#/components/messages/CancelPurchase"
+        }
+      }
+    },
+    "signal_GetPurchaseStatus": {
+      "address": "sdf.signals.{priority}.{kind}.GetPurchaseStatus",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "GetPurchaseStatus": {
+          "$ref": "#/components/messages/GetPurchaseStatus"
+        }
+      }
+    },
+    "signal_CancellationRejected": {
+      "address": "sdf.signals.{priority}.{kind}.CancellationRejected",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CancellationRejected": {
+          "$ref": "#/components/messages/CancellationRejected"
+        }
+      }
+    },
+    "signal_PurchaseCanceled": {
+      "address": "sdf.signals.{priority}.{kind}.PurchaseCanceled",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PurchaseCanceled": {
+          "$ref": "#/components/messages/PurchaseCanceled"
+        }
+      }
+    },
+    "signal_PurchaseStatus": {
+      "address": "sdf.signals.{priority}.{kind}.PurchaseStatus",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "PurchaseStatus": {
+          "$ref": "#/components/messages/PurchaseStatus"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_CancelPurchase": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_CancelPurchase"
+      },
+      "summary": "Emits CancelPurchase",
+      "description": "Declared in `signal_driven/my_tickets_mfe/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_CancelPurchase/messages/CancelPurchase"
+        }
+      ]
+    },
+    "send_GetPurchaseStatus": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_GetPurchaseStatus"
+      },
+      "summary": "Emits GetPurchaseStatus",
+      "description": "Declared in `signal_driven/my_tickets_mfe/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_GetPurchaseStatus/messages/GetPurchaseStatus"
+        }
+      ]
+    },
+    "receive_CancellationRejected": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_CancellationRejected"
+      },
+      "summary": "Receives CancellationRejected",
+      "description": "Version read: latest. Declared in `signal_driven/my_tickets_mfe/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_CancellationRejected/messages/CancellationRejected"
+        }
+      ]
+    },
+    "receive_PurchaseCanceled": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_PurchaseCanceled"
+      },
+      "summary": "Receives PurchaseCanceled",
+      "description": "Version read: latest. Declared in `signal_driven/my_tickets_mfe/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_PurchaseCanceled/messages/PurchaseCanceled"
+        }
+      ]
+    },
+    "receive_PurchaseStatus": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_PurchaseStatus"
+      },
+      "summary": "Receives PurchaseStatus",
+      "description": "Version read: latest. Declared in `signal_driven/my_tickets_mfe/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_PurchaseStatus/messages/PurchaseStatus"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "CancelPurchase": {
+        "name": "CancelPurchase",
+        "title": "CancelPurchase",
+        "summary": "Cancels a purchase not yet used and refunds the payment.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CancelPurchase"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "purchaseId",
+                "reason"
+              ],
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "description": "version V1 (of V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "GetPurchaseStatus": {
+        "name": "GetPurchaseStatus",
+        "title": "GetPurchaseStatus",
+        "summary": "Looks up the status of a purchase: payment, tickets and cancellation.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "GetPurchaseStatus"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "purchaseId"
+              ],
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                }
+              },
+              "description": "version V1 (of V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CancellationRejected": {
+        "name": "CancellationRejected",
+        "title": "CancellationRejected",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CancellationRejected"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseCanceled": {
+        "name": "PurchaseCanceled",
+        "title": "PurchaseCanceled",
+        "summary": "PurchaseCanceled(purchase_id: 'str', showtime_id: 'str', seats: 'list[str]', reason: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseCanceled"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "showtimeId": {
+                  "type": "string"
+                },
+                "seats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "PurchaseStatus": {
+        "name": "PurchaseStatus",
+        "title": "PurchaseStatus",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "PurchaseStatus"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

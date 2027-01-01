@@ -1,0 +1,61 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Knowledge · Agentic",
+    "version": "1.0.0",
+    "description": "HTTP routes of `agentic` · example `knowledge`, generated from the code by `lab/generate_docs.py`.\n\nA pattern snippet from the book, not a deployable service: the page shows the contract and each route's file."
+  },
+  "paths": {
+    "/queries": {
+      "post": {
+        "summary": "Get",
+        "description": "Code: `agentic/knowledge/where/centralized.py`, line 32 (`get`).",
+        "operationId": "get",
+        "tags": [
+          "knowledge/where/centralized.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "passages": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {},
+                  "limit": {},
+                  "collections": {},
+                  "profile": {}
+                },
+                "required": [
+                  "collections",
+                  "profile",
+                  "question"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false
+}

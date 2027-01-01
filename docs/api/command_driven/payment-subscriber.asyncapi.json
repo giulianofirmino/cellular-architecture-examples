@@ -1,0 +1,94 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Payment subscriber · Command-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `command_driven/payment-subscriber`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "amqp": {
+      "host": "rabbitmq:5672",
+      "protocol": "amqp",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "shopping_cart_inbound": {
+      "address": "shopping-cart.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    }
+  },
+  "operations": {
+    "receive_shopping_cart_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/shopping_cart_inbound"
+      },
+      "summary": "Consumes from shopping-cart.inbound",
+      "description": "Code: `command_driven/payment_subscriber/subscriber.py`, line 36 (`declare_queue`).",
+      "messages": [
+        {
+          "$ref": "#/channels/shopping_cart_inbound/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

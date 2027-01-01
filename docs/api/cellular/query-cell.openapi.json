@@ -1,0 +1,129 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Query cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `query-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8106) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/callbacks/responses": {
+      "post": {
+        "summary": "On answer",
+        "description": "Code: `cellular/query_cell/adapters/styles.py`, line 63 (`on_answer`).",
+        "operationId": "on_answer",
+        "tags": [
+          "query_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correlationid": {},
+                  "type": {},
+                  "data": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/queries/schedule": {
+      "post": {
+        "summary": "On request",
+        "description": "Code: `cellular/query_cell/adapters/styles.py`, line 54 (`on_request`).",
+        "operationId": "on_request",
+        "tags": [
+          "query_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "correlationid": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "correlationid": {},
+                  "data": {}
+                },
+                "required": [
+                  "correlationid",
+                  "data"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedule/{movieId}": {
+      "get": {
+        "summary": "Schedule",
+        "description": "Code: `cellular/query_cell/adapters/styles.py`, line 36 (`schedule`).",
+        "operationId": "schedule_",
+        "tags": [
+          "query_cell/adapters/styles.py"
+        ],
+        "parameters": [
+          {
+            "name": "movieId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8106",
+      "description": "container query-cell (answers 501 until the application runs)"
+    }
+  ]
+}

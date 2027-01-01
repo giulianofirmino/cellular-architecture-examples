@@ -1,0 +1,2685 @@
+{
+  "1": {
+    "key": "a1ba0cb0a002",
+    "files": [
+      {
+        "file": "our_cinema/ticket_purchase/application/ports.py",
+        "region": "acl_contract",
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "monolithic/ticket_purchase/adapters/output/movie_management.py",
+        "region": 1,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "microservice/ticket_purchase/adapters/output/movie_management.py",
+        "region": 1,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "2": {
+    "key": "c6cf62333f7a",
+    "files": [
+      {
+        "file": "microservice/movie_management/configuration.env",
+        "region": null,
+        "label": "Movie Management configuration:",
+        "lang": "env"
+      },
+      {
+        "file": "microservice/movie_management/adapters/input/http.py",
+        "region": 2,
+        "label": "The public API, in the adapters layer, calls the use cases and exposes only the contract:",
+        "lang": "python"
+      }
+    ]
+  },
+  "3": {
+    "key": "403c9608339e",
+    "files": [
+      {
+        "file": "microservice/ticket_purchase/configuration.env",
+        "region": null,
+        "label": "Ticket Purchase configuration:",
+        "lang": "env"
+      },
+      {
+        "file": "microservice/ticket_purchase/adapters/output/movie_management.py",
+        "region": 3,
+        "label": "Ticket Purchase's adapter asks through the API:",
+        "lang": "python"
+      },
+      {
+        "file": "our_cinema/ticket_purchase/application/purchase.py",
+        "region": "create_purchase",
+        "label": "And the use case applies the age rating rule, which belongs to the model:",
+        "lang": "python"
+      }
+    ]
+  },
+  "7": {
+    "key": "434358810072",
+    "files": [
+      {
+        "file": "micro_frontends/shell/adapters/input/http.py",
+        "region": 7,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "micro_frontends/shell/application/compose_page.py",
+        "region": 7,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "micro_frontends/shell/adapters/output/fragments.py",
+        "region": 7,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "17": {
+    "key": "669927243458",
+    "files": [
+      {
+        "file": "request_driven/proto/our_cinema.proto",
+        "region": 17,
+        "label": "The contract, in the `.proto` file:",
+        "lang": "proto"
+      },
+      {
+        "file": "request_driven/bff/adapters/output/services.py",
+        "region": 17,
+        "label": "The client, generated from it, in a BFF output adapter:",
+        "lang": "python"
+      }
+    ]
+  },
+  "20": {
+    "key": "6979213eab3a",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/cart.py",
+        "region": 20,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "21": {
+    "key": "40a33579ad4e",
+    "files": [
+      {
+        "file": "request_driven/antipatterns/polling_payment.py",
+        "region": 21,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "22": {
+    "key": "e7bde4badcd6",
+    "files": [
+      {
+        "file": "request_driven/shopping_cart/adapters/input/http.py",
+        "region": 22,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/shopping_cart/adapters/output/webhooks.py",
+        "region": 22,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "23": {
+    "key": "2f0d635e49ea",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/cart.py",
+        "region": 23,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/ticket_purchase/adapters/input/http.py",
+        "region": 23,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "24": {
+    "key": "13e6091729d4",
+    "files": [
+      {
+        "file": "request_driven/bff/adapters/input/http.py",
+        "region": 24,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/bff/application/queries.py",
+        "region": 24,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/bff/model/screens.py",
+        "region": 24,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "25": {
+    "key": "43f577154211",
+    "files": [
+      {
+        "file": "request_driven/antipatterns/n_mais_1.py",
+        "region": 25,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "26": {
+    "key": "f1634323ceb9",
+    "files": [
+      {
+        "file": "request_driven/bff/application/queries.py",
+        "region": 26,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "27": {
+    "key": "edb7df954bab",
+    "files": [
+      {
+        "file": "request_driven/bff/application/queries.py",
+        "region": 27,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "29": {
+    "key": "f90bf55149e2",
+    "files": [
+      {
+        "file": "request_driven/app_bff/adapters/input/http.py",
+        "region": 29,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/app_bff/model/ticket.py",
+        "region": 29,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "33": {
+    "key": "8f59d494e959",
+    "files": [
+      {
+        "file": "request_driven/showtime_vas/adapters/input/http.py",
+        "region": 33,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/showtime_vas/application/complete_showtime.py",
+        "region": 33,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "36": {
+    "key": "fa9dbb74b6b5",
+    "files": [
+      {
+        "file": "request_driven/my_tickets_vas/adapters/input/http.py",
+        "region": 36,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/my_tickets_vas/adapters/output/postgres.py",
+        "region": 36,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "37": {
+    "key": "ad0e62252389",
+    "files": [
+      {
+        "file": "request_driven/ticket_issuance/adapters/input/grpc.py",
+        "region": 37,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "38": {
+    "key": "73adae8e3641",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/issuance.py",
+        "region": 38,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "39": {
+    "key": "34bc3487e63b",
+    "files": [
+      {
+        "file": "common/resilience.py",
+        "region": 39,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/issuance.py",
+        "region": 39,
+        "label": "In Ticket Issuance's adapter, the call goes through the retry:",
+        "lang": "python"
+      }
+    ]
+  },
+  "40": {
+    "key": "61555d06b1a0",
+    "files": [
+      {
+        "file": "request_driven/bff/application/queries.py",
+        "region": 40,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "41": {
+    "key": "9b176697555c",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/cart.py",
+        "region": 41,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "42": {
+    "key": "f0936b92f7bb",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/cart.py",
+        "region": 42,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "43": {
+    "key": "c9dc97737c35",
+    "files": [
+      {
+        "file": "request_driven/antipatterns/chained_reservation.py",
+        "region": 43,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "44": {
+    "key": "5e558a8cc8ec",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/input/http.py",
+        "region": 44,
+        "label": "In Ticket Purchase, the adapter calls the use cases, and the rules stay in the model:",
+        "lang": "python"
+      },
+      {
+        "file": "our_cinema/ticket_purchase/application/purchase.py",
+        "region": "reserve_seats",
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/bff/application/queries.py",
+        "region": 44,
+        "label": "In the BFF:",
+        "lang": "python"
+      }
+    ]
+  },
+  "45": {
+    "key": "9df829a67661",
+    "files": [
+      {
+        "file": "common/resilience.py",
+        "region": 45,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/fraud_detection.py",
+        "region": 45,
+        "label": "Fraud Detection's adapter uses the bulkhead together with the circuit breaker:",
+        "lang": "python"
+      }
+    ]
+  },
+  "46": {
+    "key": "f1dc0c71267d",
+    "files": [
+      {
+        "file": "request_driven/bff/application/queries.py",
+        "region": 46,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "common/resilience.py",
+        "region": 46,
+        "label": "The deadlines and the reservation request are technical utilities, outside the layers:",
+        "lang": "python"
+      }
+    ]
+  },
+  "47": {
+    "key": "1ac22c255a23",
+    "files": [
+      {
+        "file": "request_driven/bff/application/queries.py",
+        "region": 47,
+        "label": "In the BFF:",
+        "lang": "python"
+      },
+      {
+        "file": "request_driven/ticket_purchase/adapters/input/grpc.py",
+        "region": 47,
+        "label": "In Ticket Purchase:",
+        "lang": "python"
+      }
+    ]
+  },
+  "48": {
+    "key": "9027ed77b6f9",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/input/http.py",
+        "region": 48,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "49": {
+    "key": "be0a71dc8aab",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/output/cart.py",
+        "region": 49,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "50": {
+    "key": "bab23c4657e5",
+    "files": [
+      {
+        "file": "request_driven/ticket_purchase/adapters/input/http.py",
+        "region": 50,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "59": {
+    "key": "4edc3fb41e9c",
+    "files": [
+      {
+        "file": "common/events.py",
+        "region": "events_in_kafka",
+        "label": "In Ticket Purchase, publishing, done through the use cases' Events port:",
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/consumers.py",
+        "region": 59,
+        "label": "In Ticket Issuance, the reading:",
+        "lang": "python"
+      }
+    ]
+  },
+  "60": {
+    "key": "9eec778fc327",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 60,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "61": {
+    "key": "e4209de5ab45",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 61,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "our_cinema/ticket_purchase/model/purchase.py",
+        "region": "purchase_apply",
+        "label": "And it is the model that says how each event changes the purchase's state:",
+        "lang": "python"
+      }
+    ]
+  },
+  "62": {
+    "key": "d094e117b69b",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/kafka.py",
+        "region": 62,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "63": {
+    "key": "6bd11d4ef6d4",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 63,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "64": {
+    "key": "a16873ec9138",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/consumers.py",
+        "region": 64,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "65": {
+    "key": "dbdc87b4b41a",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/event_store.py",
+        "region": 65,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "66": {
+    "key": "18eeac4ad771",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/event_store.py",
+        "region": 66,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "67": {
+    "key": "1c0c003a11b9",
+    "files": [
+      {
+        "file": "event_driven/antipatterns/dual_write.py",
+        "region": 67,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "68": {
+    "key": "eae74b9c0667",
+    "files": [
+      {
+        "file": "event_driven/antipatterns/dual_write.py",
+        "region": 68,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "69": {
+    "key": "92603c4ee59d",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/postgres.py",
+        "region": 69,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "70": {
+    "key": "9d338c4ae2ce",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/postgres.py",
+        "region": 70,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "71": {
+    "key": "e21fa9626040",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/postgres.py",
+        "region": 71,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "74": {
+    "key": "33a904064f4b",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 74,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "75": {
+    "key": "b57b1c79c4a2",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 75,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "76": {
+    "key": "242639804472",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 76,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "77": {
+    "key": "a2d8dd1855b2",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/kafka_as_store.py",
+        "region": 77,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "78": {
+    "key": "a37562961c25",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/kafka_as_store.py",
+        "region": 78,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "79": {
+    "key": "07085e3c2570",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/consumers.py",
+        "region": 79,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "82": {
+    "key": "ee42cedc9cc1",
+    "files": [
+      {
+        "file": "our_cinema/ticket_issuance/application/__init__.py",
+        "region": "issue_tickets",
+        "label": "The use case turns the violated rule into a refusal, published through the same port as the events:",
+        "lang": "python"
+      },
+      {
+        "file": "common/events.py",
+        "region": "events_in_kafka",
+        "label": "and the adapter writes it to `.outbound` with `kind: error`, without retrying:",
+        "lang": "python"
+      }
+    ]
+  },
+  "84": {
+    "key": "0a3df87dfc97",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/consumers.py",
+        "region": 84,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "85": {
+    "key": "2c2d03da0cd3",
+    "files": [
+      {
+        "file": "event_driven/re_executor_issuance/re_executor.py",
+        "region": 85,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "91": {
+    "key": "05c56fc3b563",
+    "files": [
+      {
+        "file": "event_driven/showtime_occupancy/model/occupancy.py",
+        "region": 91,
+        "label": "The model: the occupancy reduction.",
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/showtime_occupancy/application/current_occupancy.py",
+        "region": 91,
+        "label": "The use case: it starts from the snapshot and reduces only the later events.",
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/showtime_occupancy/adapters/output/event_store.py",
+        "region": 91,
+        "label": "The adapter: the showtime and snapshot streams in EventStoreDB.",
+        "lang": "python"
+      }
+    ]
+  },
+  "92": {
+    "key": "72a049fdde11",
+    "files": [
+      {
+        "file": "event_driven/showtime_occupancy/adapters/output/event_store.py",
+        "region": 92,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "93": {
+    "key": "60bff6bb5af6",
+    "files": [
+      {
+        "file": "event_driven/purchase_composer/model/view.py",
+        "region": 93,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/purchase_composer/application/compose.py",
+        "region": 93,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/purchase_composer/adapters/output/mongo.py",
+        "region": 93,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "94": {
+    "key": "138b8167f27a",
+    "files": [
+      {
+        "file": "event_driven/purchase_composer/model/view.py",
+        "region": 94,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/purchase_composer/application/compose.py",
+        "region": 94,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/purchase_composer/adapters/output/mongo.py",
+        "region": 94,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "95": {
+    "key": "d7fd4c64d12b",
+    "files": [
+      {
+        "file": "event_driven/purchase_composer/adapters/output/mongo.py",
+        "region": 95,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "96": {
+    "key": "012bd42ccd95",
+    "files": [
+      {
+        "file": "event_driven/ticket_sink/sinks.py",
+        "region": 96,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "97": {
+    "key": "1f7cabef69de",
+    "files": [
+      {
+        "file": "event_driven/ticket_sink/sinks.py",
+        "region": 97,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "100": {
+    "key": "9ba87e1cbc8d",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 100,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "101": {
+    "key": "84e3d1b9f4c8",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 101,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "102": {
+    "key": "973c621a64df",
+    "files": [
+      {
+        "file": "our_cinema/ticket_purchase/application/purchase.py",
+        "region": "confirm_purchase",
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/event_store.py",
+        "region": 102,
+        "label": "The repository writes the new event with the revision read:",
+        "lang": "python"
+      }
+    ]
+  },
+  "106": {
+    "key": "64472f8c99d2",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/kafka.py",
+        "region": 106,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "107": {
+    "key": "f4cb84483a93",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/kafka.py",
+        "region": 107,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "108": {
+    "key": "53ee457716c6",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/consumers.py",
+        "region": 108,
+        "label": "In Ticket Issuance:",
+        "lang": "python"
+      },
+      {
+        "file": "event_driven/notification/adapters/input/consumer.py",
+        "region": 108,
+        "label": "In Notification:",
+        "lang": "python"
+      }
+    ]
+  },
+  "109": {
+    "key": "aea0eb310f78",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/consumers.py",
+        "region": 109,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "115": {
+    "key": "c1af2c6c1c49",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance_subscriber/subscriber.py",
+        "region": 115,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "116": {
+    "key": "85cf9c754537",
+    "files": [
+      {
+        "file": "event_driven/ticket_issuance/adapters/input/consumers.py",
+        "region": 116,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "118": {
+    "key": "d4bcbed5d353",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/output/postgres.py",
+        "region": 118,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "119": {
+    "key": "7abc69f71257",
+    "files": [
+      {
+        "file": "event_driven/ticket_purchase/adapters/input/jobs.py",
+        "region": 119,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "120": {
+    "key": "6c4281188b40",
+    "files": [
+      {
+        "file": "common/events.py",
+        "region": 120,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "126": {
+    "key": "c0eeeb38b95c",
+    "files": [
+      {
+        "file": "our_cinema/ticket_issuance/application/__init__.py",
+        "region": "issue_tickets",
+        "label": "The use case is the same as the core's: an event when it issues, an error when it refuses.",
+        "lang": "python"
+      },
+      {
+        "file": "command_driven/ticket_issuance/adapters/output/event_store.py",
+        "region": 126,
+        "label": "What changes is the repository: each accepted command becomes an event in the showtime's stream.",
+        "lang": "python"
+      }
+    ]
+  },
+  "127": {
+    "key": "4d06d699e19b",
+    "files": [
+      {
+        "file": "command_driven/my_tickets_vas/subscriber.py",
+        "region": 127,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "common/boxes.py",
+        "region": 127,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "128": {
+    "key": "c9fbe765b172",
+    "files": [
+      {
+        "file": "our_cinema/ticket_purchase/model/process.py",
+        "region": "rule_process",
+        "label": "The flow's rules belong to Purchase's domain model:",
+        "lang": "python"
+      },
+      {
+        "file": "our_cinema/ticket_purchase/application/drive_purchase.py",
+        "region": "drive_purchase",
+        "label": "The Orchestration Control is a use case, which asks the model and sends the commands through the port:",
+        "lang": "python"
+      },
+      {
+        "file": "command_driven/ticket_purchase/adapters/input/box.py",
+        "region": 128,
+        "label": "And the inbox delivers to it each result placed by the subscribers:",
+        "lang": "python"
+      }
+    ]
+  },
+  "129": {
+    "key": "5c87c5219d7b",
+    "files": [
+      {
+        "file": "command_driven/checkout_bff/adapters/input/http.py",
+        "region": 129,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "command_driven/checkout_bff/application/wait_limited.py",
+        "region": 129,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "131": {
+    "key": "4a44f7df4bcd",
+    "files": [
+      {
+        "file": "our_cinema/shopping_cart/application/__init__.py",
+        "region": "approve_payment",
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "134": {
+    "key": "21b08dadca4f",
+    "files": [
+      {
+        "file": "command_driven/re_executor_payments/re_executor.py",
+        "region": "134a",
+        "label": "In the re-executor:",
+        "lang": "python"
+      },
+      {
+        "file": "command_driven/shopping_cart/adapters/input/box.py",
+        "region": "134b",
+        "label": "In Shopping Cart:",
+        "lang": "python"
+      }
+    ]
+  },
+  "135": {
+    "key": "1378dc8732eb",
+    "files": [
+      {
+        "file": "command_driven/payment_subscriber/subscriber.py",
+        "region": 135,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "136": {
+    "key": "6a6d7dc3dff1",
+    "files": [
+      {
+        "file": "command_driven/shopping_cart/adapters/input/box.py",
+        "region": 136,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "138": {
+    "key": "eb4ec21fd544",
+    "files": [
+      {
+        "file": "our_cinema/ticket_purchase/model/process.py",
+        "region": "process_advance",
+        "label": "The process model keeps the steps, discards repetitions and decides, for each result, between advancing, completing or compensating:",
+        "lang": "python"
+      },
+      {
+        "file": "command_driven/ticket_purchase/adapters/input/box.py",
+        "region": 138,
+        "label": "The inbox only separates commands from results:",
+        "lang": "python"
+      }
+    ]
+  },
+  "139": {
+    "key": "0d45f09c91dc",
+    "files": [
+      {
+        "file": "command_driven/ticket_purchase/adapters/input/box.py",
+        "region": "139a",
+        "label": "Ticket Purchase declares its inbox:",
+        "lang": "python"
+      },
+      {
+        "file": "command_driven/checkout_bff/application/wait_limited.py",
+        "region": "139b",
+        "label": "Whoever sends a command, like the BFF, uses normal priority:",
+        "lang": "python"
+      },
+      {
+        "file": "common/boxes.py",
+        "region": "139c",
+        "label": "Purchase's subscriber puts the events ahead:",
+        "lang": "python"
+      }
+    ]
+  },
+  "142": {
+    "key": "24b40623856d",
+    "files": [
+      {
+        "file": "message_driven/ticket_purchase/adapters/output/avro.py",
+        "region": 142,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "160": {
+    "key": "266bfccdbcac",
+    "files": [
+      {
+        "file": "message_driven/approved_purchases_filter/adapters/flow.py",
+        "region": 160,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "message_driven/approved_purchases_filter/model/rule.py",
+        "region": 160,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "164": {
+    "key": "99ec95932a8c",
+    "files": [
+      {
+        "file": "message_driven/charge_translator/adapters/flow.py",
+        "region": 164,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "message_driven/charge_translator/model/translation.py",
+        "region": 164,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "167": {
+    "key": "5414eac85567",
+    "files": [
+      {
+        "file": "message_driven/command_router/adapters/flow.py",
+        "region": 167,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "message_driven/command_router/model/routes.py",
+        "region": 167,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "170": {
+    "key": "635c0a24fc25",
+    "files": [
+      {
+        "file": "message_driven/purchase_enricher/adapters/flow.py",
+        "region": 170,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "message_driven/purchase_enricher/model/enrichment.py",
+        "region": 170,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "173": {
+    "key": "edebbaf4edc3",
+    "files": [
+      {
+        "file": "event_driven/merge_showcase/adapters/flow.py",
+        "region": 173,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "176": {
+    "key": "0ffa4737155a",
+    "files": [
+      {
+        "file": "message_driven/item_splitter/adapters/flow.py",
+        "region": 176,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "message_driven/item_splitter/model/division.py",
+        "region": 176,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "179": {
+    "key": "d161e71bb48c",
+    "files": [
+      {
+        "file": "message_driven/ticket_issuance/adapters/input/command_handler.py",
+        "region": 179,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "182": {
+    "key": "1c87794368c0",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/signal.py",
+        "label": null,
+        "lang": "python",
+        "region": 182
+      }
+    ]
+  },
+  "183": {
+    "key": "2f97934d930a",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/customer.py",
+        "label": null,
+        "lang": "python",
+        "region": 183
+      }
+    ]
+  },
+  "184": {
+    "key": "497e8a03011f",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/kafka.py",
+        "label": null,
+        "lang": "python",
+        "region": 184
+      }
+    ]
+  },
+  "185": {
+    "key": "bd076a0ddd77",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/rabbit.py",
+        "label": null,
+        "lang": "python",
+        "region": 185
+      }
+    ]
+  },
+  "188": {
+    "key": "1f8a93570deb",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/application.py",
+        "label": null,
+        "lang": "python",
+        "region": 188
+      }
+    ]
+  },
+  "189": {
+    "key": "2a0f70d975fc",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/customer.py",
+        "label": null,
+        "lang": "python",
+        "region": 189
+      }
+    ]
+  },
+  "190": {
+    "key": "03315029178b",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/customer.py",
+        "label": null,
+        "lang": "python",
+        "region": 190
+      }
+    ]
+  },
+  "191": {
+    "key": "828a8198c607",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/kafka.py",
+        "label": null,
+        "lang": "python",
+        "region": 191
+      }
+    ]
+  },
+  "192": {
+    "key": "ae2d6945b2c3",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/signals/rabbit.py",
+        "label": null,
+        "lang": "python",
+        "region": 192
+      }
+    ]
+  },
+  "193": {
+    "key": "85eb31406b58",
+    "files": [
+      {
+        "file": "signal_driven/signal_client/pyproject.toml",
+        "label": null,
+        "lang": "toml",
+        "region": 193
+      }
+    ]
+  },
+  "196": {
+    "key": "329a4be60c7a",
+    "files": [
+      {
+        "file": "signal_driven/proto/catalog.proto",
+        "label": null,
+        "lang": "proto",
+        "region": 196
+      }
+    ]
+  },
+  "197": {
+    "key": "0352ae300f1e",
+    "files": [
+      {
+        "file": "signal_driven/signal_dispatcher/dispatcher/service.py",
+        "label": null,
+        "lang": "python",
+        "region": 197
+      },
+      {
+        "file": "signal_driven/signal_dispatcher/dispatcher/catalog.py",
+        "label": null,
+        "lang": "python",
+        "region": 197
+      }
+    ]
+  },
+  "198": {
+    "key": "147e55a62142",
+    "files": [
+      {
+        "file": "signal_driven/signal_dispatcher/dispatcher/kafka_dispatcher.py",
+        "label": null,
+        "lang": "python",
+        "region": 198
+      }
+    ]
+  },
+  "199": {
+    "key": "60cd52671222",
+    "files": [
+      {
+        "file": "signal_driven/signal_dispatcher/dispatcher/rabbit_dispatcher.py",
+        "label": null,
+        "lang": "python",
+        "region": 199
+      }
+    ]
+  },
+  "181": {
+    "key": "736be07bee39",
+    "files": [
+      {
+        "file": "common/signals.py",
+        "region": "events_as_signals",
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "186": {
+    "key": "5671b9946970",
+    "files": [
+      {
+        "file": "signal_driven/ticket_issuance/adapters/signals.py",
+        "region": 186,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "187": {
+    "key": "2c7786e233ba",
+    "files": [
+      {
+        "file": "signal_driven/ticket_issuance/adapters/signals.py",
+        "region": 187,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "194": {
+    "key": "06f095889047",
+    "files": [
+      {
+        "file": "signal_driven/signal_dispatcher/catalog_by_signal.txt",
+        "label": null,
+        "lang": "text"
+      }
+    ]
+  },
+  "195": {
+    "key": "ce69fdf367b2",
+    "files": [
+      {
+        "file": "signal_driven/signal_dispatcher/catalog_by_application.txt",
+        "region": null,
+        "label": null,
+        "lang": "text"
+      }
+    ]
+  },
+  "200": {
+    "key": "ed1db85aeea0",
+    "files": [
+      {
+        "file": "our_cinema/ticket_issuance/application/__init__.py",
+        "region": "issue_tickets",
+        "label": "Ticket Issuance uses the same use case as the other styles:",
+        "lang": "python"
+      },
+      {
+        "file": "common/signals.py",
+        "region": "events_as_signals",
+        "label": "and the Events port emits the result as a signal of its nature:",
+        "lang": "python"
+      }
+    ]
+  },
+  "201": {
+    "key": "96d42ced95f4",
+    "files": [
+      {
+        "file": "common/signals.py",
+        "region": "commands_as_signals",
+        "label": "In Ticket Purchase, the core's orchestration sends the command through the Commands port, which emits it as a signal:",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/shopping_cart/adapters/signals.py",
+        "region": "sd_command",
+        "label": "Shopping Cart, which declared interest in it, executes it:",
+        "lang": "python"
+      }
+    ]
+  },
+  "202": {
+    "key": "7c8dbbc816a7",
+    "files": [
+      {
+        "file": "our_cinema/ticket_issuance/application/__init__.py",
+        "region": "issue_tickets",
+        "label": "The refusal is decided in the use case, which publishes IssuanceRejected with `kind: error`:",
+        "lang": "python"
+      },
+      {
+        "file": "common/signals.py",
+        "region": "events_as_signals",
+        "label": "and the adapter emits it as Signal.error, to whoever declared interest:",
+        "lang": "python"
+      }
+    ]
+  },
+  "203": {
+    "key": "77891329ffbe",
+    "files": [
+      {
+        "file": "signal_driven/customer_service_agt/adapters/signals.py",
+        "region": "sd_qa_service",
+        "label": "The service agent declares its signals and handles the answer:",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/customer_service_agt/application/serve.py",
+        "region": "sd_serve",
+        "label": "and asks the question:",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/movie_recommendation_agt/adapters/signals.py",
+        "region": "sd_qa_recommendation",
+        "label": "The recommendation agent, interested in the question,",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/movie_recommendation_agt/application/recommend.py",
+        "region": "sd_recommend",
+        "label": "answers with the same correlationid:",
+        "lang": "python"
+      }
+    ]
+  },
+  "205": {
+    "key": "fa87a3daedea",
+    "files": [
+      {
+        "file": "signal_driven/fraud_detection_inf/application/alert.py",
+        "region": "sd_alert",
+        "label": "Fraud Detection emits the alert:",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/ticket_purchase/adapters/signals.py",
+        "region": "sd_purchase_alert",
+        "label": "Each interested party reacts in its own way, with its use cases. Ticket Purchase:",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/shopping_cart/adapters/signals.py",
+        "region": "sd_cart_alert",
+        "label": "Shopping Cart:",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/ticket_issuance/adapters/signals.py",
+        "region": "sd_issuance_alert",
+        "label": "Ticket Issuance:",
+        "lang": "python"
+      },
+      {
+        "file": "signal_driven/customer_service_agt/adapters/signals.py",
+        "region": "sd_service_alert",
+        "label": "And the service agent:",
+        "lang": "python"
+      }
+    ]
+  },
+  "206": {
+    "key": "72aec0e30361",
+    "files": [
+      {
+        "file": "cellular/processing_cell/adapters/styles.py",
+        "region": 206,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "207": {
+    "key": "87cb637e81d3",
+    "files": [
+      {
+        "file": "cellular/processing_cell/adapters/styles.py",
+        "region": 207,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "208": {
+    "key": "136ea7b8e22b",
+    "files": [
+      {
+        "file": "cellular/processing_cell/adapters/styles.py",
+        "region": 208,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "209": {
+    "key": "036d40b46359",
+    "files": [
+      {
+        "file": "cellular/processing_cell/adapters/styles.py",
+        "region": 209,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "210": {
+    "key": "20b4f15492c6",
+    "files": [
+      {
+        "file": "cellular/processing_cell/adapters/styles.py",
+        "region": 210,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "211": {
+    "key": "d4924ef118a4",
+    "files": [
+      {
+        "file": "cellular/processing_cell/adapters/styles.py",
+        "region": 211,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "212": {
+    "key": "6974216165cd",
+    "files": [
+      {
+        "file": "cellular/abstraction_cell/adapters/styles.py",
+        "region": 212,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "213": {
+    "key": "ea4a4e620676",
+    "files": [
+      {
+        "file": "cellular/abstraction_cell/adapters/styles.py",
+        "region": 213,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "214": {
+    "key": "78e52993d7b0",
+    "files": [
+      {
+        "file": "cellular/abstraction_cell/adapters/styles.py",
+        "region": 214,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "215": {
+    "key": "c803bcf7aa59",
+    "files": [
+      {
+        "file": "cellular/abstraction_cell/adapters/styles.py",
+        "region": 215,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "216": {
+    "key": "5c866b9b2565",
+    "files": [
+      {
+        "file": "cellular/abstraction_cell/adapters/styles.py",
+        "region": 216,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "217": {
+    "key": "d0cadd16e957",
+    "files": [
+      {
+        "file": "cellular/abstraction_cell/adapters/styles.py",
+        "region": 217,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "218": {
+    "key": "5da0d68f08fd",
+    "files": [
+      {
+        "file": "cellular/orchestration_cell/adapters/styles.py",
+        "region": 218,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "219": {
+    "key": "cdc1370a4317",
+    "files": [
+      {
+        "file": "cellular/orchestration_cell/adapters/styles.py",
+        "region": 219,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "220": {
+    "key": "989d6bfd9614",
+    "files": [
+      {
+        "file": "cellular/orchestration_cell/adapters/styles.py",
+        "region": 220,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "221": {
+    "key": "98066d37c1a4",
+    "files": [
+      {
+        "file": "cellular/orchestration_cell/adapters/styles.py",
+        "region": 221,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "222": {
+    "key": "7ba166d00655",
+    "files": [
+      {
+        "file": "cellular/orchestration_cell/adapters/styles.py",
+        "region": 222,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "223": {
+    "key": "efcaab320b38",
+    "files": [
+      {
+        "file": "cellular/orchestration_cell/adapters/styles.py",
+        "region": 223,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "224": {
+    "key": "66b38f043901",
+    "files": [
+      {
+        "file": "cellular/presentation_cell/adapters/styles.py",
+        "region": 224,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "225": {
+    "key": "3f93944a6cb5",
+    "files": [
+      {
+        "file": "cellular/presentation_cell/adapters/styles.py",
+        "region": 225,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "226": {
+    "key": "6d729cd6f5c7",
+    "files": [
+      {
+        "file": "cellular/presentation_cell/adapters/styles.py",
+        "region": 226,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/presentation_cell/application/checkout.py",
+        "region": "projection_checkout",
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "227": {
+    "key": "6e394a01c6e4",
+    "files": [
+      {
+        "file": "cellular/presentation_cell/adapters/styles.py",
+        "region": 227,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "228": {
+    "key": "2c02db933e23",
+    "files": [
+      {
+        "file": "cellular/presentation_cell/adapters/styles.py",
+        "region": 228,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/presentation_cell/application/checkout.py",
+        "region": "projection_checkout",
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "229": {
+    "key": "94ba069f7f52",
+    "files": [
+      {
+        "file": "cellular/presentation_cell/adapters/styles.py",
+        "region": 229,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "230": {
+    "key": "2ba6b2ab64d5",
+    "files": [
+      {
+        "file": "cellular/query_cell/adapters/styles.py",
+        "region": 230,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/query_cell/application/schedule.py",
+        "region": 230,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "231": {
+    "key": "4e3519893a65",
+    "files": [
+      {
+        "file": "cellular/query_cell/adapters/styles.py",
+        "region": 231,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "232": {
+    "key": "a1d1fcaea5cb",
+    "files": [
+      {
+        "file": "cellular/query_cell/adapters/styles.py",
+        "region": 232,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "233": {
+    "key": "ffce52522e5e",
+    "files": [
+      {
+        "file": "cellular/query_cell/adapters/styles.py",
+        "region": 233,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "234": {
+    "key": "f57d45575fc9",
+    "files": [
+      {
+        "file": "cellular/query_cell/adapters/styles.py",
+        "region": 234,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "235": {
+    "key": "0a6d4fb6c616",
+    "files": [
+      {
+        "file": "cellular/ui_notification_cell/adapters/styles.py",
+        "region": 235,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "236": {
+    "key": "84f52e842045",
+    "files": [
+      {
+        "file": "cellular/ui_notification_cell/adapters/styles.py",
+        "region": 236,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "237": {
+    "key": "9048818bf8f3",
+    "files": [
+      {
+        "file": "cellular/ui_notification_cell/adapters/styles.py",
+        "region": 237,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "238": {
+    "key": "13ee8cc3553c",
+    "files": [
+      {
+        "file": "cellular/ui_notification_cell/adapters/styles.py",
+        "region": 238,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "239": {
+    "key": "2f8bf5de797e",
+    "files": [
+      {
+        "file": "cellular/partner_notification_cell/application/deliver.py",
+        "region": 239,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/partner_notification_cell/adapters/styles.py",
+        "region": 239,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "240": {
+    "key": "cfe615af73ab",
+    "files": [
+      {
+        "file": "cellular/partner_notification_cell/adapters/styles.py",
+        "region": 240,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "241": {
+    "key": "84d45fee098c",
+    "files": [
+      {
+        "file": "cellular/partner_notification_cell/adapters/styles.py",
+        "region": 241,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "242": {
+    "key": "ba69036d2d03",
+    "files": [
+      {
+        "file": "cellular/partner_notification_cell/adapters/styles.py",
+        "region": 242,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "243": {
+    "key": "75c269084ac1",
+    "files": [
+      {
+        "file": "cellular/facade_cell/adapters/styles.py",
+        "region": 243,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/facade_cell/application/api_partners.py",
+        "region": "facade_create",
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "244": {
+    "key": "7499fbb42ba7",
+    "files": [
+      {
+        "file": "cellular/facade_cell/adapters/styles.py",
+        "region": 244,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "245": {
+    "key": "53cb56a16354",
+    "files": [
+      {
+        "file": "cellular/facade_cell/adapters/styles.py",
+        "region": 245,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "246": {
+    "key": "75b6fd058121",
+    "files": [
+      {
+        "file": "cellular/facade_cell/adapters/styles.py",
+        "region": 246,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "247": {
+    "key": "6775e274e4d2",
+    "files": [
+      {
+        "file": "cellular/facade_cell/adapters/styles.py",
+        "region": 247,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "248": {
+    "key": "8e0d3bc08436",
+    "files": [
+      {
+        "file": "cellular/generative_cell/adapters/styles.py",
+        "region": 248,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/generative_cell/application/service.py",
+        "region": 248,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "249": {
+    "key": "dd47ad6a82e0",
+    "files": [
+      {
+        "file": "cellular/generative_cell/adapters/styles.py",
+        "region": 249,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "250": {
+    "key": "92330824e686",
+    "files": [
+      {
+        "file": "cellular/generative_cell/adapters/styles.py",
+        "region": 250,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/generative_cell/application/service.py",
+        "region": 250,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "251": {
+    "key": "59b5cd1d061a",
+    "files": [
+      {
+        "file": "cellular/generative_cell/adapters/styles.py",
+        "region": 251,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "252": {
+    "key": "f9b6bf26ac93",
+    "files": [
+      {
+        "file": "cellular/generative_cell/adapters/styles.py",
+        "region": 252,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "253": {
+    "key": "f6cd1b1ac8d7",
+    "files": [
+      {
+        "file": "cellular/generative_cell/adapters/signals.py",
+        "region": 253,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "254": {
+    "key": "e17326b6b2b1",
+    "files": [
+      {
+        "file": "cellular/inference_cell/adapters/styles.py",
+        "region": 254,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/inference_cell/application/risk.py",
+        "region": "risk",
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "255": {
+    "key": "1cccd99d0272",
+    "files": [
+      {
+        "file": "cellular/inference_cell/adapters/styles.py",
+        "region": 255,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "256": {
+    "key": "bd3ad014d849",
+    "files": [
+      {
+        "file": "cellular/inference_cell/adapters/styles.py",
+        "region": 256,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "257": {
+    "key": "d96622bf955e",
+    "files": [
+      {
+        "file": "cellular/inference_cell/adapters/styles.py",
+        "region": 257,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "258": {
+    "key": "7a0000337995",
+    "files": [
+      {
+        "file": "cellular/inference_cell/adapters/styles.py",
+        "region": 258,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "259": {
+    "key": "55d533b8e52f",
+    "files": [
+      {
+        "file": "cellular/inference_cell/adapters/styles.py",
+        "region": 259,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "260": {
+    "key": "836d1e08eddd",
+    "files": [
+      {
+        "file": "cellular/knowledge_cell/adapters/styles.py",
+        "region": 260,
+        "label": null,
+        "lang": "python"
+      },
+      {
+        "file": "cellular/knowledge_cell/application/knowledge.py",
+        "region": "knowledge",
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "261": {
+    "key": "6e0641fcf176",
+    "files": [
+      {
+        "file": "cellular/knowledge_cell/adapters/styles.py",
+        "region": 261,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "262": {
+    "key": "e253a63ec760",
+    "files": [
+      {
+        "file": "cellular/knowledge_cell/adapters/styles.py",
+        "region": 262,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "263": {
+    "key": "8c9fb72a6b7c",
+    "files": [
+      {
+        "file": "cellular/knowledge_cell/adapters/styles.py",
+        "region": 263,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "264": {
+    "key": "a1786c94e778",
+    "files": [
+      {
+        "file": "cellular/knowledge_cell/adapters/styles.py",
+        "region": 264,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "266": {
+    "key": "4170c3e8c393",
+    "files": [
+      {
+        "file": "cellular/information_cell/adapters/sinks.py",
+        "region": 266,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "267": {
+    "key": "0aada7825519",
+    "files": [
+      {
+        "file": "cellular/information_cell/adapters/sinks.py",
+        "region": 267,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "269": {
+    "key": "5af4060adab9",
+    "files": [
+      {
+        "file": "cellular/information_cell/dags/silver_purchases.py",
+        "region": 269,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "271": {
+    "key": "c28b4877e59f",
+    "files": [
+      {
+        "file": "cellular/information_cell/dags/sales_showtime.py",
+        "region": 271,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "276": {
+    "key": "73ef623923e7",
+    "files": [
+      {
+        "file": "cellular/information_cell/analysis/showtimes_que_more_billed.py",
+        "region": 276,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "277": {
+    "key": "2d3a93759533",
+    "files": [
+      {
+        "file": "cellular/interactions/payload.py",
+        "region": 277,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "278": {
+    "key": "b1edb4f0ab0b",
+    "files": [
+      {
+        "file": "cellular/interactions/payload.py",
+        "region": 278,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "280": {
+    "key": "5d1e33195a29",
+    "files": [
+      {
+        "file": "cellular/interactions/request_driven.py",
+        "region": 280,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "281": {
+    "key": "c517e4702e27",
+    "files": [
+      {
+        "file": "cellular/interactions/request_driven.py",
+        "region": 281,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "282": {
+    "key": "f454fdf18131",
+    "files": [
+      {
+        "file": "cellular/interactions/request_driven.py",
+        "region": 282,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "283": {
+    "key": "dcf267d43c67",
+    "files": [
+      {
+        "file": "cellular/interactions/request_driven.py",
+        "region": 283,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "284": {
+    "key": "6d211d13ea50",
+    "files": [
+      {
+        "file": "cellular/interactions/request_driven.py",
+        "region": 284,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "285": {
+    "key": "8cc834081e8e",
+    "files": [
+      {
+        "file": "cellular/interactions/request_driven.py",
+        "region": 285,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "286": {
+    "key": "fab64dd42c87",
+    "files": [
+      {
+        "file": "cellular/interactions/request_driven.py",
+        "region": 286,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "287": {
+    "key": "cfcc9267523d",
+    "files": [
+      {
+        "file": "cellular/interactions/event_driven.py",
+        "region": 287,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "288": {
+    "key": "a8e5e099a51b",
+    "files": [
+      {
+        "file": "cellular/interactions/event_driven.py",
+        "region": 288,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "289": {
+    "key": "4a7430563fb1",
+    "files": [
+      {
+        "file": "cellular/interactions/event_driven.py",
+        "region": 289,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "290": {
+    "key": "ccef1086bb10",
+    "files": [
+      {
+        "file": "cellular/interactions/event_driven.py",
+        "region": 290,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "291": {
+    "key": "99f19b3c7f5b",
+    "files": [
+      {
+        "file": "cellular/interactions/event_driven.py",
+        "region": 291,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "292": {
+    "key": "9037a625cf8c",
+    "files": [
+      {
+        "file": "cellular/interactions/event_driven.py",
+        "region": 292,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "293": {
+    "key": "efb6095ee137",
+    "files": [
+      {
+        "file": "cellular/interactions/command_driven.py",
+        "region": 293,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "294": {
+    "key": "f56b2283cb96",
+    "files": [
+      {
+        "file": "cellular/interactions/command_driven.py",
+        "region": 294,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "295": {
+    "key": "281f3446ba9d",
+    "files": [
+      {
+        "file": "cellular/interactions/command_driven.py",
+        "region": 295,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "296": {
+    "key": "91c419a42ec7",
+    "files": [
+      {
+        "file": "cellular/interactions/command_driven.py",
+        "region": 296,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "297": {
+    "key": "d901c88c1f5b",
+    "files": [
+      {
+        "file": "cellular/interactions/message_driven.py",
+        "region": 297,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "298": {
+    "key": "0ea2f7e88393",
+    "files": [
+      {
+        "file": "cellular/interactions/message_driven.py",
+        "region": 298,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "299": {
+    "key": "bd2f79fd7623",
+    "files": [
+      {
+        "file": "cellular/interactions/message_driven.py",
+        "region": 299,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "300": {
+    "key": "542d02e0882d",
+    "files": [
+      {
+        "file": "cellular/interactions/message_driven.py",
+        "region": 300,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "301": {
+    "key": "b9e54bef1d7d",
+    "files": [
+      {
+        "file": "cellular/interactions/message_driven.py",
+        "region": 301,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "302": {
+    "key": "d97a11eabb70",
+    "files": [
+      {
+        "file": "cellular/interactions/message_driven.py",
+        "region": 302,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "303": {
+    "key": "28170cc44b32",
+    "files": [
+      {
+        "file": "cellular/interactions/signal_driven.py",
+        "region": 303,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "304": {
+    "key": "087de0ab42da",
+    "files": [
+      {
+        "file": "cellular/interactions/signal_driven.py",
+        "region": 304,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "305": {
+    "key": "c1be06be9992",
+    "files": [
+      {
+        "file": "cellular/interactions/signal_driven.py",
+        "region": 305,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "306": {
+    "key": "a485b11024e6",
+    "files": [
+      {
+        "file": "cellular/interactions/signal_driven.py",
+        "region": 306,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "307": {
+    "key": "9c3f46efb9f8",
+    "files": [
+      {
+        "file": "cellular/interactions/signal_driven.py",
+        "region": 307,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  },
+  "308": {
+    "key": "8a011e707b7d",
+    "files": [
+      {
+        "file": "cellular/interactions/signal_driven.py",
+        "region": 308,
+        "label": null,
+        "lang": "python"
+      }
+    ]
+  }
+}

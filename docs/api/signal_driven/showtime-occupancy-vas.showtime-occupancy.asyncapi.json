@@ -1,0 +1,559 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Showtime occupancy · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Cell `showtime-occupancy` of the Schedule group: the signals it emits and those it receives, as declared in `signal_driven/showtime_occupancy_vas/adapters/signals.py` and registered in the Signal Registry. The address follows the Signal Stream ingress (sdf.signals.{priority}.{kind}.{type}), the same as the example signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "signal_OccupancyCalculated": {
+      "address": "sdf.signals.{priority}.{kind}.OccupancyCalculated",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "OccupancyCalculated": {
+          "$ref": "#/components/messages/OccupancyCalculated"
+        }
+      }
+    },
+    "signal_ShowtimeOccupancy": {
+      "address": "sdf.signals.{priority}.{kind}.ShowtimeOccupancy",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "ShowtimeOccupancy": {
+          "$ref": "#/components/messages/ShowtimeOccupancy"
+        }
+      }
+    },
+    "signal_GetShowtimeOccupancy": {
+      "address": "sdf.signals.{priority}.{kind}.GetShowtimeOccupancy",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "GetShowtimeOccupancy": {
+          "$ref": "#/components/messages/GetShowtimeOccupancy"
+        }
+      }
+    },
+    "signal_TicketCanceled": {
+      "address": "sdf.signals.{priority}.{kind}.TicketCanceled",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "TicketCanceled": {
+          "$ref": "#/components/messages/TicketCanceled"
+        }
+      }
+    },
+    "signal_TicketsIssued": {
+      "address": "sdf.signals.{priority}.{kind}.TicketsIssued",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "TicketsIssued": {
+          "$ref": "#/components/messages/TicketsIssued"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_OccupancyCalculated": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_OccupancyCalculated"
+      },
+      "summary": "Emits OccupancyCalculated",
+      "description": "Declared in `signal_driven/showtime_occupancy_vas/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_OccupancyCalculated/messages/OccupancyCalculated"
+        }
+      ]
+    },
+    "send_ShowtimeOccupancy": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_ShowtimeOccupancy"
+      },
+      "summary": "Emits ShowtimeOccupancy",
+      "description": "Declared in `signal_driven/showtime_occupancy_vas/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_ShowtimeOccupancy/messages/ShowtimeOccupancy"
+        }
+      ]
+    },
+    "receive_GetShowtimeOccupancy": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_GetShowtimeOccupancy"
+      },
+      "summary": "Receives GetShowtimeOccupancy",
+      "description": "Version read: latest. Declared in `signal_driven/showtime_occupancy_vas/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_GetShowtimeOccupancy/messages/GetShowtimeOccupancy"
+        }
+      ]
+    },
+    "receive_TicketCanceled": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_TicketCanceled"
+      },
+      "summary": "Receives TicketCanceled",
+      "description": "Version read: latest. Declared in `signal_driven/showtime_occupancy_vas/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_TicketCanceled/messages/TicketCanceled"
+        }
+      ]
+    },
+    "receive_TicketsIssued": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_TicketsIssued"
+      },
+      "summary": "Receives TicketsIssued",
+      "description": "Version read: latest. Declared in `signal_driven/showtime_occupancy_vas/adapters/signals.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_TicketsIssued/messages/TicketsIssued"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "OccupancyCalculated": {
+        "name": "OccupancyCalculated",
+        "title": "OccupancyCalculated",
+        "summary": "A showtime's occupancy changed: occupied places and purchases with issued tickets.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "OccupancyCalculated"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "required": [
+                "showtimeId",
+                "places",
+                "purchases"
+              ],
+              "properties": {
+                "showtimeId": {
+                  "type": "string"
+                },
+                "places": {
+                  "type": "integer"
+                },
+                "purchases": {
+                  "type": "integer"
+                }
+              },
+              "description": "version V1 (of V1)"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "ShowtimeOccupancy": {
+        "name": "ShowtimeOccupancy",
+        "title": "ShowtimeOccupancy",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ShowtimeOccupancy"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "GetShowtimeOccupancy": {
+        "name": "GetShowtimeOccupancy",
+        "title": "GetShowtimeOccupancy",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "GetShowtimeOccupancy"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "TicketCanceled": {
+        "name": "TicketCanceled",
+        "title": "TicketCanceled",
+        "summary": "TicketCanceled(purchase_id: 'str', code: 'str', seat: 'str')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "TicketCanceled"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "seat": {
+                  "type": "string"
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "TicketsIssued": {
+        "name": "TicketsIssued",
+        "title": "TicketsIssued",
+        "summary": "TicketsIssued(purchase_id: 'str', showtime_id: 'str', tickets: 'list[str]', seats: 'list[str]')",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "TicketsIssued"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "purchaseId": {
+                  "type": "string"
+                },
+                "showtimeId": {
+                  "type": "string"
+                },
+                "tickets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "seats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

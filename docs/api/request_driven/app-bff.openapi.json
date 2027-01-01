@@ -1,0 +1,41 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "App BFF · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · service `app-bff`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8102) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/app/tickets": {
+      "get": {
+        "summary": "My tickets",
+        "description": "Code: `request_driven/app_bff/adapters/input/http.py`, line 13 (`my_tickets`).",
+        "operationId": "my_tickets",
+        "tags": [
+          "app_bff/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8102",
+      "description": "container app-bff (answers 501 until the application runs)"
+    }
+  ]
+}

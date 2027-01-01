@@ -1,0 +1,78 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Partner notification cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `partner-notification-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8108) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/deliveries/repetitions": {
+      "post": {
+        "summary": "Repeat",
+        "description": "Code: `cellular/partner_notification_cell/adapters/styles.py`, line 19 (`repeat`).",
+        "operationId": "repeat",
+        "tags": [
+          "partner_notification_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notifications": {
+      "post": {
+        "summary": "Notify",
+        "description": "Code: `cellular/partner_notification_cell/adapters/styles.py`, line 28 (`notify`).",
+        "operationId": "notify",
+        "tags": [
+          "partner_notification_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {},
+                  "data": {}
+                },
+                "required": [
+                  "data",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8108",
+      "description": "container partner-notification-cell (answers 501 until the application runs)"
+    }
+  ]
+}

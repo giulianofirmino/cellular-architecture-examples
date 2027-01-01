@@ -1,0 +1,74 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ui notification cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `ui-notification-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8107) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/notifications": {
+      "post": {
+        "summary": "Notify",
+        "description": "Code: `cellular/ui_notification_cell/adapters/styles.py`, line 36 (`notify`).",
+        "operationId": "notify",
+        "tags": [
+          "ui_notification_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purchaseId": {}
+                },
+                "required": [
+                  "purchaseId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notifications/{purchaseId}": {
+      "get": {
+        "summary": "Open",
+        "description": "Code: `cellular/ui_notification_cell/adapters/styles.py`, line 16 (`open`).",
+        "operationId": "open",
+        "tags": [
+          "ui_notification_cell/adapters/styles.py"
+        ],
+        "parameters": [
+          {
+            "name": "purchaseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8107",
+      "description": "container ui-notification-cell (answers 501 until the application runs)"
+    }
+  ]
+}

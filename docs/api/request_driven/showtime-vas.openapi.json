@@ -1,0 +1,55 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Showtime VAS · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · service `showtime-vas`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8109) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/showtimes/{id}": {
+      "get": {
+        "summary": "Showtime",
+        "description": "Code: `request_driven/showtime_vas/adapters/input/http.py`, line 10 (`showtime`).",
+        "operationId": "showtime",
+        "tags": [
+          "showtime_vas/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Response"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8109",
+      "description": "container showtime-vas (answers 501 until the application runs)"
+    }
+  ]
+}

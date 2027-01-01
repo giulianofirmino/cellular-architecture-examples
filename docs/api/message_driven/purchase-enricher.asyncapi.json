@@ -1,0 +1,116 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Purchase enricher · Message-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `message_driven/purchase-enricher`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "purchase_events": {
+      "address": "purchase_events",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Message flow topic."
+    },
+    "purchases_enriched": {
+      "address": "purchases_enriched",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Message flow topic."
+    }
+  },
+  "operations": {
+    "receive_purchase_events": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/purchase_events"
+      },
+      "summary": "Consumes from purchase_events",
+      "description": "Code: `message_driven/purchase_enricher/adapters/flow.py`, line 19 (`consumer`).",
+      "messages": [
+        {
+          "$ref": "#/channels/purchase_events/messages/Envelope"
+        }
+      ]
+    },
+    "send_purchases_enriched": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/purchases_enriched"
+      },
+      "summary": "Publishes to purchases_enriched",
+      "description": "Code: `message_driven/purchase_enricher/adapters/flow.py`, line 21 (`send_and_wait`).",
+      "messages": [
+        {
+          "$ref": "#/channels/purchases_enriched/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

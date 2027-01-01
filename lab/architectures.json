@@ -1,0 +1,497 @@
+{
+  "monolithic": {
+    "name": "Monolithic",
+    "description": "Modular monolith: Our Cinema's modules in a single process, connected through ACLs.",
+    "profile": null,
+    "infra": [],
+    "tests": [
+      "our_cinema/tests/test_core.py"
+    ],
+    "notes": "The monolith is a single service, as it should be: the purchases API answers at http://localhost:8101.",
+    "services": {
+      "monolith": {
+        "folder": "monolithic",
+        "port": 8101,
+        "executable": "lab.apps.monolithic"
+      }
+    }
+  },
+  "microservice": {
+    "name": "Microservice",
+    "description": "One service per context, each with its own database (database per service), Redis for locks.",
+    "profile": "microservice",
+    "infra": [
+      "postgres",
+      "mongo",
+      "redis"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py",
+      "microservice/tests/test_scale.py"
+    ],
+    "services": {
+      "ticket-purchase": {
+        "folder": "microservice/ticket_purchase",
+        "port": 8101
+      },
+      "movie-management": {
+        "folder": "microservice/movie_management",
+        "port": 8102
+      }
+    }
+  },
+  "micro_frontends": {
+    "name": "Micro Frontends",
+    "description": "Shell and micro frontends; the shell uses the same HTTP abstraction, the micro frontends are in react/.",
+    "profile": null,
+    "infra": [],
+    "tests": [
+      "our_cinema/tests/test_core.py"
+    ],
+    "notes": "The React part (micro_frontends/react) runs with Node, outside the lab.",
+    "services": {
+      "shell": {
+        "folder": "micro_frontends/shell",
+        "port": 8101
+      }
+    }
+  },
+  "request_driven": {
+    "name": "Request-Driven",
+    "description": "Synchronous calls: REST, gRPC, GraphQL, callbacks, API Gateway and BFF.",
+    "profile": "request-driven",
+    "infra": [
+      "postgres"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py"
+    ],
+    "services": {
+      "bff": {
+        "folder": "request_driven/bff",
+        "port": 8101
+      },
+      "app-bff": {
+        "folder": "request_driven/app_bff",
+        "port": 8102
+      },
+      "orchestration-control": {
+        "folder": "request_driven/orchestration_control",
+        "port": 8103
+      },
+      "ticket-purchase": {
+        "folder": "request_driven/ticket_purchase",
+        "port": 8104
+      },
+      "shopping-cart": {
+        "folder": "request_driven/shopping_cart",
+        "port": 8105
+      },
+      "ticket-issuance": {
+        "folder": "request_driven/ticket_issuance",
+        "port": 8106
+      },
+      "movie-management": {
+        "folder": "request_driven/movie_management",
+        "port": 8107
+      },
+      "my-tickets-vas": {
+        "folder": "request_driven/my_tickets_vas",
+        "port": 8108
+      },
+      "showtime-vas": {
+        "folder": "request_driven/showtime_vas",
+        "port": 8109
+      }
+    }
+  },
+  "event_driven": {
+    "name": "Event-Driven",
+    "description": "Events on Kafka, Outbox, CDC, Event Sourcing on EventStoreDB and projections on MongoDB.",
+    "profile": "event-driven",
+    "infra": [
+      "postgres",
+      "mongo",
+      "kafka",
+      "eventstoredb",
+      "rabbitmq"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py",
+      "event_driven/customer_loyalty/tests/test_balance.py"
+    ],
+    "services": {
+      "bff": {
+        "folder": "event_driven/bff",
+        "port": 8101
+      },
+      "ticket-purchase": {
+        "folder": "event_driven/ticket_purchase",
+        "port": 8102
+      },
+      "ticket-issuance": {
+        "folder": "event_driven/ticket_issuance",
+        "port": 8103
+      },
+      "my-tickets-vas": {
+        "folder": "event_driven/my_tickets_vas",
+        "port": 8104
+      },
+      "showtime-occupancy": {
+        "folder": "event_driven/showtime_occupancy",
+        "port": 8105
+      },
+      "purchase-composer": {
+        "folder": "event_driven/purchase_composer",
+        "port": 8106
+      },
+      "merge-showcase": {
+        "folder": "event_driven/merge_showcase",
+        "port": 8107
+      },
+      "notification": {
+        "folder": "event_driven/notification",
+        "port": 8108
+      },
+      "analytics": {
+        "folder": "event_driven/analytics",
+        "port": 8109
+      },
+      "ticket-issuance-subscriber": {
+        "folder": "event_driven/ticket_issuance_subscriber",
+        "port": 8110
+      },
+      "re-executor-issuance": {
+        "folder": "event_driven/re_executor_issuance",
+        "port": 8111
+      },
+      "ticket-sink": {
+        "folder": "event_driven/ticket_sink",
+        "port": 8112
+      },
+      "service-agent": {
+        "folder": "event_driven/service_agent",
+        "port": 8113
+      },
+      "exchange-agent": {
+        "folder": "event_driven/exchange_agent",
+        "port": 8114
+      },
+      "a2a-server": {
+        "folder": "event_driven/a2a_server",
+        "port": 8115
+      },
+      "mcp-server": {
+        "folder": "event_driven/mcp_server",
+        "port": 8116
+      }
+    }
+  },
+  "command_driven": {
+    "name": "Command-Driven",
+    "description": "Commands addressed to the executor (Actor Model), with EventStoreDB and RabbitMQ.",
+    "profile": "command-driven",
+    "infra": [
+      "postgres",
+      "eventstoredb",
+      "rabbitmq"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py"
+    ],
+    "services": {
+      "checkout-bff": {
+        "folder": "command_driven/checkout_bff",
+        "port": 8101
+      },
+      "ticket-purchase": {
+        "folder": "command_driven/ticket_purchase",
+        "port": 8102
+      },
+      "shopping-cart": {
+        "folder": "command_driven/shopping_cart",
+        "port": 8103
+      },
+      "my-tickets-vas": {
+        "folder": "command_driven/my_tickets_vas",
+        "port": 8104
+      },
+      "command-router": {
+        "folder": "command_driven/command_router",
+        "port": 8105
+      },
+      "payment-subscriber": {
+        "folder": "command_driven/payment_subscriber",
+        "port": 8106
+      },
+      "re-executor-payments": {
+        "folder": "command_driven/re_executor_payments",
+        "port": 8107
+      },
+      "service-agent": {
+        "folder": "command_driven/service_agent",
+        "port": 8108
+      },
+      "a2a-server": {
+        "folder": "command_driven/a2a_server",
+        "port": 8109
+      },
+      "mcp-server": {
+        "folder": "command_driven/mcp_server",
+        "port": 8110
+      }
+    }
+  },
+  "message_driven": {
+    "name": "Message-Driven",
+    "description": "Reactive message flows on Kafka: router, splitter, enricher, translator, ksqlDB and Schema Registry.",
+    "profile": "message-driven",
+    "infra": [
+      "postgres",
+      "mongo",
+      "kafka",
+      "schema-registry"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py"
+    ],
+    "services": {
+      "ticket-purchase": {
+        "folder": "message_driven/ticket_purchase",
+        "port": 8101
+      },
+      "ticket-issuance": {
+        "folder": "message_driven/ticket_issuance",
+        "port": 8102
+      },
+      "purchase-router": {
+        "folder": "message_driven/purchase_router",
+        "port": 8103
+      },
+      "item-splitter": {
+        "folder": "message_driven/item_splitter",
+        "port": 8104
+      },
+      "purchase-enricher": {
+        "folder": "message_driven/purchase_enricher",
+        "port": 8105
+      },
+      "approved-purchases-filter": {
+        "folder": "message_driven/approved_purchases_filter",
+        "port": 8106
+      },
+      "charge-translator": {
+        "folder": "message_driven/charge_translator",
+        "port": 8107
+      },
+      "launch-crew": {
+        "folder": "message_driven/launch_crew",
+        "port": 8108
+      },
+      "service-agent": {
+        "folder": "message_driven/service_agent",
+        "port": 8109
+      },
+      "a2a-server": {
+        "folder": "message_driven/a2a_server",
+        "port": 8110
+      },
+      "mcp-server": {
+        "folder": "message_driven/mcp_server",
+        "port": 8111
+      }
+    }
+  },
+  "signal_driven": {
+    "name": "Signal-Driven",
+    "description": "Cells that communicate through signals on the Signal Stream (Signal Registry, Subscribers and Supervisor).",
+    "profile": "signal-driven",
+    "infra": [
+      "nats",
+      "kafka",
+      "rabbitmq",
+      "mongo"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py",
+      "signal_driven/tests/test_signals.py",
+      "signal_driven/nats_jetstream/example.py"
+    ],
+    "notes": "The Signal Stream is the one from the signal-driven-fabric repository: start it and point SIGNAL_REGISTRY to the registry. The agents need ANTHROPIC_API_KEY.",
+    "services": {
+      "ticket-purchase": {
+        "folder": "signal_driven/ticket_purchase",
+        "port": 8101
+      },
+      "shopping-cart": {
+        "folder": "signal_driven/shopping_cart",
+        "port": 8102
+      },
+      "ticket-issuance": {
+        "folder": "signal_driven/ticket_issuance",
+        "port": 8103
+      },
+      "movie-management": {
+        "folder": "signal_driven/movie_management",
+        "port": 8104
+      },
+      "my-tickets-vas": {
+        "folder": "signal_driven/my_tickets_vas",
+        "port": 8105
+      },
+      "my-tickets-mfe": {
+        "folder": "signal_driven/my_tickets_mfe",
+        "port": 8106
+      },
+      "showtime-occupancy-vas": {
+        "folder": "signal_driven/showtime_occupancy_vas",
+        "port": 8107
+      },
+      "fraud-detection-inf": {
+        "folder": "signal_driven/fraud_detection_inf",
+        "port": 8108
+      },
+      "customer-service-agt": {
+        "folder": "signal_driven/customer_service_agt",
+        "port": 8109
+      },
+      "movie-recommendation-agt": {
+        "folder": "signal_driven/movie_recommendation_agt",
+        "port": 8110
+      },
+      "a2a-server": {
+        "folder": "signal_driven/a2a_server",
+        "port": 8111
+      },
+      "mcp-server": {
+        "folder": "signal_driven/mcp_server",
+        "port": 8112
+      }
+    }
+  },
+  "cellular": {
+    "name": "Cellular",
+    "description": "The cell types (Domain, Delivery, Value Added, Agentic, Intelligence, Information) and the communication styles.",
+    "profile": "cellular",
+    "infra": [
+      "postgres",
+      "mongo",
+      "kafka",
+      "eventstoredb",
+      "nats"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py",
+      "cellular/tests/test_intelligence.py"
+    ],
+    "notes": "Apache Airflow (the Information Cell's DAGs) is left out of the image because it is too heavy. The agents need ANTHROPIC_API_KEY.",
+    "services": {
+      "presentation-cell": {
+        "folder": "cellular/presentation_cell",
+        "port": 8101
+      },
+      "facade-cell": {
+        "folder": "cellular/facade_cell",
+        "port": 8102
+      },
+      "orchestration-cell": {
+        "folder": "cellular/orchestration_cell",
+        "port": 8103
+      },
+      "processing-cell": {
+        "folder": "cellular/processing_cell",
+        "port": 8104
+      },
+      "abstraction-cell": {
+        "folder": "cellular/abstraction_cell",
+        "port": 8105
+      },
+      "query-cell": {
+        "folder": "cellular/query_cell",
+        "port": 8106
+      },
+      "ui-notification-cell": {
+        "folder": "cellular/ui_notification_cell",
+        "port": 8107
+      },
+      "partner-notification-cell": {
+        "folder": "cellular/partner_notification_cell",
+        "port": 8108
+      },
+      "generative-cell": {
+        "folder": "cellular/generative_cell",
+        "port": 8109
+      },
+      "inference-cell": {
+        "folder": "cellular/inference_cell",
+        "port": 8110
+      },
+      "knowledge-cell": {
+        "folder": "cellular/knowledge_cell",
+        "port": 8111
+      },
+      "information-cell": {
+        "folder": "cellular/information_cell",
+        "port": 8112
+      }
+    }
+  },
+  "agentic": {
+    "name": "Agentic",
+    "description": "Agentic architectures with LangChain, LangGraph, CrewAI, AutoGen and LlamaIndex: RAG, supervisor, handoff, crew, MCP and A2A.",
+    "profile": "agentic",
+    "infra": [
+      "postgres"
+    ],
+    "tests": [
+      "agentic/tests/test_messaging.py"
+    ],
+    "notes": "The services are the conversational agent (single), the multi-agent system (multi) and the MCP and A2A servers (protocols); workflows, knowledge, adaptation and patterns are examples. Requires ANTHROPIC_API_KEY (and VOYAGE_API_KEY for RAG).",
+    "services": {
+      "single": {
+        "folder": "agentic/single",
+        "port": 8101
+      },
+      "multi": {
+        "folder": "agentic/multi",
+        "port": 8102
+      },
+      "protocols": {
+        "folder": "agentic/protocols",
+        "port": 8103
+      }
+    }
+  },
+  "streaming": {
+    "name": "Streaming",
+    "description": "Streaming for web and mobile: gRPC streaming, Socket.IO and MQTT.",
+    "profile": "streaming",
+    "infra": [
+      "mosquitto"
+    ],
+    "tests": [
+      "our_cinema/tests/test_core.py"
+    ],
+    "services": {
+      "streaming": {
+        "folder": "streaming",
+        "port": 8101
+      }
+    }
+  },
+  "legacy_modernization": {
+    "name": "Legacy Modernization",
+    "description": "LeMoM in the legacy box office: BFF routes, sagas and VASs in the modernization.",
+    "profile": null,
+    "infra": [],
+    "tests": [
+      "legacy_modernization/box_office/tests.py"
+    ],
+    "services": {
+      "box_office": {
+        "folder": "legacy_modernization/box_office",
+        "port": 8101
+      }
+    }
+  }
+}

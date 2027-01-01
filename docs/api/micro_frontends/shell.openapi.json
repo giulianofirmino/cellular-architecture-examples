@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Shell · Micro Frontends",
+    "version": "1.0.0",
+    "description": "HTTP routes of `micro_frontends` · service `shell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8101) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/showtimes/{id}": {
+      "get": {
+        "summary": "Showtime",
+        "description": "Code: `micro_frontends/shell/adapters/input/http.py`, line 9 (`showtime`).",
+        "operationId": "showtime",
+        "tags": [
+          "shell/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container shell (answers 501 until the application runs)"
+    }
+  ]
+}

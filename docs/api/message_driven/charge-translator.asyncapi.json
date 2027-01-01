@@ -1,0 +1,116 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Charge translator · Message-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `message_driven/charge-translator`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "purchases_approved": {
+      "address": "purchases_approved",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Message flow topic."
+    },
+    "purchases_for_charge": {
+      "address": "purchases_for_charge",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Message flow topic."
+    }
+  },
+  "operations": {
+    "receive_purchases_approved": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/purchases_approved"
+      },
+      "summary": "Consumes from purchases_approved",
+      "description": "Code: `message_driven/charge_translator/adapters/flow.py`, line 8 (`consumer`).",
+      "messages": [
+        {
+          "$ref": "#/channels/purchases_approved/messages/Envelope"
+        }
+      ]
+    },
+    "send_purchases_for_charge": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/purchases_for_charge"
+      },
+      "summary": "Publishes to purchases_for_charge",
+      "description": "Code: `message_driven/charge_translator/adapters/flow.py`, line 9 (`send_and_wait`).",
+      "messages": [
+        {
+          "$ref": "#/channels/purchases_for_charge/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

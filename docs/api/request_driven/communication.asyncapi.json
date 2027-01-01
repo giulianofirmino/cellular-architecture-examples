@@ -1,0 +1,164 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Communication · Request-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `request_driven/communication`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "ticket_purchase_inbound": {
+      "address": "ticket-purchase.inbound",
+      "messages": {
+        "ConfirmPurchase": {
+          "$ref": "#/components/messages/ConfirmPurchase"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    },
+    "ticket_purchase_outbound_checkout_7": {
+      "address": "ticket-purchase.outbound.checkout-7",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    }
+  },
+  "operations": {
+    "send_ticket_purchase_inbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/ticket_purchase_inbound"
+      },
+      "summary": "Publishes to ticket-purchase.inbound",
+      "description": "Code: `request_driven/communication/reply.py`, line 18 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_purchase_inbound/messages/ConfirmPurchase"
+        }
+      ]
+    },
+    "send_ticket_purchase_outbound_checkout_7": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/ticket_purchase_outbound_checkout_7"
+      },
+      "summary": "Publishes to ticket-purchase.outbound.checkout-7",
+      "description": "Code: `request_driven/communication/reply.py`, line 9.",
+      "messages": [
+        {
+          "$ref": "#/channels/ticket_purchase_outbound_checkout_7/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "ConfirmPurchase": {
+        "name": "ConfirmPurchase",
+        "title": "ConfirmPurchase",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "ConfirmPurchase"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

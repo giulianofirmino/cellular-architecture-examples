@@ -1,0 +1,9 @@
+<!-- showtime page, from the Ticket Checkout team: it decides which fragments go in and where -->
+<chk-seats showtime="s-0412"></chk-seats>
+<bomb-combos showtime="s-0412"></bomb-combos>                <!-- Concession Stand fragment -->
+<reco-similar movie="sand-planet-2"></reco-similar>   <!-- Recommendation fragment -->
+
+<script type="module">
+  document.addEventListener("bomb:combo-chosen", (e) =>
+    document.querySelector("chk-seats").setAttribute("combo", e.detail.comboId));   // sem state shared
+</script>

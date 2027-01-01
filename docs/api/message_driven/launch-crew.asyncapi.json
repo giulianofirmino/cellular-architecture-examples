@@ -1,0 +1,164 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Launch crew · Message-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `message_driven/launch-crew`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "launch_inbound": {
+      "address": "launch.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    },
+    "launch_outbound": {
+      "address": "launch.outbound",
+      "messages": {
+        "LaunchPlanResponse": {
+          "$ref": "#/components/messages/LaunchPlanResponse"
+        }
+      },
+      "description": "Output channel: what the context publishes."
+    }
+  },
+  "operations": {
+    "receive_launch_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/launch_inbound"
+      },
+      "summary": "Consumes from launch.inbound",
+      "description": "Code: `message_driven/launch_crew/processor.py`, line 8 (`consume`).",
+      "messages": [
+        {
+          "$ref": "#/channels/launch_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_launch_outbound": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/launch_outbound"
+      },
+      "summary": "Publishes to launch.outbound",
+      "description": "Code: `message_driven/launch_crew/processor.py`, line 13 (`publish`).",
+      "messages": [
+        {
+          "$ref": "#/channels/launch_outbound/messages/LaunchPlanResponse"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "LaunchPlanResponse": {
+        "name": "LaunchPlanResponse",
+        "title": "LaunchPlanResponse",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "LaunchPlanResponse"
+            },
+            "kind": {
+              "type": "string",
+              "const": "answer"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

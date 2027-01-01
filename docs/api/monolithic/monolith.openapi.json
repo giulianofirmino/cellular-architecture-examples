@@ -1,0 +1,229 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Monolith · Monolithic",
+    "version": "1.0.0",
+    "description": "HTTP routes of `monolithic` · service `monolith`, generated from the code by `lab/generate_docs.py`.\n\nThis service runs in the lab: start it with `python cinema.py up monolithic` and use **Try it out** (http://localhost:8101)."
+  },
+  "paths": {
+    "/_data": {
+      "get": {
+        "summary": "Payload",
+        "description": "Code: `lab/apps/monolithic.py`, line 30 (`payload`).",
+        "operationId": "payload",
+        "tags": [
+          "lab/apps/monolithic.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "movie": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {},
+                        "rating": {}
+                      }
+                    },
+                    "showtimes": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "eventsPublished": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases": {
+      "post": {
+        "summary": "Create purchase",
+        "description": "Code: `monolithic/ticket_purchase/adapters/input/http.py`, line 9 (`create_purchase`).",
+        "operationId": "create_purchase",
+        "tags": [
+          "ticket_purchase/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Business refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerId": {},
+                  "showtimeId": {},
+                  "age": {}
+                },
+                "required": [
+                  "customerId",
+                  "showtimeId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}": {
+      "get": {
+        "summary": "Get purchase",
+        "description": "Code: `monolithic/ticket_purchase/adapters/input/http.py`, line 23 (`get_purchase`).",
+        "operationId": "get_purchase",
+        "tags": [
+          "ticket_purchase/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "seats": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/purchases/{id}/seats": {
+      "post": {
+        "summary": "Reserve seats",
+        "description": "Code: `monolithic/ticket_purchase/adapters/input/http.py`, line 18 (`reserve_seats`).",
+        "operationId": "reserve_seats",
+        "tags": [
+          "ticket_purchase/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "seats": {}
+                },
+                "required": [
+                  "seats"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": true,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container monolith"
+    }
+  ]
+}

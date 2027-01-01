@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Generative cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `generative-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8109) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/service": {
+      "post": {
+        "summary": "Service",
+        "description": "Code: `cellular/generative_cell/adapters/styles.py`, line 13 (`service`).",
+        "operationId": "service",
+        "tags": [
+          "generative_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "response": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerId": {},
+                  "message": {}
+                },
+                "required": [
+                  "customerId",
+                  "message"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/service/requests": {
+      "post": {
+        "summary": "Async service",
+        "description": "Code: `cellular/generative_cell/adapters/styles.py`, line 20 (`async_service`).",
+        "operationId": "async_service",
+        "tags": [
+          "generative_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerId": {},
+                  "message": {},
+                  "callbackUrl": {},
+                  "conversationId": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "conversationId",
+                  "customerId",
+                  "message"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8109",
+      "description": "container generative-cell (answers 501 until the application runs)"
+    }
+  ]
+}

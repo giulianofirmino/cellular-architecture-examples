@@ -1,0 +1,14 @@
+# request_driven/bff/contracts/showtime.http
+GET /showtimes/s-42 HTTP/1.1
+Host: api.ourcinema.com.br
+If-None-Match: "v7"
+
+HTTP/1.1 200 OK
+ETag: "v8"
+Cache-Control: max-age=60
+Content-Type: application/json
+
+{"id": "s-42", "start": "2026-07-02T20:00:00Z", "screen": "screen-1", "price": 3000,
+ "movie": {"id": "f-7", "title": "Sand Planet"},
+ "_links": {"seats": {"href": "/showtimes/s-42/seats"},
+            "buy":  {"href": "/purchases", "method": "POST"}}}

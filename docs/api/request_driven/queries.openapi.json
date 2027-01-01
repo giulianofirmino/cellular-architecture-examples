@@ -1,0 +1,114 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queries · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · example `queries`, generated from the code by `lab/generate_docs.py`.\n\nA pattern snippet from the book, not a deployable service: the page shows the contract and each route's file."
+  },
+  "paths": {
+    "/v1/showtimes": {
+      "get": {
+        "summary": "Get by url",
+        "description": "Code: `request_driven/queries/showtimes.py`, line 44 (`get_by_url`).",
+        "operationId": "get_by_url",
+        "tags": [
+          "queries/showtimes.py"
+        ],
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "x-query": {
+        "summary": "Get by body",
+        "description": "**QUERY** method (RFC 10008): safe and idempotent, with the query in the body. Swagger UI does not send QUERY yet; use curl or the equivalent POST route, when there is one.\n\nCode: `request_driven/queries/showtimes.py`, line 53 (`get_by_body`).",
+        "operationId": "get_by_body",
+        "tags": [
+          "queries/showtimes.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "415": {
+            "description": "Format not accepted"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filters": {},
+                  "fields": {},
+                  "order": {},
+                  "limit": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/showtimes/queries": {
+      "post": {
+        "summary": "Get by body",
+        "description": "Code: `request_driven/queries/showtimes.py`, line 61 (`get_by_body`).",
+        "operationId": "get_by_body_",
+        "tags": [
+          "queries/showtimes.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "415": {
+            "description": "Format not accepted"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filters": {},
+                  "fields": {},
+                  "order": {},
+                  "limit": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false
+}

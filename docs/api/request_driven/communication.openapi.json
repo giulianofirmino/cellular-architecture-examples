@@ -1,0 +1,224 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Communication · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · example `communication`, generated from the code by `lab/generate_docs.py`.\n\nA pattern snippet from the book, not a deployable service: the page shows the contract and each route's file."
+  },
+  "paths": {
+    "/v1/payments": {
+      "post": {
+        "summary": "Pay",
+        "description": "Code: `request_driven/communication/polling.py`, line 16 (`pay`).",
+        "operationId": "pay",
+        "tags": [
+          "communication/polling.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/payments/{id}/status": {
+      "get": {
+        "summary": "Status",
+        "description": "Code: `request_driven/communication/polling.py`, line 26 (`status`).",
+        "operationId": "status",
+        "tags": [
+          "communication/polling.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "303": {
+            "description": "Response"
+          }
+        }
+      }
+    },
+    "/v1/purchases/{id}/confirmation": {
+      "post": {
+        "summary": "Confirm",
+        "description": "Code: `request_driven/communication/reply.py`, line 14 (`confirm`).",
+        "operationId": "confirm",
+        "tags": [
+          "communication/reply.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "correlationId": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reimbursements": {
+      "post": {
+        "summary": "Request reimbursement",
+        "description": "Code: `request_driven/communication/accept.py`, line 13 (`request_reimbursement`).",
+        "operationId": "request_reimbursement",
+        "tags": [
+          "communication/accept.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {},
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purchaseId": {}
+                },
+                "required": [
+                  "purchaseId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/showtimes/{id}": {
+      "get": {
+        "summary": "Showtime",
+        "description": "Code: `request_driven/communication/response.py`, line 9 (`showtime`).",
+        "operationId": "showtime",
+        "tags": [
+          "communication/response.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false
+}

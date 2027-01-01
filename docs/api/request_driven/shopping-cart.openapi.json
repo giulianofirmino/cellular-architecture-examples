@@ -1,0 +1,160 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Shopping cart · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · service `shopping-cart`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8105) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/payments": {
+      "post": {
+        "summary": "Pay",
+        "description": "Code: `request_driven/shopping_cart/adapters/input/http.py`, line 13 (`pay`).",
+        "operationId": "pay",
+        "tags": [
+          "shopping_cart/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purchaseId": {},
+                  "amount": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "amount",
+                  "purchaseId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks": {
+      "post": {
+        "summary": "Record webhook",
+        "description": "Code: `request_driven/shopping_cart/adapters/input/http.py`, line 31 (`record_webhook`).",
+        "operationId": "record_webhook",
+        "tags": [
+          "shopping_cart/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {},
+                  "url": {}
+                },
+                "required": [
+                  "event",
+                  "url"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/gateway": {
+      "post": {
+        "summary": "Gateway result",
+        "description": "Code: `request_driven/shopping_cart/adapters/input/http.py`, line 23 (`gateway_result`).",
+        "operationId": "gateway_result",
+        "tags": [
+          "shopping_cart/adapters/input/http.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paymentId": {},
+                  "status": {},
+                  "authorization": {}
+                },
+                "required": [
+                  "paymentId",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8105",
+      "description": "container shopping-cart (answers 501 until the application runs)"
+    }
+  ]
+}

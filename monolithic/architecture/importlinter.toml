@@ -1,0 +1,18 @@
+# [book:mono_fronteiras]
+[tool.importlinter]
+root_package = "monolithic"
+
+[[tool.importlinter.contracts]]
+name = "The modules are independent"
+type = "independence"
+modules = ["monolithic.ticket_purchase", "monolithic.movie_management", "monolithic.ticket_issuance"]
+ignore_imports = [
+  "monolithic.ticket_purchase.adapters.output.movie_management -> monolithic.movie_management.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "Each module, in layers"
+type = "layers"
+layers = ["adapters", "application", "model"]
+containers = ["monolithic.ticket_purchase", "monolithic.movie_management", "monolithic.ticket_issuance"]
+# [/book:mono_fronteiras]

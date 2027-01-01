@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Scale · Microservice",
+    "version": "1.0.0",
+    "description": "HTTP routes of `microservice` · example `scale`, generated from the code by `lab/generate_docs.py`.\n\nA pattern snippet from the book, not a deployable service: the page shows the contract and each route's file."
+  },
+  "paths": {
+    "/showtimes/{id}/map": {
+      "get": {
+        "summary": "Map",
+        "description": "Code: `microservice/scale/limits.py`, line 29 (`map`).",
+        "operationId": "map",
+        "tags": [
+          "scale/limits.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Response"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false
+}

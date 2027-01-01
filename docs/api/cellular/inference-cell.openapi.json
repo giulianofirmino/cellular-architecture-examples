@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Inference cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `inference-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8110) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/risk": {
+      "post": {
+        "summary": "Risk",
+        "description": "Code: `cellular/inference_cell/adapters/styles.py`, line 24 (`risk`).",
+        "operationId": "risk",
+        "tags": [
+          "inference_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "score": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cpf": {}
+                },
+                "required": [
+                  "cpf"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/risk/evaluations": {
+      "post": {
+        "summary": "Evaluation",
+        "description": "Code: `cellular/inference_cell/adapters/styles.py`, line 30 (`evaluation`).",
+        "operationId": "evaluation",
+        "tags": [
+          "inference_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cpf": {},
+                  "callbackUrl": {},
+                  "purchaseId": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "cpf",
+                  "purchaseId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8110",
+      "description": "container inference-cell (answers 501 until the application runs)"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+query MovieShowtimes($movieId: ID!, $day: Date!) {
+  movie(id: $movieId) {
+    title
+    rating
+    showtimes(day: $day) {
+      id
+      start
+      screen
+      availableSeats
+    }
+  }
+}

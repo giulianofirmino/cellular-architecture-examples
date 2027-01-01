@@ -1,0 +1,121 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Shopping cart · Command-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `command_driven/shopping-cart`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "amqp": {
+      "host": "rabbitmq:5672",
+      "protocol": "amqp",
+      "description": "in the lab (compose network)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "shopping_cart_inbound": {
+      "address": "shopping-cart.inbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    },
+    "shopping_cart_inbound_dlq": {
+      "address": "shopping-cart.inbound.dlq",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Input channel: commands and responses for the context."
+    }
+  },
+  "operations": {
+    "receive_shopping_cart_inbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/shopping_cart_inbound"
+      },
+      "summary": "Consumes from shopping-cart.inbound",
+      "description": "Code: `command_driven/shopping_cart/adapters/input/box.py`, line 49 (`declare_queue`).",
+      "messages": [
+        {
+          "$ref": "#/channels/shopping_cart_inbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_shopping_cart_inbound_dlq": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/shopping_cart_inbound_dlq"
+      },
+      "summary": "Publishes to shopping-cart.inbound.dlq",
+      "description": "Code: `command_driven/shopping_cart/adapters/input/box.py`, line 42 (`send`).",
+      "messages": [
+        {
+          "$ref": "#/channels/shopping_cart_inbound_dlq/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

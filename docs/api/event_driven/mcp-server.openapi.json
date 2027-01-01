@@ -1,0 +1,66 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MCP server · Event-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `event_driven` · service `mcp-server`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8116) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/mcp": {
+      "post": {
+        "summary": "MCP",
+        "description": "Code: `event_driven/mcp_server/server.py`, line 84 (`mcp`).",
+        "operationId": "mcp",
+        "tags": [
+          "mcp_server/server.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": {
+                      "type": "string"
+                    },
+                    "id": {},
+                    "result": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "method": {},
+                  "params": {}
+                },
+                "required": [
+                  "id",
+                  "method"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8116",
+      "description": "container mcp-server (answers 501 until the application runs)"
+    }
+  ]
+}

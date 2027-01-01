@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "My tickets VAS · Event-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `event_driven` · service `my-tickets-vas`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8104) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/customers/{id}/purchases": {
+      "get": {
+        "summary": "Customer purchases",
+        "description": "Code: `event_driven/my_tickets_vas/adapters/input/inputs.py`, line 18 (`customer_purchases`).",
+        "operationId": "customer_purchases",
+        "tags": [
+          "my_tickets_vas/adapters/input/inputs.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8104",
+      "description": "container my-tickets-vas (answers 501 until the application runs)"
+    }
+  ]
+}

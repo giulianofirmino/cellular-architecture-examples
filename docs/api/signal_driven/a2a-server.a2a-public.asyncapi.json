@@ -1,0 +1,223 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "A2A public · Signal-Driven",
+    "version": "1.0.0",
+    "description": "Cell `a2a-public`: the signals it emits and those it receives, as declared in `signal_driven/a2a_server/server.py` and registered in the Signal Registry. The address follows the Signal Stream ingress (sdf.signals.{priority}.{kind}.{type}), the same as the example signal_driven/nats_jetstream."
+  },
+  "servers": {
+    "nats": {
+      "host": "nats:4222",
+      "protocol": "nats",
+      "description": "NATS JetStream (SIGNAL_INBOX=nats)"
+    },
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "Kafka (SIGNAL_INBOX=kafka)"
+    },
+    "rabbit-stream": {
+      "host": "rabbitmq:5552",
+      "protocol": "rabbitmq-stream",
+      "description": "RabbitMQ Streams (SIGNAL_INBOX=rabbit-stream)"
+    }
+  },
+  "channels": {
+    "signal_CustomerServiceQuestion": {
+      "address": "sdf.signals.{priority}.{kind}.CustomerServiceQuestion",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CustomerServiceQuestion": {
+          "$ref": "#/components/messages/CustomerServiceQuestion"
+        }
+      }
+    },
+    "signal_CustomerServiceAnswer": {
+      "address": "sdf.signals.{priority}.{kind}.CustomerServiceAnswer",
+      "parameters": {
+        "priority": {
+          "enum": [
+            "high",
+            "normal"
+          ],
+          "default": "normal",
+          "description": "signal priority"
+        },
+        "kind": {
+          "description": "signal nature: event, command, result, error..."
+        }
+      },
+      "messages": {
+        "CustomerServiceAnswer": {
+          "$ref": "#/components/messages/CustomerServiceAnswer"
+        }
+      }
+    }
+  },
+  "operations": {
+    "send_CustomerServiceQuestion": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signal_CustomerServiceQuestion"
+      },
+      "summary": "Emits CustomerServiceQuestion",
+      "description": "Declared in `signal_driven/a2a_server/server.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_CustomerServiceQuestion/messages/CustomerServiceQuestion"
+        }
+      ]
+    },
+    "receive_CustomerServiceAnswer": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signal_CustomerServiceAnswer"
+      },
+      "summary": "Receives CustomerServiceAnswer",
+      "description": "Version read: latest. Declared in `signal_driven/a2a_server/server.py`.",
+      "messages": [
+        {
+          "$ref": "#/channels/signal_CustomerServiceAnswer/messages/CustomerServiceAnswer"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "CustomerServiceQuestion": {
+        "name": "CustomerServiceQuestion",
+        "title": "CustomerServiceQuestion",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CustomerServiceQuestion"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      },
+      "CustomerServiceAnswer": {
+        "name": "CustomerServiceAnswer",
+        "title": "CustomerServiceAnswer",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "CustomerServiceAnswer"
+            },
+            "kind": {
+              "type": "string",
+              "const": "command"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "high",
+                "normal"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "contextgroup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

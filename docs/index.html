@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Cinema · Cellular Architecture example APIs</title>
+<link rel="stylesheet" href="/vendor/swagger/swagger-ui.css">
+<link rel="stylesheet" href="/vendor/asyncapi/default.min.css">
+<style>
+  :root { --fundo:#f6f7f9; --role:#fff; --tinta:#17202a; --tinta2:#5b6673; --line:#e3e7ec; --acento:#17695f; --acento2:#e1efec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fundo); }
+  header { display:flex; align-items:center; gap:14px; padding:12px 20px; background:var(--tinta); color:#fff; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header span { color:#b7c2cc; font-size:13px; }
+  .grade { display:grid; grid-template-columns:300px 1fr; min-height:calc(100vh - 48px); }
+  nav { background:var(--role); border-right:1px solid var(--line); padding:12px 0; overflow:auto; max-height:calc(100vh - 48px); position:sticky; top:48px; }
+  nav input { margin:0 12px 10px; width:calc(100% - 24px); padding:7px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  nav details { border-top:1px solid var(--line); }
+  nav summary { cursor:pointer; padding:9px 16px; font-weight:600; list-style:none; display:flex; justify-content:space-between; }
+  nav summary small { color:var(--tinta2); font-weight:400; }
+  nav ul { list-style:none; margin:0 0 8px; padding:0; }
+  nav li { padding:4px 16px 4px 26px; }
+  nav li .app { font-size:14px; }
+  nav li a { display:inline-block; margin:2px 6px 0 0; font-size:12px; padding:1px 7px; border-radius:10px; text-decoration:none; border:1px solid var(--line); color:var(--tinta2); }
+  nav li a:hover, nav li a.active { background:var(--acento2); border-color:var(--acento); color:var(--acento); }
+  .port { font-size:11px; color:var(--tinta2); margin-left:4px; }
+  .group { padding:4px 16px 2px 26px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--tinta2); }
+  .boas-vindas th { width:190px; background:#fafbfc; }
+  .runs { font-size:11px; color:#fff; background:var(--acento); border-radius:8px; padding:0 6px; margin-left:4px; }
+  main { padding:0 0 40px; min-width:0; }
+  .boas-vindas { max-width:860px; padding:28px 32px; }
+  .boas-vindas h2 { margin-top:0; }
+  .boas-vindas code, .grpc code { background:#eef1f4; padding:1px 5px; border-radius:4px; font-size:13px; }
+  .boas-vindas table, .grpc table { border-collapse:collapse; width:100%; margin:10px 0 20px; font-size:14px; background:var(--role); }
+  .boas-vindas th, .boas-vindas td, .grpc th, .grpc td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  .notice { margin:16px 32px 0; padding:10px 14px; background:#fff8e6; border:1px solid #f0d58c; border-radius:6px; font-size:14px; }
+  .grpc { padding:24px 32px; max-width:1000px; }
+  #asyncapi { padding:0 12px; }
+</style>
+</head>
+<body>
+<header><h1>Our Cinema · example APIs</h1><span>OpenAPI, AsyncAPI and gRPC for each application, generated from the code</span></header>
+<div class="grade">
+  <nav>
+    <input id="filter" placeholder="Filter applications..." autocomplete="off">
+    <div id="menu"></div>
+  </nav>
+  <main>
+    <div id="notice"></div>
+    <div id="conteudo"></div>
+  </main>
+</div>
+<script src="/vendor/swagger/swagger-ui-bundle.js"></script>
+<script src="/vendor/asyncapi/standalone.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let index;
+
+async function start() {
+  index = await (await fetch('api/index.json', {cache: 'no-store'})).json();
+  desenharMenu();
+  window.addEventListener('hashchange', open);
+  $('#filter').addEventListener('input', desenharMenu);
+  open();
+}
+
+function desenharMenu() {
+  const termo = $('#filter').value.toLowerCase();
+  const item = (arch, id, a) => {
+    const links = [`<a href="#${arch.id}/${id}">Overview</a>`];
+    if (a.openapi) links.push(`<a href="#${arch.id}/${id}/openapi">HTTP · ${a.routes}</a>`);
+    (a.asyncapi || []).forEach((d, i) => links.push(`<a href="#${arch.id}/${id}/asyncapi/${i}">${(a.asyncapi.length > 1 ? esc(d.title) + ' · ' : '')}${d.signals !== undefined ? 'Signals' : 'Messages'}</a>`));
+    if (a.grpc && a.grpc.offers.length) links.push(`<a href="#${arch.id}/${id}">gRPC</a>`);
+    const port = a.type === 'service' ? `<span class="port">:${a.port}</span>` : '';
+    return `<li><div class="app">${esc(a.name)}${port}${a.executable ? '<span class="runs">runs</span>' : ''}</div>${links.join('')}</li>`;
+  };
+  const parts = index.architectures.map(arch => {
+    const apps = Object.entries(arch.applications).filter(([id, a]) =>
+      !termo || (arch.name + ' ' + id + ' ' + a.name).toLowerCase().includes(termo));
+    if (!apps.length) return '';
+    const services = apps.filter(([, a]) => a.type === 'service'), examples = apps.filter(([, a]) => a.type !== 'service');
+    return `<details ${termo || location.hash.startsWith('#' + arch.id) ? 'open' : ''}><summary>${esc(arch.name)} <small>${services.length} services</small></summary>
+      <ul>${services.map(([id, a]) => item(arch, id, a)).join('')}</ul>
+      ${examples.length ? `<div class="group">Pattern examples</div><ul>${examples.map(([id, a]) => item(arch, id, a)).join('')}</ul>` : ''}</details>`;
+  }).join('');
+  const grpc = index.grpc.map((g, i) => `<li><div class="app">${esc(g.file)}</div><a href="#grpc/${i}">gRPC · ${g.services.length} services</a></li>`).join('');
+  $('#menu').innerHTML = parts + `<details ${location.hash.startsWith('#grpc') ? 'open' : ''}><summary>gRPC <small>${index.grpc.length}</small></summary><ul>${grpc}</ul></details>`;
+  markActive();
+}
+
+function markActive() {
+  document.querySelectorAll('nav li a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === location.hash));
+}
+
+function start(archId) {
+  const arqs = archId ? index.architectures.filter(a => a.id === archId) : index.architectures;
+  const lines = arqs.map(a => {
+    const services = Object.entries(a.applications).filter(([, x]) => x.type === 'service');
+    return `<tr><td><b>${esc(a.name)}</b><br><small>${esc(a.description)}</small></td>
+    <td>${a.infra.length ? a.infra.map(esc).join(', ') : '—'}</td>
+    <td><code>python cinema.py up ${a.id}</code></td>
+    <td>${services.map(([id, x]) => `<a href="#${a.id}/${id}">${esc(id)}</a> <small>:${x.port}</small>`).join('<br>')}</td></tr>`;
+  }).join('');
+  $('#conteudo').innerHTML = `<div class="boas-vindas">
+    <h2>${archId ? esc(arqs[0].name) : 'Choose an application from the menu'}</h2>
+    <p>Each architecture starts with its own <code>compose.yaml</code>: one container per service, each with its own image and port.
+    Here is each service's contract: the HTTP routes (OpenAPI, in Swagger UI), the message and signal channels (AsyncAPI) and the
+    gRPC services. Each operation points to the file and line it came from, so you can go straight to the code.</p>
+    <p>With the architecture running, Swagger UI's <b>Try it out</b> calls the service's container. Those marked <span class="runs">runs</span>
+    really execute; the others answer <code>501</code> with the route's file and line, until the application runs in the lab.</p>
+    <table><tr><th>Architecture</th><th>Infrastructure</th><th>Start</th><th>Services and ports</th></tr>${lines}</table>
+    <p>After changing the code, regenerate the docs with <code>python cinema.py docs</code> and reload this page.</p></div>`;
+}
+
+async function open() {
+  markActive();
+  $('#notice').innerHTML = '';
+  const [target, app, type, n] = location.hash.slice(1).split('/');
+  if (!target) return start();
+  if (target === 'grpc') return grpc(index.grpc[+app]);
+  const arch = index.architectures.find(a => a.id === target);
+  if (!arch) return start();
+  if (!app) return start(arch.id);
+  const a = arch.applications[app];
+  if (!a) return start(arch.id);
+  if (!type) return viewGeral(arch, app, a);
+  if (type === 'openapi') {
+    if (a.type === 'service' && !a.executable) $('#notice').innerHTML = `<div class="notice">This service starts in its own container (<code>http://localhost:${a.port}</code>), but the application does not run in the lab yet: <b>Try it out</b> receives <code>501</code> with each route's file and line.</div>`;
+    if (a.type !== 'service') $('#notice').innerHTML = `<div class="notice">A pattern snippet from the book, not a deployable service: the page shows the contract and each route's file.</div>`;
+    $('#conteudo').innerHTML = '<div id="swagger"></div>';
+    SwaggerUIBundle({ url: a.openapi, dom_id: '#swagger', deepLinking: false, docExpansion: 'list',
+      supportedSubmitMethods: a.type === 'service' ? ['get','post','put','patch','delete'] : [] });
+  } else if (type === 'asyncapi') {
+    const doc = a.asyncapi[+n || 0];
+    $('#conteudo').innerHTML = '<div id="asyncapi"></div>';
+    const schema = await (await fetch(doc.file, {cache: 'no-store'})).json();
+    AsyncApiStandalone.render({ schema, config: { show: { sidebar: true, errors: true }, sidebar: { showOperations: 'byOperationsTags' } } },
+      document.getElementById('asyncapi'));
+  } else {
+    start(arch.id);
+  }
+}
+
+function viewGeral(arch, id, a) {
+  const line = (rot, val) => `<tr><th>${rot}</th><td>${val}</td></tr>`;
+  const contracts = [];
+  if (a.openapi) contracts.push(`<a href="#${arch.id}/${id}/openapi">HTTP (OpenAPI) · ${a.routes} routes</a>`);
+  (a.asyncapi || []).forEach((d, i) => contracts.push(`<a href="#${arch.id}/${id}/asyncapi/${i}">${d.signals !== undefined ? 'Signals' : 'Messages'} (AsyncAPI) · ${esc(d.title)}</a>`));
+  const grpcLine = (items) => items.map(g => {
+    const i = index.grpc.findIndex(p => g.proto && p.json === g.proto);
+    return `<code>${esc(g.service)}</code>${i >= 0 ? ` (<a href="#grpc/${i}">${esc(index.grpc[i].file)}</a>)` : ''} <small>${esc(g.code)}</small>`;
+  }).join('<br>');
+  const outputs = (a.http_outputs || []).map(h => `<code>${esc(h.method)} ${esc(h.url)}</code> <small>${esc(h.code)}</small>`).join('<br>');
+  const service = a.type === 'service';
+  $('#conteudo').innerHTML = `<div class="boas-vindas"><h2>${esc(a.name)} <small style="font-weight:400;color:var(--tinta2)">· ${esc(arch.name)}</small></h2>
+    <table>
+      ${line('Type', service ? 'Service: a container of its own' : 'Pattern example (not deployable)')}
+      ${service ? line('Folder', `<code>${esc(a.folder)}</code>`) : ''}
+      ${service ? line('Address', `<code>http://localhost:${a.port}</code>`) : ''}
+      ${service ? line('Status', a.executable ? '<span class="runs">runs</span> the application really executes' : 'contract: the container starts and each route answers <code>501</code> with the file it is in') : ''}
+      ${service ? line('Running', `<code>GET /_health</code> · <code>GET /openapi.json</code> · <code>GET /asyncapi.json</code> · <code>GET /_routes</code>`) : ''}
+      ${line('Contracts', contracts.join('<br>') || '—')}
+      ${a.grpc && a.grpc.offers.length ? line('gRPC offered', grpcLine(a.grpc.offers)) : ''}
+      ${a.grpc && a.grpc.consumes.length ? line('gRPC consumed', grpcLine(a.grpc.consumes)) : ''}
+      ${outputs ? line('Outbound HTTP calls', outputs) : ''}
+    </table>
+    ${service ? `<p>Start: <code>python cinema.py up ${arch.id}</code> · Logs: <code>python cinema.py logs ${arch.id} ${id}</code> · Terminal: <code>python cinema.py shell ${arch.id} ${id}</code></p>` : ''}
+  </div>`;
+}
+
+async function grpc(g) {
+  if (!g) return start();
+  const p = await (await fetch(g.json, {cache: 'no-store'})).json();
+  const services = p.services.map(s => `<h3>Service ${esc(s.name)}</h3>${s.description ? `<p>${esc(s.description)}</p>` : ''}
+    <table><tr><th>RPC</th><th>Input</th><th>Output</th><th>Description</th></tr>${s.rpcs.map(r =>
+      `<tr><td><code>${esc(r.name)}</code></td><td><code>${r.stream_input ? 'stream ' : ''}${esc(r.input)}</code></td>
+       <td><code>${r.stream_output ? 'stream ' : ''}${esc(r.output)}</code></td><td>${esc(r.description)}</td></tr>`).join('')}</table>`).join('');
+  const messages = p.messages.map(m => `<h4 id="msg-${esc(m.name)}">${esc(m.name)}</h4>${m.description ? `<p>${esc(m.description)}</p>` : ''}
+    <table><tr><th>Field</th><th>Type</th><th>No.</th><th>Description</th></tr>${m.fields.map(c =>
+      `<tr><td><code>${esc(c.name)}</code></td><td><code>${esc(c.type)}</code></td><td>${c.number}</td><td>${esc(c.description)}</td></tr>`).join('')}</table>`).join('');
+  $('#conteudo').innerHTML = `<div class="grpc"><h2>gRPC · <code>${esc(p.file)}</code></h2>
+    <p>Package <code>${esc(p.package)}</code>. To call a running service, use grpcurl or Postman with this .proto file.
+    In the lab, the Python stubs are generated in <code>.generated/</code> on startup.</p>${services}<h3>Messages</h3>${messages}</div>`;
+}
+
+start().catch(e => { $('#conteudo').innerHTML = `<div class="notice">Could not read api/index.json: ${esc(e)}. Run <code>python cinema.py docs</code>.</div>`; });
+</script>
+</body>
+</html>

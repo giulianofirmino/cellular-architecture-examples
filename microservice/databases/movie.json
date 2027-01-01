@@ -1,0 +1,11 @@
+{
+  "_id": "sand-planet-2",
+  "title": "Sand Planet: Part Two",
+  "rating": "14",
+  "minuteDuration": 166,
+  "genres": ["science fiction", "adventure"],
+  "showtimes": [
+    {"id": "s-0412", "screen": "3", "start": "2026-11-21T20:00:00-03:00", "language": "subtitled"},
+    {"id": "s-0413", "screen": "IMAX", "start": "2026-11-21T21:30:00-03:00", "language": "dubbed"}
+  ]
+}

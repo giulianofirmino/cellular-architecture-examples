@@ -1,0 +1,254 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Multi · Agentic",
+    "version": "1.0.0",
+    "description": "HTTP routes of `agentic` · service `multi`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8102) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/.well-known/agent-card.json": {
+      "get": {
+        "summary": "Card",
+        "description": "Code: `agentic/multi/applications/sales.py`, line 38 (`card`).",
+        "operationId": "card",
+        "tags": [
+          "multi/applications/sales.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/conversations": {
+      "post": {
+        "summary": "Receive conversation",
+        "description": "Code: `agentic/multi/applications/transfer.py`, line 28 (`receive_conversation`).",
+        "operationId": "receive_conversation",
+        "tags": [
+          "multi/applications/transfer.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "received": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversation_id": {},
+                  "history": {},
+                  "reason": {}
+                },
+                "required": [
+                  "conversation_id",
+                  "history",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/messages": {
+      "post": {
+        "summary": "Receive",
+        "description": "Code: `agentic/multi/applications/sales.py`, line 20 (`receive`).",
+        "operationId": "receive",
+        "tags": [
+          "multi/applications/sales.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "text": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {},
+                  "conversation_id": {}
+                },
+                "required": [
+                  "conversation_id",
+                  "text"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/goals/{goal}/completed": {
+      "get": {
+        "summary": "Completed",
+        "description": "Code: `agentic/multi/applications/board.py`, line 27 (`completed`).",
+        "operationId": "completed",
+        "tags": [
+          "multi/applications/board.py"
+        ],
+        "parameters": [
+          {
+            "name": "goal",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/take": {
+      "post": {
+        "summary": "Take task",
+        "description": "Code: `agentic/multi/applications/board.py`, line 12 (`take_task`).",
+        "operationId": "take_task",
+        "tags": [
+          "multi/applications/board.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "competence": {},
+                  "agent": {}
+                },
+                "required": [
+                  "agent",
+                  "competence"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{id}/result": {
+      "post": {
+        "summary": "Record result",
+        "description": "Code: `agentic/multi/applications/board.py`, line 19 (`record_result`).",
+        "operationId": "record_result",
+        "tags": [
+          "multi/applications/board.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "goal": {},
+                  "contribution": {},
+                  "agent": {}
+                },
+                "required": [
+                  "agent",
+                  "contribution",
+                  "goal"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8102",
+      "description": "container multi (answers 501 until the application runs)"
+    }
+  ]
+}

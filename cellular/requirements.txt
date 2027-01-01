@@ -1,0 +1,8 @@
+-r ../signal_driven/requirements.txt
+aiokafka
+aio-pika
+esdbclient
+httpx
+pandas
+trino
+apache-airflow

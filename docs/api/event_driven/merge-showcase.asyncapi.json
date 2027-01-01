@@ -1,0 +1,138 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Merge showcase · Event-Driven",
+    "version": "1.0.0",
+    "description": "Channels of `event_driven/merge-showcase`, generated from the code by `lab/generate_docs.py`. The output channels' events come from our_cinema's domain model."
+  },
+  "servers": {
+    "kafka": {
+      "host": "kafka:9092",
+      "protocol": "kafka",
+      "description": "in the lab (compose network)"
+    }
+  },
+  "channels": {
+    "movies_outbound": {
+      "address": "movies_outbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Message flow topic."
+    },
+    "products_outbound": {
+      "address": "products_outbound",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Message flow topic."
+    },
+    "showcase": {
+      "address": "showcase",
+      "messages": {
+        "Envelope": {
+          "$ref": "#/components/messages/Envelope"
+        }
+      },
+      "description": "Message flow topic."
+    }
+  },
+  "operations": {
+    "receive_movies_outbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/movies_outbound"
+      },
+      "summary": "Consumes from movies_outbound",
+      "description": "Code: `event_driven/merge_showcase/adapters/flow.py`, line 6 (`consumer`).",
+      "messages": [
+        {
+          "$ref": "#/channels/movies_outbound/messages/Envelope"
+        }
+      ]
+    },
+    "receive_products_outbound": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/products_outbound"
+      },
+      "summary": "Consumes from products_outbound",
+      "description": "Code: `event_driven/merge_showcase/adapters/flow.py`, line 6 (`consumer`).",
+      "messages": [
+        {
+          "$ref": "#/channels/products_outbound/messages/Envelope"
+        }
+      ]
+    },
+    "send_showcase": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/showcase"
+      },
+      "summary": "Publishes to showcase",
+      "description": "Code: `event_driven/merge_showcase/adapters/flow.py`, line 7 (`send_and_wait`).",
+      "messages": [
+        {
+          "$ref": "#/channels/showcase/messages/Envelope"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Envelope": {
+        "name": "Envelope",
+        "title": "Channel message",
+        "summary": "The message type goes in the envelope's type field.",
+        "payload": {
+          "type": "object",
+          "description": "Envelope CloudEvents",
+          "properties": {
+            "specversion": {
+              "type": "string",
+              "const": "1.0"
+            },
+            "id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "<type>"
+            },
+            "kind": {
+              "type": "string",
+              "const": "event"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "correlationid": {
+              "type": "string"
+            },
+            "datacontenttype": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "specversion",
+            "id",
+            "source",
+            "type",
+            "data"
+          ]
+        }
+      }
+    }
+  }
+}

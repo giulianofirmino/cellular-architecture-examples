@@ -1,0 +1,45 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "A2A server · Command-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `command_driven` · service `a2a-server`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8109) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/callbacks/responses": {
+      "post": {
+        "summary": "On answer",
+        "description": "Code: `command_driven/a2a_server/server.py`, line 26 (`on_answer`).",
+        "operationId": "on_answer",
+        "tags": [
+          "a2a_server/server.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "description": "The whole body goes to `server.on_answer`: see the fields in the use case."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8109",
+      "description": "container a2a-server (answers 501 until the application runs)"
+    }
+  ]
+}

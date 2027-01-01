@@ -1,0 +1,12 @@
+langchain
+langgraph
+langchain-anthropic
+langchain-voyageai
+langchain-postgres
+langchain-mcp-adapters
+crewai
+autogen-agentchat
+autogen-ext[anthropic]
+llama-index-workflows
+llama-index-llms-anthropic
+a2a-sdk[http-server]==0.3.25

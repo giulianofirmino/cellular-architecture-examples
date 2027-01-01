@@ -1,0 +1,81 @@
+{
+  "file": "streaming/proto/streaming.proto",
+  "package": "our_cinema.streaming",
+  "services": [
+    {
+      "name": "Showtimes",
+      "description": "",
+      "rpcs": [
+        {
+          "name": "FetchShowtime",
+          "input": "ShowtimeId",
+          "stream_input": false,
+          "output": "Showtime",
+          "stream_output": false,
+          "description": ""
+        },
+        {
+          "name": "FollowOccupancy",
+          "input": "ShowtimeId",
+          "stream_input": false,
+          "output": "Occupancy",
+          "stream_output": true,
+          "description": ""
+        },
+        {
+          "name": "SendReads",
+          "input": "TurnstileRead",
+          "stream_input": true,
+          "output": "Summary",
+          "stream_output": false,
+          "description": ""
+        },
+        {
+          "name": "ChooseSeats",
+          "input": "Choice",
+          "stream_input": true,
+          "output": "SeatMap",
+          "stream_output": true,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "name": "ShowtimeId",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "Showtime",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "Occupancy",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "TurnstileRead",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "Summary",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "Choice",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "SeatMap",
+      "description": "",
+      "fields": []
+    }
+  ]
+}

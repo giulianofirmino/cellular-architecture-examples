@@ -1,0 +1,144 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Orchestration control · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · service `orchestration-control`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8103) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/callbacks/{id}/{step}": {
+      "post": {
+        "summary": "On complete",
+        "description": "Code: `request_driven/orchestration_control/flows.py`, line 40 (`on_complete`).",
+        "operationId": "on_complete",
+        "tags": [
+          "orchestration_control/flows.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ok": {}
+                },
+                "required": [
+                  "ok"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/flows/purchase": {
+      "post": {
+        "summary": "Start",
+        "description": "Code: `request_driven/orchestration_control/flows.py`, line 32 (`start`).",
+        "operationId": "start",
+        "tags": [
+          "orchestration_control/flows.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "flow": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/flows/{id}": {
+      "get": {
+        "summary": "Where this",
+        "description": "Code: `request_driven/orchestration_control/flows.py`, line 57 (`where_this`).",
+        "operationId": "where_this",
+        "tags": [
+          "orchestration_control/flows.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8103",
+      "description": "container orchestration-control (answers 501 until the application runs)"
+    }
+  ]
+}

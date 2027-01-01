@@ -1,0 +1,85 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Knowledge cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `knowledge-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8111) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/documents": {
+      "post": {
+        "summary": "Document",
+        "description": "Code: `cellular/knowledge_cell/adapters/styles.py`, line 30 (`document`).",
+        "operationId": "document",
+        "tags": [
+          "knowledge_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {},
+                  "text": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "callbackUrl",
+                  "id",
+                  "text"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge": {
+      "get": {
+        "summary": "Knowledge",
+        "description": "Code: `cellular/knowledge_cell/adapters/styles.py`, line 39 (`knowledge`).",
+        "operationId": "knowledge",
+        "tags": [
+          "knowledge_cell/adapters/styles.py"
+        ],
+        "parameters": [
+          {
+            "name": "question",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8111",
+      "description": "container knowledge-cell (answers 501 until the application runs)"
+    }
+  ]
+}

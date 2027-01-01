@@ -1,0 +1,226 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ticket purchase · Request-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `request_driven` · service `ticket-purchase`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8104) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/callbacks/payment": {
+      "post": {
+        "summary": "Payment callback",
+        "description": "Code: `request_driven/ticket_purchase/adapters/input/http.py`, line 33 (`payment_callback`).",
+        "operationId": "payment_callback",
+        "tags": [
+          "ticket_purchase/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Response"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases": {
+      "post": {
+        "summary": "Create purchase",
+        "description": "Code: `request_driven/ticket_purchase/adapters/input/http.py`, line 19 (`create_purchase`).",
+        "operationId": "create_purchase",
+        "tags": [
+          "ticket_purchase/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Business refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerId": {},
+                  "showtimeId": {},
+                  "age": {},
+                  "seats": {}
+                },
+                "required": [
+                  "customerId",
+                  "seats",
+                  "showtimeId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/showtime": {
+      "get": {
+        "summary": "Purchase showtime",
+        "description": "Code: `request_driven/ticket_purchase/adapters/input/http.py`, line 63 (`purchase_showtime`).",
+        "operationId": "purchase_showtime",
+        "tags": [
+          "ticket_purchase/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Request-Deadline",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Response"
+          }
+        }
+      }
+    },
+    "/webhooks/payment": {
+      "post": {
+        "summary": "Payment webhook",
+        "description": "Code: `request_driven/ticket_purchase/adapters/input/http.py`, line 50 (`payment_webhook`).",
+        "operationId": "payment_webhook",
+        "tags": [
+          "ticket_purchase/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Response"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8104",
+      "description": "container ticket-purchase (answers 501 until the application runs)"
+    }
+  ]
+}

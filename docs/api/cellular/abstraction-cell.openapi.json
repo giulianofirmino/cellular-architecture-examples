@@ -1,0 +1,109 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Abstraction cell · Cellular",
+    "version": "1.0.0",
+    "description": "HTTP routes of `cellular` · service `abstraction-cell`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8105) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/payments": {
+      "post": {
+        "summary": "Request payment",
+        "description": "Code: `cellular/abstraction_cell/adapters/styles.py`, line 53 (`request_payment`).",
+        "operationId": "request_payment",
+        "tags": [
+          "abstraction_cell/adapters/styles.py"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purchaseId": {},
+                  "amount": {},
+                  "callbackUrl": {}
+                },
+                "required": [
+                  "amount",
+                  "callbackUrl",
+                  "purchaseId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/gateway": {
+      "post": {
+        "summary": "Gateway result",
+        "description": "Code: `cellular/abstraction_cell/adapters/styles.py`, line 19 (`gateway_result`).",
+        "operationId": "gateway_result",
+        "tags": [
+          "abstraction_cell/adapters/styles.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paymentId": {},
+                  "status": {},
+                  "authorization": {}
+                },
+                "required": [
+                  "paymentId",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8105",
+      "description": "container abstraction-cell (answers 501 until the application runs)"
+    }
+  ]
+}

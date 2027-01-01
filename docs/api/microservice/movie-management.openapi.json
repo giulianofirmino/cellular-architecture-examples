@@ -1,0 +1,109 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Movie management · Microservice",
+    "version": "1.0.0",
+    "description": "HTTP routes of `microservice` · service `movie-management`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8102) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/movies/{id}": {
+      "get": {
+        "summary": "Movie",
+        "description": "Code: `microservice/movie_management/adapters/input/http.py`, line 9 (`movie`).",
+        "operationId": "movie",
+        "tags": [
+          "movie_management/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {},
+                    "rating": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/showtimes/{id}": {
+      "get": {
+        "summary": "Showtime",
+        "description": "Code: `microservice/movie_management/adapters/input/http.py`, line 17 (`showtime`).",
+        "operationId": "showtime",
+        "tags": [
+          "movie_management/adapters/input/http.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "movieId": {
+                      "type": "string"
+                    },
+                    "rating": {},
+                    "screen": {},
+                    "start": {},
+                    "price": {
+                      "type": "integer"
+                    },
+                    "occupied": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8102",
+      "description": "container movie-management (answers 501 until the application runs)"
+    }
+  ]
+}

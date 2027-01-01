@@ -1,0 +1,128 @@
+{
+  "file": "request_driven/proto/our_cinema.proto",
+  "package": "our_cinema",
+  "services": [
+    {
+      "name": "MovieManagement",
+      "description": "",
+      "rpcs": [
+        {
+          "name": "ListShowtimes",
+          "input": "ListShowtimesRequest",
+          "stream_input": false,
+          "output": "ListShowtimesReply",
+          "stream_output": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Purchases",
+      "description": "",
+      "rpcs": [
+        {
+          "name": "Create",
+          "input": "CreatePurchaseRequest",
+          "stream_input": false,
+          "output": "PurchaseReply",
+          "stream_output": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "description": "",
+      "rpcs": [
+        {
+          "name": "ApprovePayment",
+          "input": "ApprovePaymentRequest",
+          "stream_input": false,
+          "output": "PaymentReply",
+          "stream_output": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Issuance",
+      "description": "",
+      "rpcs": [
+        {
+          "name": "IssueTickets",
+          "input": "IssueTicketsRequest",
+          "stream_input": false,
+          "output": "IssueTicketsReply",
+          "stream_output": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Showtimes",
+      "description": "",
+      "rpcs": [
+        {
+          "name": "Fetch",
+          "input": "FetchShowtimeRequest",
+          "stream_input": false,
+          "output": "Showtime",
+          "stream_output": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "name": "ListShowtimesRequest",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "Showtime",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "ListShowtimesReply",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "CreatePurchaseRequest",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "PurchaseReply",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "ApprovePaymentRequest",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "PaymentReply",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "IssueTicketsRequest",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "IssueTicketsReply",
+      "description": "",
+      "fields": []
+    },
+    {
+      "name": "FetchShowtimeRequest",
+      "description": "",
+      "fields": []
+    }
+  ]
+}

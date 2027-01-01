@@ -1,0 +1,51 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Service agent · Event-Driven",
+    "version": "1.0.0",
+    "description": "HTTP routes of `event_driven` · service `service-agent`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8113) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/conversations/questions": {
+      "post": {
+        "summary": "Ask",
+        "description": "Code: `event_driven/service_agent/agent.py`, line 43 (`ask`).",
+        "operationId": "ask",
+        "tags": [
+          "service_agent/agent.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted: the work continues after the response"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "conversationId": {},
+                  "text": {}
+                },
+                "required": [
+                  "conversationId",
+                  "text"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8113",
+      "description": "container service-agent (answers 501 until the application runs)"
+    }
+  ]
+}

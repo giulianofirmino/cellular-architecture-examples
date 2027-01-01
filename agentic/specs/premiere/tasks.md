@@ -1,0 +1,4 @@
+- [ ] T1 Book the screens of each cinema for the premiere weekend
+- [ ] T2 Create the showtimes in the booked screens, respecting the cleaning
+- [ ] T3 Publish the showtimes in the schedule
+- [ ] T4 Open the presale of the published showtimes

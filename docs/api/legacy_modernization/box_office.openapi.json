@@ -1,0 +1,216 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Box office · Legacy Modernization",
+    "version": "1.0.0",
+    "description": "HTTP routes of `legacy_modernization` · service `box_office`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8101) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/v1/sales": {
+      "post": {
+        "summary": "Route of the screen that becomes the signal command `CreatePurchase`.",
+        "description": "Route of the screen that becomes the signal command `CreatePurchase`.\n\nCode: `legacy_modernization/box_office/bfmf_routes.py`, line 4 (`post_v1_sales`).",
+        "operationId": "post_v1_sales",
+        "tags": [
+          "box_office/bfmf_routes.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sales/{id}": {
+      "get": {
+        "summary": "Route of the screen that becomes the signal command `GetPurchaseStatus`.",
+        "description": "Route of the screen that becomes the signal command `GetPurchaseStatus`.\n\nCode: `legacy_modernization/box_office/bfmf_routes.py`, line 5 (`get_v1_sales_id`).",
+        "operationId": "get_v1_sales_id",
+        "tags": [
+          "box_office/bfmf_routes.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/sales/{id}/cancellation": {
+      "post": {
+        "summary": "Route of the screen that becomes the signal command `CancelPurchase`.",
+        "description": "Route of the screen that becomes the signal command `CancelPurchase`.\n\nCode: `legacy_modernization/box_office/bfmf_routes.py`, line 8 (`post_v1_sales_id_cancellation`).",
+        "operationId": "post_v1_sales_id_cancellation",
+        "tags": [
+          "box_office/bfmf_routes.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sales/{id}/payment": {
+      "get": {
+        "summary": "Route of the screen that becomes the signal command `GetPaymentStatus`.",
+        "description": "Route of the screen that becomes the signal command `GetPaymentStatus`.\n\nCode: `legacy_modernization/box_office/bfmf_routes.py`, line 6 (`get_v1_sales_id_payment`).",
+        "operationId": "get_v1_sales_id_payment",
+        "tags": [
+          "box_office/bfmf_routes.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/sales/{id}/tickets": {
+      "get": {
+        "summary": "Route of the screen that becomes the signal command `GetTickets`.",
+        "description": "Route of the screen that becomes the signal command `GetTickets`.\n\nCode: `legacy_modernization/box_office/bfmf_routes.py`, line 7 (`get_v1_sales_id_tickets`).",
+        "operationId": "get_v1_sales_id_tickets",
+        "tags": [
+          "box_office/bfmf_routes.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/showtimes/{id}/reservations": {
+      "post": {
+        "summary": "Route of the screen that becomes the signal command `ReserveSeats`.",
+        "description": "Route of the screen that becomes the signal command `ReserveSeats`.\n\nCode: `legacy_modernization/box_office/bfmf_routes.py`, line 3 (`post_v1_showtimes_id_reservations`).",
+        "operationId": "post_v1_showtimes_id_reservations",
+        "tags": [
+          "box_office/bfmf_routes.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/showtimes/{id}/seats": {
+      "get": {
+        "summary": "Route of the screen that becomes the signal command `GetAvailableSeats`.",
+        "description": "Route of the screen that becomes the signal command `GetAvailableSeats`.\n\nCode: `legacy_modernization/box_office/bfmf_routes.py`, line 2 (`get_v1_showtimes_id_seats`).",
+        "operationId": "get_v1_showtimes_id_seats",
+        "tags": [
+          "box_office/bfmf_routes.py"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8101",
+      "description": "container box_office (answers 501 until the application runs)"
+    }
+  ]
+}

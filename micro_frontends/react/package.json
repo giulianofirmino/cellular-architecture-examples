@@ -1,0 +1,9 @@
+{
+  "name": "our-cinema",
+  "private": true,
+  "dependencies": {
+    "@ourcinema/ui-schedule": "^3.2.0",
+    "@ourcinema/ui-checkout": "^5.0.1",
+    "react": "^18.3.1"
+  }
+}

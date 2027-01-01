@@ -1,0 +1,90 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Protocols · Agentic",
+    "version": "1.0.0",
+    "description": "HTTP routes of `agentic` · service `protocols`, generated from the code by `lab/generate_docs.py`.\n\nThis service starts in its own container (http://localhost:8103) with this contract; until the application really runs, each route answers 501 with the file and line where it is."
+  },
+  "paths": {
+    "/": {
+      "post": {
+        "summary": "Jsonrpc",
+        "description": "Code: `agentic/protocols/a2a_server.py`, line 124 (`jsonrpc`).",
+        "operationId": "jsonrpc",
+        "tags": [
+          "protocols/a2a_server.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": {
+                      "type": "string"
+                    },
+                    "id": {},
+                    "result": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "method": {},
+                  "params": {},
+                  "id": {}
+                },
+                "required": [
+                  "id",
+                  "method",
+                  "params"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "summary": "Card",
+        "description": "Code: `agentic/protocols/a2a_server.py`, line 36 (`card`).",
+        "operationId": "card",
+        "tags": [
+          "protocols/a2a_server.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false,
+  "servers": [
+    {
+      "url": "http://localhost:8103",
+      "description": "container protocols (answers 501 until the application runs)"
+    }
+  ]
+}

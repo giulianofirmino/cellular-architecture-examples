@@ -1,0 +1,252 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Transactions · Microservice",
+    "version": "1.0.0",
+    "description": "HTTP routes of `microservice` · example `transactions`, generated from the code by `lab/generate_docs.py`.\n\nA pattern snippet from the book, not a deployable service: the page shows the contract and each route's file."
+  },
+  "paths": {
+    "/purchases": {
+      "post": {
+        "summary": "Create purchase",
+        "description": "Code: `microservice/transactions/centralizacional_restore.py`, line 13 (`create_purchase`).",
+        "operationId": "create_purchase__",
+        "tags": [
+          "transactions/centralizacional_restore.py"
+        ],
+        "parameters": [
+          {
+            "name": "Transaction",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "showtimeId": {},
+                  "seats": {},
+                  "id": {},
+                  "customerId": {}
+                },
+                "required": [
+                  "customerId",
+                  "id",
+                  "seats",
+                  "showtimeId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions": {
+      "post": {
+        "summary": "Start",
+        "description": "Code: `microservice/transactions/centralizacional.py`, line 54 (`start`).",
+        "operationId": "start",
+        "tags": [
+          "transactions/centralizacional.py"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/{gtrid}/confirm": {
+      "post": {
+        "summary": "Confirm",
+        "description": "Code: `microservice/transactions/centralizacional.py`, line 67 (`confirm`).",
+        "operationId": "confirm",
+        "tags": [
+          "transactions/centralizacional.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/{gtrid}/parts": {
+      "post": {
+        "summary": "Record part",
+        "description": "Code: `microservice/transactions/centralizacional.py`, line 61 (`record_part`).",
+        "operationId": "record_part",
+        "tags": [
+          "transactions/centralizacional.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "service": {}
+                },
+                "required": [
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/{gtrid}/undo": {
+      "post": {
+        "summary": "Undo",
+        "description": "Code: `microservice/transactions/centralizacional.py`, line 77 (`undo`).",
+        "operationId": "undo",
+        "tags": [
+          "transactions/centralizacional.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/{gtrid}/{decision}": {
+      "post": {
+        "summary": "Close part",
+        "description": "Code: `microservice/transactions/centralizacional_restore.py`, line 32 (`close_part`).",
+        "operationId": "close_part__",
+        "tags": [
+          "transactions/centralizacional_restore.py"
+        ],
+        "parameters": [
+          {
+            "name": "gtrid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "decision",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-executable": false
+}
